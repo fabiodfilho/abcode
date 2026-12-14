@@ -1,144 +1,17 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABCode | SQL</title>
-    <link rel="stylesheet" href="/css/style.css">
-    <link rel="stylesheet" href="/css/reset.css">
-    <link rel="stylesheet" href="/css/global.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="shortcut icon" type="imagex/png" href="/images/logoblog.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-</head>
-<body> 
-    <main>
-      <header class="header" id="header">
-        <div class="logo_header">
-            <a href="/home.html"> <img src="/images/logoABC.svg" class="img_logo_header" alt="Logo ABCode"> </a>
-        </div>
-        <div class="navigation_header">
-            <a href="/how-it-works.html">COMO FUNCIONA</a>
-            <a href="/home.html#table-cursos">CURSOS</a>
-            <a href="/login.html">ENTRAR</a>
-            <a href="/cadastrar.html" class="ret_botao_navigation">CADASTRAR</a>
-        </div>
-    </header>
-        
-    <div class="acessibilidade-barra">
-      <a id="increase-font-size">
-          <img src="/images/acessibilidade_A+.png" alt="Aumentar o tamanho da fonte" class="acessibilidade_icon" id="acessibilidade_icon_aumentar">
-      </a>
-      <a id="decrease-font-size">
-          <img src="/images/acessibilidade_A-.png" alt="Diminuir o tamanho da fonte" class="acessibilidade_icon" id="acessibilidade_icon_diminuir">
-      </a>
-      <a id="toggle-high-contrast">
-          <img src="/images/acessibilidade_contraste.png" alt="Alto contraste" class="acessibilidade_icon" id="acessibilidade_icon_contraste">
-      </a>
-      <a id="read-text">
-          <img src="/images/acessibilidade_audio.png" alt="Iniciar leitura" class="acessibilidade_icon" id="acessibilidade_icon_audio">
-      </a>
-      <a id="pause-text" class="hidden">
-          <img src="/images/acessibilidade_audio_pausa.png" alt="Pausar leitura" class="acessibilidade_icon" id="acessibilidade_icon_pause">
-      </a>
-      <a id="stop-text" class="hidden">
-          <img src="/images/acessibilidade_audio_stopped.png" alt="Parar leitura" class="acessibilidade_icon" id="acessibilidade_icon_stopped">
-      </a>
-  </div>
-
-
-        <section class="principal cor-sql">   
-          
-        <div class="titulo">
-              SQL
-        </div>
-        <div class="texto-inicial">
-          Explore o mundo dos bancos de dados com SQL. Aprenda a manipular dados <br>
-          de forma eficiente e a extrair informações valiosas. Domine consultas SQL e <br>
-          otimize o desempenho do seu banco de dados.
-        </div>
-    
-        </section>>
-
-        <section class="dados"> 
-          <div class="container-info">
-              <div class="numero numerocorsql">76</div>
-              <div class="texto">Horas de conteúdo</div>
-              <div class="numero numerocorsql">07</div>
-              <div class="texto" id="textomod">Projetos para o seu portfólio</div>
-              <div class="numero numerocorsql">02</div>
-              <div class="texto" id="textomod">Desafios de código</div>
-            </div>
-       </section>
-
-        <div class= "container-sections">
-          <section class="texto-3">
-            <div class="middle">
-               <span>O que você vai<br>estudar </span>
-               <span class="simbolo simbolo-cor-sql"> {/} </span>
-            </div>
-              <div class="middle-2">
-               <span> Conheça os conteúdos dos módulos<br>da Formação </span> 
-               <span class="text-style-1">em Banco de dados</span>
-              </div>
-          </section>
-
-            
-            <section class="Rectangle-15">
-              <div>
-            <ul>
-              <!--NUMERO 1-->
-             <li><span class="conteudo">Fundamentos da Plataforma Java</span></li>
-              <br>
-             <li><span class="atividade">6 atividades</span></li>
-              <br>
-              <!--NUMERO 2-->
-             <li><span class="conteudo">Escopos e Estruturas de Controles em Java</span></li>
-              <br>
-             <li><span class="atividade">6 atividades</span></li>
-              <br>
-              <!--NUMERO 3-->
-              <li><span class="conteudo">Programação Orientada a Objetos em Java</span></li>
-              <br>
-              <li><span class="atividade">5 atividades</span></li>
-              <br>
-              <!--NUMERO 4-->
-              <li><span class="conteudo">Estrutura de Dados e API de Streams em Java</span></li>
-              <br>
-              <li><span class="atividade">8 atividades </span></li>
-              <br>
-              <!--NUMERO 5-->
-              <li><span class="conteudo">Gerenciamento de dependências em projetos Java</span></li>
-              <br>
-              <li><span class="atividade">3 atividades</span></li>
-              <br>
-              <!--NUMERO 6-->
-              <li><span class="conteudo"> Qualidade de Código e Boas Práticas com Java </span></li>
-              <br>
-              <li><span class="atividade">8 atividades</span></li>
-              <br>
-              <!--NUMERO 7-->
-              <li><span class="conteudo">Conhecendo o Spring Framework</span></li>
-              <br>
-              <li><span class="atividade">8 atividades</span></li>
-  
-            </ul>
-              </div>
-            </section>
-          </div>
-          
-          <section class="container-images">
-            <img class="tabela_sl" src="/images/tabela_salario.png" alt="tabela de salario desenvolvedor java">
-            <img class="carreiras" src="/images/carreiras.png" alt="carreiras">
-            <img class="textura" src="/images/textura.png" alt="textura">
-          </section>
-
+  <head>
+    <!-- @include head.html title="ABCode | SQL" -->
+  </head>
+  <body>
+    <main data-course="sql">
+      <!-- @include header.html -->
+      <!-- @include accessibility-bar.html -->
+      <!-- @include course-hero-modules.html heading="SQL" formationLabel="em Banco de Dados" meshClass="mesh-sql" -->
+      <!-- @include course-images.html salaryAlt="Tabela de salário especialista em Banco de Dados SQL" -->
+      <!-- @include footer.html -->
     </main>
 
-    <script src="/javascript/acessibility.js"></script>
-    <script src="/javascript/cursos.js"></script>
-    <script src="/javascript/footer.js"></script>
-    
-</body>
+    <script type="module" src="/src/pages/course.js"></script>
+  </body>
 </html>

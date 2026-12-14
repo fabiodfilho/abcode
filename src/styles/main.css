@@ -1,0 +1,231 @@
+@import 'tailwindcss';
+
+/* Modo alto contraste (escuro) ativado pelo botão da barra de acessibilidade. */
+@custom-variant contrast (&:is(.high-contrast, .high-contrast *, .light-theme, .light-theme *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Paleta editorial Kindred + Dafi */
+  --color-canvas: #f7f7f5;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-ink-dot: #0d0d0d;
+  --color-ink-nav: #3a3a3a;
+  --color-mute: #9a9a9a;
+  --color-sub: #7b7b7b;
+  --color-logo: #8d8d8d;
+  --color-line: #e6e6e2;
+
+  /* Modo alto contraste */
+  --color-hc-canvas: #0d0d0d;
+  --color-hc-surface: #161616;
+  --color-hc-ink: #f7f7f5;
+  --color-hc-sub: #b5b5b0;
+  --color-hc-line: #2a2a2a;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  body.high-contrast,
+  body.light-theme {
+    background-color: var(--color-hc-canvas);
+    color: var(--color-hc-ink);
+  }
+}
+
+@layer components {
+  /* Botão pílula preto com rainbow underglow suave (assinatura visual do hero). */
+  .cta-glow {
+    position: relative;
+    display: inline-block;
+  }
+
+  .cta-glow::before {
+    content: '';
+    position: absolute;
+    left: 10%;
+    right: 10%;
+    bottom: -6px;
+    height: 16px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+    filter: blur(9px);
+    opacity: 0.9;
+    pointer-events: none;
+    transition:
+      opacity 0.3s ease,
+      filter 0.3s ease,
+      bottom 0.3s ease;
+    z-index: 0;
+  }
+
+  .cta-glow:hover::before {
+    opacity: 1;
+    filter: blur(12px);
+    bottom: -9px;
+  }
+
+  .cta-glow > a,
+  .cta-glow > button {
+    position: relative;
+    z-index: 1;
+    transition:
+      transform 0.3s ease,
+      background-color 0.25s ease,
+      color 0.25s ease;
+  }
+
+  .cta-glow:hover > a,
+  .cta-glow:hover > button {
+    transform: translateY(-1px);
+  }
+
+  /* Aura atmosférica suave nas bordas do hero (inspirada nas telas Dafi). */
+  .aura-hero {
+    background-image:
+      radial-gradient(circle at 8% 18%, rgba(125, 200, 255, 0.36) 0%, transparent 42%),
+      radial-gradient(circle at 92% 20%, rgba(255, 214, 79, 0.42) 0%, transparent 44%),
+      radial-gradient(circle at 86% 82%, rgba(255, 134, 189, 0.28) 0%, transparent 40%),
+      radial-gradient(circle at 14% 84%, rgba(167, 139, 250, 0.26) 0%, transparent 42%);
+  }
+
+  body.high-contrast .aura-hero,
+  body.light-theme .aura-hero {
+    background-image:
+      radial-gradient(circle at 10% 18%, rgba(90, 215, 255, 0.14) 0%, transparent 40%),
+      radial-gradient(circle at 90% 22%, rgba(255, 207, 90, 0.14) 0%, transparent 42%);
+  }
+
+  /* Aura luminosa suave para fundos de seções e páginas de autenticação/feedback. */
+  .aura-soft {
+    background-image:
+      radial-gradient(circle at 12% 20%, rgba(147, 197, 253, 0.32) 0%, transparent 45%),
+      radial-gradient(circle at 88% 15%, rgba(253, 224, 71, 0.38) 0%, transparent 45%),
+      radial-gradient(circle at 75% 88%, rgba(216, 180, 254, 0.34) 0%, transparent 45%),
+      radial-gradient(circle at 22% 85%, rgba(253, 186, 116, 0.28) 0%, transparent 42%);
+  }
+
+  body.high-contrast .aura-soft,
+  body.light-theme .aura-soft {
+    background-image:
+      radial-gradient(circle at 15% 20%, rgba(96, 165, 250, 0.14) 0%, transparent 45%),
+      radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.14) 0%, transparent 45%);
+  }
+
+  /* Faixa luminosa horizontal (estilo "Créer une matière" / "Ajouter un événement"). */
+  .aura-ribbon {
+    background: linear-gradient(95deg, #fef08a 0%, #fde68a 26%, #fbcfe8 64%, #e9d5ff 86%, #dbeafe 100%);
+  }
+
+  body.high-contrast .aura-ribbon,
+  body.light-theme .aura-ribbon {
+    background: linear-gradient(95deg, #27272a 0%, #312e81 100%);
+  }
+
+  /* Capas vivas em gradiente mesh/aquarela para cada trilha ABCode. */
+  .mesh-java {
+    background-color: #f97316;
+    background-image:
+      radial-gradient(at 18% 22%, #ff5722 0%, transparent 56%),
+      radial-gradient(at 84% 18%, #fde047 0%, transparent 58%),
+      radial-gradient(at 78% 86%, #9a3412 0%, transparent 62%),
+      radial-gradient(at 15% 88%, #fb923c 0%, transparent 55%);
+  }
+
+  .mesh-htmlecss {
+    background-color: #f472b6;
+    background-image:
+      radial-gradient(at 20% 24%, #fde68a 0%, transparent 55%),
+      radial-gradient(at 82% 22%, #c084fc 0%, transparent 58%),
+      radial-gradient(at 52% 60%, #fb7185 0%, transparent 58%),
+      radial-gradient(at 14% 85%, #60a5fa 0%, transparent 60%);
+  }
+
+  .mesh-sql {
+    background-color: #2563eb;
+    background-image:
+      radial-gradient(at 22% 20%, #38bdf8 0%, transparent 56%),
+      radial-gradient(at 72% 32%, #e0f2fe 0%, transparent 50%),
+      radial-gradient(at 85% 84%, #1e3a8a 0%, transparent 62%),
+      radial-gradient(at 16% 82%, #1d4ed8 0%, transparent 58%);
+  }
+
+  .mesh-python {
+    background-color: #a855f7;
+    background-image:
+      radial-gradient(at 16% 24%, #facc15 0%, transparent 58%),
+      radial-gradient(at 84% 22%, #c084fc 0%, transparent 56%),
+      radial-gradient(at 78% 88%, #3b0764 0%, transparent 62%),
+      radial-gradient(at 20% 84%, #eab308 0%, transparent 52%);
+  }
+
+  .mesh-javascript {
+    background-color: #22c55e;
+    background-image:
+      radial-gradient(at 18% 20%, #fde047 0%, transparent 58%),
+      radial-gradient(at 82% 24%, #4ade80 0%, transparent 55%),
+      radial-gradient(at 76% 86%, #14532d 0%, transparent 64%),
+      radial-gradient(at 16% 84%, #a3e635 0%, transparent 54%);
+  }
+
+  .mesh-ruby {
+    background-color: #e11d48;
+    background-image:
+      radial-gradient(at 22% 18%, #fda4af 0%, transparent 54%),
+      radial-gradient(at 80% 26%, #fb7185 0%, transparent 55%),
+      radial-gradient(at 74% 88%, #881337 0%, transparent 64%),
+      radial-gradient(at 16% 82%, #f43f5e 0%, transparent 55%);
+  }
+
+  /* Padrão sutil de pontos para fundos secundários. */
+  .dot-grid-bg {
+    background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  body.high-contrast .dot-grid-bg,
+  body.light-theme .dot-grid-bg {
+    background-image: radial-gradient(rgba(247, 247, 245, 0.1) 1px, transparent 1px);
+  }
+
+  /* Campo de formulário editorial reutilizável. */
+  .editorial-input {
+    @apply w-full rounded-xl border border-line bg-canvas px-4 py-3 text-[14px] text-ink outline-none transition-colors duration-200 placeholder:text-mute focus:border-ink focus:bg-surface;
+  }
+
+  body.high-contrast .editorial-input,
+  body.light-theme .editorial-input {
+    @apply border-hc-line bg-hc-canvas text-hc-ink placeholder:text-hc-sub focus:border-hc-ink focus:bg-hc-surface;
+  }
+
+  /* Superfície de card editorial. */
+  .editorial-card {
+    @apply rounded-[22px] border border-line/90 bg-surface/95 shadow-[0_2px_16px_rgba(17,17,17,0.03)] backdrop-blur-sm transition-all duration-200;
+  }
+
+  body.high-contrast .editorial-card,
+  body.light-theme .editorial-card {
+    @apply border-hc-line bg-hc-surface text-hc-ink;
+  }
+}

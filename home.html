@@ -1,160 +1,301 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ABCode | Home</title>
-    <link rel="stylesheet" href="css/style.css">
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/home.css">
-    <link rel="stylesheet" href="css/cursos.css">
-    <link rel="stylesheet" href="css/footer.css">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="shortcut icon" type="imagex/png" href="images/logoblog.ico">
-    <link href="https://fonts.googleapis.com/css2?family=Mohave:ital,wght@0,300..700;1,300..700&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-</head>
-<body> 
+  <head>
+    <!-- @include head.html title="ABCode | Home" -->
+  </head>
+  <body>
     <main>
-        <header class="header" id="header">
-            <div class="logo_header">
-                <a href="home.html"> <img src="images/logoABC.svg" class="img_logo_header" alt="Logo ABCode"> </a>
-            </div>
-            <div class="navigation_header">
-                <a href="/how-it-works.html">COMO FUNCIONA</a>
-                <a href="home.html#table-cursos">CURSOS</a>
-                <a href="login.html">ENTRAR</a>
-                <a href="login.html" class="ret_botao_navigation">CADASTRAR</a>
-            </div>
-        </header>
-        
-        <div class="acessibilidade-barra">
-            <a id="increase-font-size">
-                <img src="images/acessibilidade_A+.png" alt="Aumentar o tamanho da fonte" class="acessibilidade_icon" id="acessibilidade_icon_aumentar">
+      <!-- @include accessibility-bar.html -->
+
+      <!-- Hero full-viewport com aura luminosa + mãos dot-matrix/halftone ao vivo no canvas -->
+      <section class="aura-hero relative h-screen min-h-[660px] overflow-hidden">
+        <canvas id="dots" aria-hidden="true" class="absolute inset-0 block h-full w-full"></canvas>
+
+        <!-- @include header.html -->
+
+        <div class="absolute top-[24.5%] left-1/2 z-[3] w-[min(92vw,720px)] -translate-x-1/2 text-center max-[760px]:top-[20%]">
+          <h1 class="text-[clamp(38px,3.75vw,68px)] leading-[1.04] font-medium tracking-[-0.035em] text-ink contrast:text-hc-ink">
+            <span class="block text-mute contrast:text-hc-sub">A programação é</span>
+            para todos.
+          </h1>
+          <p class="mx-auto mt-[20px] max-w-[360px] text-[clamp(13px,1.02vw,15.5px)] leading-[1.4] text-sub contrast:text-hc-sub">
+            Não estamos construindo apenas uma plataforma. Estamos construindo um lugar onde todos pertencem.
+          </p>
+          <div class="cta-glow mt-[clamp(34px,3.6vw,52px)]">
+            <a
+              href="/cadastrar.html"
+              class="inline-block rounded-full bg-ink px-[20px] py-[11px] text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+            >
+              Começar gratuitamente
             </a>
-            <a id="decrease-font-size">
-                <img src="images/acessibilidade_A-.png" alt="Diminuir o tamanho da fonte" class="acessibilidade_icon" id="acessibilidade_icon_diminuir">
-            </a>
-            <a id="toggle-high-contrast">
-                <img src="images/acessibilidade_contraste.png" alt="Alto contraste" class="acessibilidade_icon" id="acessibilidade_icon_contraste">
-            </a>
-            <a id="read-text">
-                <img src="images/acessibilidade_audio.png" alt="Iniciar leitura" class="acessibilidade_icon" id="acessibilidade_icon_audio">
-            </a>
-            <a id="pause-text" class="hidden">
-                <img src="images/acessibilidade_audio_pausa.png" alt="Pausar leitura" class="acessibilidade_icon" id="acessibilidade_icon_pause">
-            </a>
-            <a id="stop-text" class="hidden">
-                <img src="images/acessibilidade_audio_stopped.png" alt="Parar leitura" class="acessibilidade_icon" id="acessibilidade_icon_stopped">
-            </a>
+          </div>
         </div>
 
-        <section class="container"> 
-            <div class="nome_barra_mkt">
-                <span class="A-programao-para-todos">
-                    A programação é para
-                    <span class="text-style-1">todos</span>
-                </span>
-            </div>
+        <div
+          aria-label="Trilhas disponíveis"
+          class="absolute bottom-[clamp(28px,6vh,64px)] z-[3] flex w-full flex-wrap items-center justify-center gap-[clamp(26px,4.6vw,66px)] px-[16px] text-[clamp(14px,1.18vw,17px)] font-medium tracking-[-0.01em] text-logo max-[760px]:gap-x-[24px] max-[760px]:gap-y-[14px] max-[760px]:text-[13px] contrast:text-hc-sub"
+        >
+          <a href="/pags_cursos/java/java.html" class="inline-flex items-center gap-[7px] transition-colors duration-200 hover:text-[#ea580c] contrast:hover:text-hc-ink">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M3 15c0-7 5-12 14-12-1 9-6 14-13 13l-1 2-2-1z" />
+            </svg>
+            <span>Java</span>
+          </a>
+          <a href="/pags_cursos/htmlecss.html" class="inline-flex items-center gap-[7px] transition-colors duration-200 hover:text-[#db2777] contrast:hover:text-hc-ink">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 1l8 4.5v9L10 19l-8-4.5v-9zM10 6l-4 2.3v4.4L10 15l4-2.3V8.3z" />
+            </svg>
+            <span>HTML &amp; CSS</span>
+          </a>
+          <a href="/pags_cursos/sql.html" class="inline-flex items-center gap-[7px] transition-colors duration-200 hover:text-[#2563eb] contrast:hover:text-hc-ink">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M1 5q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0zm0 7q4.5-3 9 0t9 0v3q-4.5 3-9 0t-9 0z" />
+            </svg>
+            <span>SQL</span>
+          </a>
+          <a href="/pags_cursos/python.html" class="inline-flex items-center gap-[7px] transition-colors duration-200 hover:text-[#9333ea] contrast:hover:text-hc-ink">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 1a9 9 0 110 18 9 9 0 010-18zm0 3a6 6 0 100 12 6 6 0 000-12zm0 3a3 3 0 110 6 3 3 0 010-6z" />
+            </svg>
+            <span>Python</span>
+          </a>
+          <a href="/pags_cursos/javascript.html" class="inline-flex items-center gap-[7px] transition-colors duration-200 hover:text-[#16a34a] contrast:hover:text-hc-ink">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M1 17L7 6l3 5 3-7 6 13z" />
+            </svg>
+            <span>JavaScript</span>
+          </a>
+          <a href="/pags_cursos/ruby.html" class="inline-flex items-center gap-[7px] transition-colors duration-200 hover:text-[#e11d48] contrast:hover:text-hc-ink">
+            <svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+              <path d="M10 1l9 4-9 4-9-4zm-9 8l9 4 9-4v3l-9 4-9-4zm0 5l9 4 9-4v2l-9 4-9-4z" />
+            </svg>
+            <span>Ruby</span>
+          </a>
+        </div>
+      </section>
 
+      <!-- Catálogo de trilhas com capas mesh vibrantes -->
+      <section id="table-cursos" class="border-t border-line px-6 py-24 contrast:border-hc-line">
+        <div class="mx-auto max-w-6xl">
+          <div class="mb-12 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-                <img src="images/p_foguete.svg" alt="Ilustração de uma pessoa com notebook abordo de um foguete" class="img_barra_mkt">
+              <span class="inline-block rounded-full bg-[#fef08a] px-3 py-1 text-[11px] font-semibold tracking-[0.05em] text-[#713f12] uppercase contrast:bg-hc-surface contrast:text-hc-ink">Formações abertas · 6 trilhas</span>
+              <h2 class="mt-3 text-[clamp(28px,3.2vw,44px)] leading-[1.06] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">
+                <span class="text-mute contrast:text-hc-sub">Escolha sua</span> próxima trilha.
+              </h2>
             </div>
-        </section>
+            <p class="max-w-sm text-[14.5px] leading-[1.5] text-sub contrast:text-hc-sub">
+              Conteúdo estruturado em módulos práticos, projetos de portfólio e recursos pensados para acessibilidade.
+            </p>
+          </div>
 
-        <section class="table_cursos" id="table-cursos">
-            <table>
-                <tr>
-                    <td><a href="pags_cursos/java/java.html"><img src="images/Java.png" alt="imagem curso java" class="table_cursos_img"></a></td>   
-                    <td><a href="pags_cursos/htmlecss.html"><img src="images/htmlecss.png" alt= "imagem curso html e css" class="table_cursos_img"></a> </td>
-                    <td><a href="pags_cursos/sql.html"><img src="images/SQL.png" alt="imagem curso sql" class="table_cursos_img"></a></td>
-
-                </tr>
-                <tr>
-                    <td><a href="pags_cursos/python.html"><img src="images/Python.png" alt="imagem curso python" class="table_cursos_img"></a></td>
-                    <td><a href="pags_cursos/javascript.html"><img src="images/javascript.png" alt="imagem curso javascript" class="table_cursos_img"></a></td>
-                    <td><a href="pags_cursos/ruby.html"> <img src="images/RUBY.png" alt="imagem curso ruby" class="table_cursos_img"></a></td>
-                </tr>
-            </table>
-        </section>
-
-        <section class="grid_home">
-            <div class="home_text">
-                <span class="name_ecossistema">
-                    Junte-se ao nosso ecossistema e 
-                    <span class="name_eco_style2">transforme o mundo</span>
-                    com a gente!
+          <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+            <a href="/pags_cursos/java/java.html" class="editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(249,115,22,0.16)]">
+              <div class="mesh-java relative flex h-44 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/22 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md">BACK-END</span>
+                  <span class="text-[12px] font-medium text-white/90">76h · 7 projetos</span>
+                </div>
+                <div>
+                  <h3 class="text-[26px] leading-none font-semibold tracking-[-0.025em]">Java</h3>
+                  <p class="mt-1 text-[12.5px] text-white/85">7 módulos · Spring Framework</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2">
+                <p class="text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
+                  Linguagem robusta, portátil e versátil — de aplicativos móveis a sistemas empresariais de grande escala.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-1 contrast:text-hc-ink">
+                  Explorar trilha <span aria-hidden="true">→</span>
                 </span>
-            </div>
-
-            <div class="table-ecossistema">
-                <table>
-                    <tr>
-                        <td> <div class="table_column_ecossistema"><img src="images/icon-world.svg" alt="icone de um globo terrestre minimalista" class="vector"> <span class="Ensino-gratuito-e-aberto-para-todo-o-mundo">
-                            Ensino
-                            <span class="text-style-1">gratuito</span>
-                            e
-                            <span class="text-style-1">aberto</span>
-                            para todo o mundo
-                        </span> </div> </td>
-                        
-                        <td> <div class="table_column_ecossistema"><img src="images/icon-map-marker.svg" alt="icone de um globo terrestre minimalista" class="vector"> <span class="Trilha-de-carreiras-para-todo-tipo-de-perfis-profissionais">
-                            Trilha de
-                            <span class="text-style-1">carreiras</span>
-                            para
-                            <span class="text-style-1">todo</span>
-                            tipo de perfis profissionais
-                        </span> </div> </td>
-
-                    <tr>
-                        <td> <div class="table_column_ecossistema"><img src="images/icon-smile.svg" alt="icone de um emoji sorrindo minimalista" class="vector"> <span class="Trilha-de-carreiras-para-todo-tipo-de-perfis-profissionais">
-                            Plataforma
-                            <span class="text-style-1">Inclusiva</span>
-                            para pessoas com deficiências 
-                            <span class="text-style-1">visuais</span>
-                            e
-                            <span class="text-style-1">auditivas</span>
-                        </span> </div> </td>
-
-                        <td> <div class="table_column_ecossistema"><img src="images/icon-diploma.svg" alt="icone de um emoji sorrindo minimalista" class="vector"> <span class="Trilha-de-carreiras-para-todo-tipo-de-perfis-profissionais">
-                            <span class="text-style-1">Certificação</span>
-                            de progresso e
-                            <span class="text-style-1">Badges</span>
-                            digitais
-                        </span> </div> </td>
-                    </tr>
-                </table>
-            </div>
-    </section>
-
-    <div class="center-container">
-        <p class="reminder_text">and remind this, anybody can code :)</p>
-      </div>
-
-
-      <footer class="footer" id="footer">
-        <div class="logo_footer">
-            <a href="home.html"> <img src="images/logoABC.svg" class="img_logo_footer" alt="Logo ABCode"> </a>
-        </div>
-        <div>
-            <div class="txt_link">
-            <span >Links úteis</span>
-            </div>
-        <div class="navigation_footer">
-            <a href="https://www.instagram.com/abcode.br?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="> <img src="images/logo_insta.svg" alt="Icone Instagram" class="icon_logo"> </a>
-            <a id="redirectButton" class="button-image">
-                <img src="images/logo_github.svg" alt="Ícone Github" class="icon_logo">
+              </div>
             </a>
-            <a href="https://ig.me/m/abcode.br"> <img src="images/logo_disc.svg" alt="Icone Discord" class="icon_logo"> </a>
-            <a href="https://ig.me/m/abcode.br"> <img src="images/logo_wpp.svg" alt="Icone Whatsapp" class="icon_logo"> </a>
-            <a href=https://youtu.be/dpzzqZaHDDc?si=Oiqf9mN_l0n501_y> <img src="images/logo_youtube.svg" alt="Icone Youtube" class="icon_logo"> </a>
+
+            <a href="/pags_cursos/htmlecss.html" class="editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(244,114,182,0.18)]">
+              <div class="mesh-htmlecss relative flex h-44 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/22 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md">FRONT-END</span>
+                  <span class="text-[12px] font-medium text-white/90">76h · 7 projetos</span>
+                </div>
+                <div>
+                  <h3 class="text-[26px] leading-none font-semibold tracking-[-0.025em]">HTML e CSS</h3>
+                  <p class="mt-1 text-[12.5px] text-white/85">7 módulos · Design &amp; Responsividade</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2">
+                <p class="text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
+                  Fundamentos da web moderna: estrutura semântica, layouts responsivos e interfaces acessíveis do zero.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-1 contrast:text-hc-ink">
+                  Explorar trilha <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="/pags_cursos/sql.html" class="editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(37,99,235,0.18)]">
+              <div class="mesh-sql relative flex h-44 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/22 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md">DADOS</span>
+                  <span class="text-[12px] font-medium text-white/90">76h · 7 projetos</span>
+                </div>
+                <div>
+                  <h3 class="text-[26px] leading-none font-semibold tracking-[-0.025em]">SQL</h3>
+                  <p class="mt-1 text-[12.5px] text-white/85">7 módulos · Bancos Relacionais</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2">
+                <p class="text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
+                  Modelagem relacional, consultas avançadas, otimização de desempenho e segurança em bancos de dados.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-1 contrast:text-hc-ink">
+                  Explorar trilha <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="/pags_cursos/python.html" class="editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(168,85,247,0.18)]">
+              <div class="mesh-python relative flex h-44 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/22 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md">VERSÁTIL</span>
+                  <span class="text-[12px] font-medium text-white/90">76h · 11 projetos</span>
+                </div>
+                <div>
+                  <h3 class="text-[26px] leading-none font-semibold tracking-[-0.025em]">Python</h3>
+                  <p class="mt-1 text-[12.5px] text-white/85">7 módulos · Django Framework</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2">
+                <p class="text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
+                  De scripts simples a projetos completos com Django. Clareza e poder para iniciantes e profissionais.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-1 contrast:text-hc-ink">
+                  Explorar trilha <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="/pags_cursos/javascript.html" class="editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(34,197,94,0.18)]">
+              <div class="mesh-javascript relative flex h-44 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/22 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md">INTERATIVO</span>
+                  <span class="text-[12px] font-medium text-white/90">76h · 7 projetos</span>
+                </div>
+                <div>
+                  <h3 class="text-[26px] leading-none font-semibold tracking-[-0.025em]">JavaScript</h3>
+                  <p class="mt-1 text-[12.5px] text-white/85">7 módulos · DOM &amp; Async</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2">
+                <p class="text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
+                  Domine a linguagem dinâmica da web: manipulação do DOM, programação assíncrona e aplicações modernas.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-1 contrast:text-hc-ink">
+                  Explorar trilha <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+
+            <a href="/pags_cursos/ruby.html" class="editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1.5 hover:shadow-[0_14px_34px_rgba(225,29,72,0.18)]">
+              <div class="mesh-ruby relative flex h-44 flex-col justify-between overflow-hidden rounded-[16px] p-5 text-white">
+                <div class="flex items-center justify-between">
+                  <span class="rounded-full bg-white/22 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.03em] backdrop-blur-md">EXPRESSIVO</span>
+                  <span class="text-[12px] font-medium text-white/90">76h · 7 projetos</span>
+                </div>
+                <div>
+                  <h3 class="text-[26px] leading-none font-semibold tracking-[-0.025em]">Ruby</h3>
+                  <p class="mt-1 text-[12.5px] text-white/85">7 módulos · Ruby on Rails</p>
+                </div>
+              </div>
+              <div class="flex flex-1 flex-col justify-between px-2.5 pt-4 pb-2">
+                <p class="text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
+                  Sintaxe elegante e produtiva orientada a objetos, ideal para desenvolvimento web com Ruby on Rails.
+                </p>
+                <span class="mt-5 inline-flex items-center gap-1.5 text-[13.5px] font-medium text-ink transition-transform duration-200 group-hover:translate-x-1 contrast:text-hc-ink">
+                  Explorar trilha <span aria-hidden="true">→</span>
+                </span>
+              </div>
+            </a>
+          </div>
         </div>
+      </section>
+
+      <!-- Ecossistema ABCode com cards coloridos suaves -->
+      <section class="border-t border-line px-6 py-24 contrast:border-hc-line">
+        <div class="mx-auto grid max-w-6xl grid-cols-1 items-center gap-14 lg:grid-cols-12">
+          <div class="lg:col-span-5">
+            <span class="inline-block rounded-full bg-[#e9d5ff] px-3 py-1 text-[11px] font-semibold tracking-[0.05em] text-[#581c87] uppercase contrast:bg-hc-surface contrast:text-hc-ink">Ecossistema inclusivo</span>
+            <h2 class="mt-3 text-[clamp(30px,3.4vw,46px)] leading-[1.06] font-medium tracking-[-0.032em] text-ink contrast:text-hc-ink">
+              <span class="text-mute contrast:text-hc-sub">Junte-se ao nosso ecossistema e</span>
+              transforme o mundo com a gente.
+            </h2>
+            <p class="mt-4 text-[15px] leading-[1.55] text-sub contrast:text-hc-sub">
+              Educação tecnológica pensada para remover barreiras — com leitura em voz alta, alto contraste, escala tipográfica e trilhas gratuitas.
+            </p>
+            <a
+              href="/cadastrar.html"
+              class="aura-ribbon mt-7 flex items-center justify-between rounded-2xl px-5 py-3.5 text-[14px] font-medium text-ink transition-transform duration-200 hover:-translate-y-0.5 contrast:text-hc-ink"
+            >
+              <span>Comece sua jornada gratuita hoje</span>
+              <span class="flex h-7 w-7 items-center justify-center rounded-full bg-white text-ink shadow-sm" aria-hidden="true">+</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+            <div class="editorial-card p-6 hover:-translate-y-0.5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#e0f2fe]">
+                <img src="/images/icon-world.svg" alt="" aria-hidden="true" class="h-6 w-6 brightness-0" />
+              </div>
+              <h3 class="mt-4 text-[16px] font-medium tracking-[-0.015em] text-ink contrast:text-hc-ink">Ensino gratuito e aberto</h3>
+              <p class="mt-1.5 text-[13.5px] leading-[1.5] text-sub contrast:text-hc-sub">Acesso livre ao conhecimento de programação para todo o mundo.</p>
+            </div>
+
+            <div class="editorial-card p-6 hover:-translate-y-0.5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#fef08a]">
+                <img src="/images/icon-map-marker.svg" alt="" aria-hidden="true" class="h-6 w-6 brightness-0" />
+              </div>
+              <h3 class="mt-4 text-[16px] font-medium tracking-[-0.015em] text-ink contrast:text-hc-ink">Trilha de carreiras</h3>
+              <p class="mt-1.5 text-[13.5px] leading-[1.5] text-sub contrast:text-hc-sub">Caminhos estruturados para todo tipo de perfil profissional.</p>
+            </div>
+
+            <div class="editorial-card p-6 hover:-translate-y-0.5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#ffe4e6]">
+                <img src="/images/icon-smile.svg" alt="" aria-hidden="true" class="h-6 w-6 brightness-0" />
+              </div>
+              <h3 class="mt-4 text-[16px] font-medium tracking-[-0.015em] text-ink contrast:text-hc-ink">Plataforma inclusiva</h3>
+              <p class="mt-1.5 text-[13.5px] leading-[1.5] text-sub contrast:text-hc-sub">Projetada para pessoas com deficiências visuais e auditivas.</p>
+            </div>
+
+            <div class="editorial-card p-6 hover:-translate-y-0.5">
+              <div class="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#dcfce7]">
+                <img src="/images/icon-diploma.svg" alt="" aria-hidden="true" class="h-6 w-6 brightness-0" />
+              </div>
+              <h3 class="mt-4 text-[16px] font-medium tracking-[-0.015em] text-ink contrast:text-hc-ink">Certificação e Badges</h3>
+              <p class="mt-1.5 text-[13.5px] leading-[1.5] text-sub contrast:text-hc-sub">Acompanhamento de progresso e conquistas digitais por módulo.</p>
+            </div>
+          </div>
         </div>
-      </footer>
-        </main>
-        <script src="javascript/acessibility.js"></script>
-        <script src="javascript/footer.js"></script>
-    </body>
+      </section>
+
+      <!-- Encerramento com aura luminosa -->
+      <section class="aura-soft border-t border-line px-6 py-24 text-center contrast:border-hc-line">
+        <div class="mx-auto max-w-2xl">
+          <p class="text-[clamp(26px,3.2vw,42px)] leading-[1.15] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">
+            and remind this, <span class="text-sub contrast:text-hc-sub">anybody can code :)</span>
+          </p>
+          <div class="cta-glow mt-8">
+            <a
+              href="/how-it-works.html"
+              class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+            >
+              Conheça como funciona
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- @include footer.html -->
+    </main>
+
+    <script type="module" src="/src/pages/home.js"></script>
+  </body>
 </html>

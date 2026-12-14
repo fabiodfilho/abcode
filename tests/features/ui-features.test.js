@@ -1,0 +1,75 @@
+import { describe, expect, it, vi } from 'vitest';
+import { STORAGE_KEYS } from '../../src/config/constants.js';
+import { initAccessibility } from '../../src/features/accessibility.js';
+import { initCoursePage } from '../../src/features/course-renderer.js';
+import { createCourseProgressService } from '../../src/services/course-progress.js';
+import { createStorageAdapter } from '../../src/services/storage.js';
+
+describe('initAccessibility', () => {
+  it('alterna tema claro/escuro, persiste estado e limita escala da fonte', () => {
+    document.body.className = '';
+    document.body.innerHTML = `
+      <div data-a11y-bar>
+        <button data-a11y-action="increase-font"></button>
+        <button data-a11y-action="decrease-font"></button>
+        <button data-a11y-action="toggle-contrast" aria-pressed="false"></button>
+        <button data-a11y-action="read"></button>
+        <button data-a11y-action="pause" class="hidden"></button>
+        <button data-a11y-action="resume" class="hidden"></button>
+      </div>
+      <p style="font-size: 16px">Texto de teste</p>
+    `;
+
+    const storage = createStorageAdapter(null);
+    const controller = initAccessibility({ doc: document, win: window, storage });
+
+    expect(controller.getTheme()).toBe('dark');
+
+    document.querySelector('[data-a11y-action="toggle-contrast"]').click();
+    expect(document.body.classList.contains('light-theme')).toBe(true);
+    expect(storage.getItem(STORAGE_KEYS.THEME_LIGHT)).toBe('true');
+
+    // Respeita limite máximo ao clicar várias vezes
+    for (let i = 0; i < 15; i += 1) {
+      document.querySelector('[data-a11y-action="increase-font"]').click();
+    }
+    const finalSize = Number.parseFloat(document.querySelector('p').style.fontSize);
+    expect(finalSize).toBeGreaterThan(16);
+    expect(finalSize).toBeLessThanOrEqual(16 * 1.6 + 0.1);
+  });
+});
+
+describe('initCoursePage', () => {
+  it('renderiza curso solicitado, cria checkboxes e notifica conclusão', () => {
+    document.body.innerHTML = `
+      <main data-course="sql">
+        <div id="descricao-curso"></div>
+        <section id="dados-curso"></section>
+        <section id="modulos-curso"></section>
+      </main>
+    `;
+
+    const progress = createCourseProgressService(createStorageAdapter(null));
+    const notify = vi.fn();
+
+    const course = initCoursePage({
+      doc: document,
+      search: '',
+      progress,
+      notify,
+      delayMs: 0,
+    });
+
+    expect(course.slug).toBe('sql');
+    expect(document.querySelector('#descricao-curso').textContent).toContain('SQL');
+    expect(document.querySelector('#modulos-curso').textContent).toContain('Bancos de Dados Relacionais');
+
+    const firstCheckbox = document.querySelector('#modulo-0');
+    expect(firstCheckbox).not.toBeNull();
+    firstCheckbox.checked = true;
+    firstCheckbox.dispatchEvent(new Event('change'));
+
+    expect(progress.isModuleCompleted(course.titulo, 0)).toBe(true);
+    expect(notify).toHaveBeenCalledTimes(1);
+  });
+});

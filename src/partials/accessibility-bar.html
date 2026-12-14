@@ -1,0 +1,73 @@
+<div
+  role="toolbar"
+  aria-label="Recursos de acessibilidade"
+  data-a11y-bar
+  class="fixed top-1/2 left-4 z-40 flex -translate-y-1/2 flex-col items-center gap-1.5 rounded-full border border-line bg-surface/92 p-1.5 shadow-[0_8px_28px_rgba(17,17,17,0.08)] backdrop-blur-md transition-opacity duration-200 max-[760px]:top-auto max-[760px]:right-4 max-[760px]:bottom-4 max-[760px]:left-auto max-[760px]:translate-y-0 max-[760px]:flex-row contrast:border-hc-line contrast:bg-hc-surface/92"
+>
+  <button
+    type="button"
+    data-a11y-action="increase-font"
+    aria-label="Aumentar o tamanho da fonte"
+    title="Aumentar fonte"
+    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#fef08a] text-[11px] font-semibold text-ink transition-transform duration-150 hover:scale-105 contrast:bg-hc-ink contrast:text-hc-canvas"
+  >
+    A+
+  </button>
+  <button
+    type="button"
+    data-a11y-action="decrease-font"
+    aria-label="Diminuir o tamanho da fonte"
+    title="Diminuir fonte"
+    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[11px] font-semibold text-ink transition-colors duration-150 hover:bg-[#e0f2fe] contrast:text-hc-ink contrast:hover:bg-hc-ink/15"
+  >
+    A-
+  </button>
+  <button
+    type="button"
+    data-a11y-action="toggle-contrast"
+    aria-label="Alternar alto contraste"
+    aria-pressed="false"
+    title="Alto contraste"
+    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-[#f3e8ff] contrast:text-hc-ink contrast:hover:bg-hc-ink/15"
+  >
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+      <circle cx="10" cy="10" r="7.5" />
+      <path d="M10 2.5a7.5 7.5 0 0 1 0 15z" fill="currentColor" stroke="none" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    data-a11y-action="read"
+    aria-label="Iniciar leitura em voz alta"
+    title="Ouvir página"
+    class="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-ink transition-colors duration-150 hover:bg-[#ffe4e6] contrast:text-hc-ink contrast:hover:bg-hc-ink/15"
+  >
+    <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 8v4h3.5L11 16V4L6.5 8H3z" />
+      <path d="M14.5 7.2a4.2 4.2 0 0 1 0 5.6M16.8 4.8a7.5 7.5 0 0 1 0 10.4" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    data-a11y-action="pause"
+    aria-label="Pausar leitura em voz alta"
+    title="Pausar leitura"
+    class="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#fed7aa] text-ink transition-transform duration-150 hover:scale-105 contrast:bg-hc-ink contrast:text-hc-canvas"
+  >
+    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <rect x="4.5" y="3.5" width="3.8" height="13" rx="1" />
+      <rect x="11.7" y="3.5" width="3.8" height="13" rx="1" />
+    </svg>
+  </button>
+  <button
+    type="button"
+    data-a11y-action="resume"
+    aria-label="Retomar leitura em voz alta"
+    title="Retomar leitura"
+    class="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full bg-[#bbf7d0] text-ink transition-transform duration-150 hover:scale-105 contrast:bg-hc-ink contrast:text-hc-canvas"
+  >
+    <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+      <path d="M5.5 3.8 16 10 5.5 16.2z" />
+    </svg>
+  </button>
+</div>
