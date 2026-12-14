@@ -1,10 +1,3 @@
-/**
- * Hero interativo Dot-Matrix / LED Halftone (mãos em movimento contínuo).
- * Renderizado quadro a quadro em <canvas> usando uma folha 2x2 de mãos
- * como fonte de luminância, com glitch dissolve entre poses, shimmer e
- * desalinhamento periódico de linhas.
- */
-
 export const HANDS_SHEET_URL =
   'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261030_025250_100df7b8-31fd-4614-aa4a-c1b7d5b6b273.png&w=1600&q=85';
 
@@ -165,7 +158,6 @@ export function initDotMatrixHands({ canvasId = 'dots', doc = document, win = wi
     const angle = (2 * Math.PI * t) / LOOP_SECONDS;
     const portrait = H > W;
 
-    // Preenche campos em branco e desenha poses A e B
     ctxA.fillStyle = '#ffffff';
     ctxA.fillRect(0, 0, cols, rows);
     drawHand(ctxA, tiles.LA, true, angle, portrait);

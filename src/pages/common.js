@@ -1,9 +1,7 @@
 import { initAccessibility } from '../features/accessibility.js';
 import { initFooter } from '../features/footer.js';
 
-export function bootCommon() {
+document.addEventListener('DOMContentLoaded', () => {
   initAccessibility();
   initFooter();
-}
-
-document.addEventListener('DOMContentLoaded', bootCommon);
+});

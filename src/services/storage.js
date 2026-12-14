@@ -1,8 +1,3 @@
-/**
- * Abstração segura de armazenamento (localStorage / sessionStorage) com
- * fallback em memória quando o storage do navegador não está disponível
- * (ex.: modo privado restrito ou cota excedida).
- */
 export function createStorageAdapter(backend) {
   const memoryFallback = new Map();
 
@@ -12,7 +7,7 @@ export function createStorageAdapter(backend) {
         return backend.getItem(key);
       }
     } catch {
-      // Fallback silencioso para memória
+      // Fallback para memória
     }
     return memoryFallback.has(key) ? memoryFallback.get(key) : null;
   }
@@ -24,7 +19,7 @@ export function createStorageAdapter(backend) {
         return true;
       }
     } catch {
-      // Fallback silencioso para memória
+      // Fallback para memória
     }
     memoryFallback.set(key, String(value));
     return false;
@@ -36,7 +31,7 @@ export function createStorageAdapter(backend) {
         backend.removeItem(key);
       }
     } catch {
-      // Ignora erro de backend
+      // Ignora
     }
     memoryFallback.delete(key);
   }
@@ -61,13 +56,7 @@ export function createStorageAdapter(backend) {
     }
   }
 
-  return Object.freeze({
-    getItem,
-    setItem,
-    removeItem,
-    getJson,
-    setJson,
-  });
+  return Object.freeze({ getItem, setItem, removeItem, getJson, setJson });
 }
 
 function resolveBrowserStorage(kind) {

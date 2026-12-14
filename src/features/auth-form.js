@@ -1,9 +1,5 @@
 import { authService as defaultAuthService } from '../services/auth.js';
 
-/**
- * Controla os formulários de Login (`data-auth-form="login"`) e
- * Cadastro (`data-auth-form="register"`).
- */
 export function initAuthForm({
   doc = document,
   auth = defaultAuthService,

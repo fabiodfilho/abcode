@@ -1,25 +1,24 @@
-<section class="relative overflow-hidden border-b border-line px-6 pt-14 pb-16 contrast:border-hc-line">
+<section class="px-6 pt-10 pb-8">
   <div class="mx-auto max-w-5xl">
-    <div class="relative overflow-hidden rounded-[28px] p-8 text-white shadow-[0_14px_40px_rgba(17,17,17,0.12)] sm:p-12 {{meshClass}}">
-      <div class="absolute inset-0 bg-gradient-to-t from-black/55 via-black/15 to-transparent" aria-hidden="true"></div>
-      <div class="relative z-[1] max-w-2xl">
-        <span class="inline-flex items-center gap-2 rounded-full bg-white/20 px-3.5 py-1 text-[12px] font-medium text-white backdrop-blur-md">
-          <span class="h-1.5 w-1.5 rounded-full bg-[#fef08a]"></span>
-          Trilha ABCode · Gratuita e Inclusiva
-        </span>
-        <h1 class="mt-5 text-[clamp(40px,5.2vw,68px)] leading-[1.03] font-medium tracking-[-0.035em] text-white">{{heading}}</h1>
-        <div id="descricao-curso" class="mt-4 text-[clamp(14.5px,1.15vw,16.5px)] leading-[1.55] text-white/90"></div>
-      </div>
+    <div class="{{meshClass}} relative overflow-hidden rounded-[28px] px-8 py-14 text-center text-white shadow-[0_14px_40px_rgba(17,17,17,0.12)] sm:px-14 sm:py-20">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/25 px-3.5 py-1 text-[12px] font-semibold tracking-[0.03em] text-white backdrop-blur-md">
+        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+        Trilha ABCode · Gratuita e Inclusiva
+      </span>
+      <h1 class="mt-5 text-[clamp(40px,5.2vw,72px)] leading-[1.03] font-semibold tracking-[-0.035em] text-white drop-shadow-xs">{{heading}}</h1>
+      <div id="descricao-curso" class="mx-auto mt-5 max-w-2xl text-[clamp(14px,1.15vw,16.5px)] leading-[1.55] text-white/92"></div>
     </div>
   </div>
 </section>
 
-<section id="dados-curso" class="mx-auto max-w-5xl px-6 py-10"></section>
+<section id="dados-curso" class="mx-auto max-w-5xl px-6 py-8"></section>
 
-<section class="mx-auto max-w-5xl px-6 pb-16">
+<section class="mx-auto max-w-5xl px-6 pt-4 pb-16">
   <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
     <div class="lg:col-span-5">
-      <span class="inline-block rounded-full bg-[#fef08a] px-3 py-1 text-[11px] font-semibold tracking-[0.04em] text-[#713f12] uppercase contrast:bg-hc-surface contrast:text-hc-ink">Grade curricular</span>
+      <span class="inline-flex items-center rounded-full bg-aura-yellow px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">
+        Grade curricular
+      </span>
       <h2 class="mt-4 text-[clamp(30px,3.2vw,44px)] leading-[1.06] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">
         <span class="block text-mute contrast:text-hc-sub">O que você vai</span>
         estudar <span class="font-normal italic">{/}</span>
@@ -39,7 +38,7 @@
         </span>
         <a
           href="/pags_cursos/feedback.html"
-          class="inline-flex items-center rounded-full border border-line bg-surface px-5 py-2.5 text-[13.5px] font-medium text-ink transition-colors duration-200 hover:border-ink contrast:border-hc-line contrast:bg-hc-surface contrast:text-hc-ink"
+          class="dafi-pill-aura inline-flex items-center rounded-full px-5 py-2.5 text-[13.5px] font-medium text-ink transition-transform duration-200 hover:-translate-y-px contrast:border contrast:border-hc-line contrast:text-hc-ink"
         >
           Enviar feedback
         </a>

@@ -18,33 +18,38 @@ function renderStats(container, course) {
   grid.className = 'grid grid-cols-1 gap-4 sm:grid-cols-3';
 
   const items = [
-    { value: course.dados.horasConteudo, label: 'Horas de conteúdo', chip: 'bg-[#fef08a] text-[#713f12]', tag: 'Duração' },
+    { value: course.dados.horasConteudo, label: 'Horas de conteúdo', chip: 'Carga horária', tint: 'bg-aura-sky/75' },
     {
       value: course.dados.projetos,
       label: 'Projetos para o seu portfólio',
-      chip: 'bg-[#e0f2fe] text-[#075985]',
-      tag: 'Prática',
+      chip: 'Prática',
+      tint: 'bg-aura-yellow/85',
     },
-    { value: course.dados.desafios, label: 'Desafios de código', chip: 'bg-[#dcfce7] text-[#166534]', tag: 'Evolução' },
+    { value: course.dados.desafios, label: 'Desafios de código', chip: 'Exercícios', tint: 'bg-aura-lilac/80' },
   ];
 
   for (const item of items) {
     const card = document.createElement('div');
     card.className = 'editorial-card flex flex-col justify-between p-6 hover:-translate-y-0.5';
 
-    const tagEl = document.createElement('span');
-    tagEl.className = `inline-block w-fit rounded-full px-2.5 py-0.5 text-[11px] font-semibold ${item.chip} contrast:bg-hc-canvas contrast:text-hc-ink`;
-    tagEl.textContent = item.tag;
+    const top = document.createElement('div');
+    top.className = 'flex items-center justify-between gap-2';
 
     const numberEl = document.createElement('div');
-    numberEl.className = 'mt-4 text-[44px] leading-none font-medium tracking-[-0.04em] text-ink contrast:text-hc-ink';
+    numberEl.className = 'text-[42px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink';
     numberEl.textContent = item.value;
 
+    const chipEl = document.createElement('span');
+    chipEl.className = `rounded-full ${item.tint} px-2.5 py-1 text-[11px] font-semibold tracking-[0.03em] text-ink uppercase contrast:bg-hc-canvas contrast:text-hc-ink`;
+    chipEl.textContent = item.chip;
+
+    top.append(numberEl, chipEl);
+
     const labelEl = document.createElement('div');
-    labelEl.className = 'mt-2 text-[14px] text-sub contrast:text-hc-sub';
+    labelEl.className = 'mt-3 text-[14px] text-sub contrast:text-hc-sub';
     labelEl.textContent = item.label;
 
-    card.append(tagEl, numberEl, labelEl);
+    card.append(top, labelEl);
     grid.append(card);
   }
 
@@ -54,8 +59,55 @@ function renderStats(container, course) {
 function renderModules(container, course, { progress, notify, delayMs }) {
   container.textContent = '';
 
+  const total = course.modulos.length;
+
+  // Cabeçalho de progresso vivo (estilo Dafi)
+  const progressBox = document.createElement('div');
+  progressBox.className = 'mb-6 rounded-2xl bg-canvas p-4 contrast:bg-hc-canvas';
+
+  const progressRow = document.createElement('div');
+  progressRow.className = 'flex items-center justify-between text-[13px]';
+
+  const progressLabel = document.createElement('span');
+  progressLabel.className = 'font-medium text-ink contrast:text-hc-ink';
+
+  const progressPct = document.createElement('span');
+  progressPct.className = 'rounded-full bg-aura-mint px-2.5 py-0.5 text-[12px] font-semibold text-[#166534] contrast:bg-hc-surface contrast:text-hc-ink';
+
+  progressRow.append(progressLabel, progressPct);
+
+  const track = document.createElement('div');
+  track.className = 'mt-2.5 h-2 w-full overflow-hidden rounded-full bg-line contrast:bg-hc-line';
+
+  const bar = document.createElement('div');
+  bar.className = 'h-full rounded-full bg-linear-to-r from-[#22c55e] via-[#84cc16] to-[#38bdf8] transition-all duration-300';
+  track.append(bar);
+
+  progressBox.append(progressRow, track);
+  container.append(progressBox);
+
+  function updateProgressSummary() {
+    const done = progress.getCompletedModules(course.titulo).length;
+    const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+    progressLabel.textContent = `Seu progresso · ${done} de ${total} módulos`;
+    progressPct.textContent = `${pct}%`;
+    bar.style.width = `${pct}%`;
+  }
+
+  updateProgressSummary();
+
   const list = document.createElement('ul');
   list.className = 'divide-y divide-line contrast:divide-hc-line';
+
+  const badgeColors = [
+    'bg-aura-sky/80',
+    'bg-aura-yellow/90',
+    'bg-aura-lilac/85',
+    'bg-aura-peach/85',
+    'bg-aura-mint/85',
+    'bg-aura-rose/85',
+    'bg-aura-sky/80',
+  ];
 
   course.modulos.forEach((modulo, index) => {
     const item = document.createElement('li');
@@ -65,8 +117,7 @@ function renderModules(container, course, { progress, notify, delayMs }) {
     left.className = 'flex items-start gap-3.5';
 
     const numberBadge = document.createElement('span');
-    numberBadge.className =
-      'mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-[#fef08a] text-[11px] font-semibold text-[#713f12] contrast:bg-hc-canvas contrast:text-hc-ink';
+    numberBadge.className = `mt-0.5 inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full ${badgeColors[index % badgeColors.length]} text-[11px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink`;
     numberBadge.textContent = String(index + 1).padStart(2, '0');
 
     const textWrap = document.createElement('div');
@@ -89,10 +140,11 @@ function renderModules(container, course, { progress, notify, delayMs }) {
       checkbox.type = 'checkbox';
       checkbox.id = `modulo-${index}`;
       checkbox.checked = progress.isModuleCompleted(course.titulo, index);
-      checkbox.className = 'mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-line accent-ink';
+      checkbox.className = 'mt-1 h-4 w-4 shrink-0 cursor-pointer rounded border-line accent-[#16a34a]';
       checkbox.setAttribute('aria-label', `Marcar módulo ${modulo.titulo} como concluído`);
       checkbox.addEventListener('change', () => {
         const { completed } = progress.toggleModule(course.titulo, index);
+        updateProgressSummary();
         if (completed) {
           if (delayMs > 0) {
             window.setTimeout(() => notify(`Você concluiu o módulo: ${modulo.titulo}`), delayMs);

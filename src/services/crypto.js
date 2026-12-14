@@ -1,9 +1,3 @@
-/**
- * Utilitários criptográficos client-side via Web Crypto API.
- * Evita salvar senhas em texto puro no localStorage enquanto o projeto
- * ainda opera sem backend dedicado.
- */
-
 function bytesToHex(bytes) {
   return Array.from(bytes, (byte) => byte.toString(16).padStart(2, '0')).join('');
 }
@@ -20,12 +14,6 @@ export function generateSalt(length = 16) {
   return bytesToHex(bytes);
 }
 
-/**
- * Gera hash SHA-256 de `salt:password` usando Web Crypto API.
- * @param {string} password
- * @param {string} salt
- * @returns {Promise<string>}
- */
 export async function hashPassword(password, salt) {
   const payload = new TextEncoder().encode(`${salt}:${password}`);
   if (!globalThis.crypto?.subtle) {
@@ -35,11 +23,6 @@ export async function hashPassword(password, salt) {
   return bytesToHex(new Uint8Array(digest));
 }
 
-/**
- * Comparação em tempo constante aproximado para strings hexadecimais.
- * @param {string} a
- * @param {string} b
- */
 export function constantTimeEqual(a, b) {
   if (typeof a !== 'string' || typeof b !== 'string' || a.length !== b.length) {
     return false;

@@ -1,12 +1,6 @@
 import { FONT_SCALE, STORAGE_KEYS } from '../config/constants.js';
 import { localStore } from '../services/storage.js';
 
-/**
- * Inicializa a barra de acessibilidade:
- * - Aumento/redução proporcional da fonte com limites seguros
- * - Alternância de tema claro/alto contraste persistida no storage
- * - Leitura da página em voz alta (Web Speech API, pt-BR)
- */
 export function initAccessibility({ doc = document, win = window, storage = localStore } = {}) {
   const bar = doc.querySelector('[data-a11y-bar]');
   if (!bar) {
@@ -59,7 +53,6 @@ export function initAccessibility({ doc = document, win = window, storage = loca
     storage.setItem(STORAGE_KEYS.THEME_LIGHT, String(isLightTheme));
   });
 
-  // Leitura em voz alta (Web Speech API)
   let isReading = false;
   let isPaused = false;
 

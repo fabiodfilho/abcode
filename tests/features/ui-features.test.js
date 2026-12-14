@@ -29,7 +29,6 @@ describe('initAccessibility', () => {
     expect(document.body.classList.contains('light-theme')).toBe(true);
     expect(storage.getItem(STORAGE_KEYS.THEME_LIGHT)).toBe('true');
 
-    // Respeita limite máximo ao clicar várias vezes
     for (let i = 0; i < 15; i += 1) {
       document.querySelector('[data-a11y-action="increase-font"]').click();
     }
@@ -40,7 +39,7 @@ describe('initAccessibility', () => {
 });
 
 describe('initCoursePage', () => {
-  it('renderiza curso solicitado, cria checkboxes e notifica conclusão', () => {
+  it('renderiza curso solicitado, cria checkboxes, barra de progresso e notifica conclusão', () => {
     document.body.innerHTML = `
       <main data-course="sql">
         <div id="descricao-curso"></div>
@@ -52,13 +51,7 @@ describe('initCoursePage', () => {
     const progress = createCourseProgressService(createStorageAdapter(null));
     const notify = vi.fn();
 
-    const course = initCoursePage({
-      doc: document,
-      search: '',
-      progress,
-      notify,
-      delayMs: 0,
-    });
+    const course = initCoursePage({ doc: document, search: '', progress, notify, delayMs: 0 });
 
     expect(course.slug).toBe('sql');
     expect(document.querySelector('#descricao-curso').textContent).toContain('SQL');
@@ -70,6 +63,7 @@ describe('initCoursePage', () => {
     firstCheckbox.dispatchEvent(new Event('change'));
 
     expect(progress.isModuleCompleted(course.titulo, 0)).toBe(true);
+    expect(document.querySelector('#modulos-curso').textContent).toContain('1 de 7 módulos');
     expect(notify).toHaveBeenCalledTimes(1);
   });
 });

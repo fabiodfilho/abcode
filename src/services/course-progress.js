@@ -1,10 +1,5 @@
 import { localStore } from './storage.js';
 
-/**
- * Serviço de progresso de módulos por curso.
- * Mantém compatibilidade com a chave por título usada originalmente
- * (ex.: "Python Developer") para não perder progresso já salvo pelo aluno.
- */
 export function createCourseProgressService(storage = localStore) {
   function getCompletedModules(courseTitle) {
     const stored = storage.getJson(courseTitle, []);
@@ -26,11 +21,7 @@ export function createCourseProgressService(storage = localStore) {
     return { completed: !alreadyDone, completedModules: updated };
   }
 
-  return Object.freeze({
-    getCompletedModules,
-    isModuleCompleted,
-    toggleModule,
-  });
+  return Object.freeze({ getCompletedModules, isModuleCompleted, toggleModule });
 }
 
 export const courseProgressService = createCourseProgressService();

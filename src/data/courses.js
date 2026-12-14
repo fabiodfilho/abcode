@@ -1,30 +1,17 @@
-/**
- * Catálogo centralizado de cursos da ABCode (fonte única de verdade).
- * Inclui classes Tailwind literais para que o compilador do Tailwind v4
- * faça o scan estático sem necessidade de safelist.
- */
 export const COURSES = Object.freeze({
   python: Object.freeze({
     slug: 'python',
-    heading: 'PYTHON',
+    heading: 'Python',
     titulo: 'Python Developer',
     formationLabel: 'Python Developer',
     salaryAlt: 'Tabela de salário desenvolvedor Python',
-    heroGradientClass: 'bg-[radial-gradient(circle_at_50%_50%,#8929D4_12%,#0A07B5_88%)]',
-    numberColorClass: 'text-course-python',
-    symbolColorClass: 'text-course-python',
-    showActions: true,
     interactiveModules: true,
     descricao: [
       'Aprenda uma linguagem versátil e poderosa, perfeita para iniciantes e profissionais.',
       'Desde scripts simples até projetos complexos, descubra como Python',
       'pode transformar suas ideias em realidade.',
     ],
-    dados: Object.freeze({
-      horasConteudo: '76',
-      projetos: '11',
-      desafios: '35',
-    }),
+    dados: Object.freeze({ horasConteudo: '76', projetos: '11', desafios: '35' }),
     modulos: Object.freeze([
       { titulo: 'Fundamentos da Plataforma Python', atividades: 6 },
       { titulo: 'Escopos e Estruturas de Controles em Python', atividades: 6 },
@@ -38,25 +25,17 @@ export const COURSES = Object.freeze({
 
   java: Object.freeze({
     slug: 'java',
-    heading: 'JAVA',
+    heading: 'Java',
     titulo: 'Java Developer',
     formationLabel: 'Java Developer',
     salaryAlt: 'Tabela de salário desenvolvedor Java',
-    heroGradientClass: 'bg-[radial-gradient(circle_at_50%_50%,#e97331_22%,#f00_76%)]',
-    numberColorClass: 'text-course-java',
-    symbolColorClass: 'text-course-java',
-    showActions: false,
     interactiveModules: true,
     descricao: [
       'Domine a linguagem mais popular do mundo, utilizada desde para desenvolvimento',
       'de aplicativos móveis até a criação de sistemas empresariais de grande escala com',
       'uma linguagem robusta, portátil e versátil.',
     ],
-    dados: Object.freeze({
-      horasConteudo: '76',
-      projetos: '07',
-      desafios: '02',
-    }),
+    dados: Object.freeze({ horasConteudo: '76', projetos: '07', desafios: '02' }),
     modulos: Object.freeze([
       { titulo: 'Fundamentos da Plataforma Java', atividades: 6 },
       { titulo: 'Escopos e Estruturas de Controles em Java', atividades: 6 },
@@ -70,25 +49,17 @@ export const COURSES = Object.freeze({
 
   htmlecss: Object.freeze({
     slug: 'htmlecss',
-    heading: 'HTML E CSS',
+    heading: 'HTML e CSS',
     titulo: 'Formação em HTML e CSS',
     formationLabel: 'em HTML e CSS',
     salaryAlt: 'Tabela de salário desenvolvedor HTML e CSS',
-    heroGradientClass: 'bg-[radial-gradient(circle_at_50%_50%,#FF9D66_22%,#F25E0B_76%)]',
-    numberColorClass: 'text-course-java',
-    symbolColorClass: 'text-course-html',
-    showActions: false,
     interactiveModules: true,
     descricao: [
       'Descubra o poder do design web com HTML e CSS. Aprenda a linguagem essencial da web e',
       'como estilizar elementos para criar layouts. Desenvolva habilidades para construir',
       'desde páginas simples até interfaces web complexas.',
     ],
-    dados: Object.freeze({
-      horasConteudo: '76',
-      projetos: '07',
-      desafios: '02',
-    }),
+    dados: Object.freeze({ horasConteudo: '76', projetos: '07', desafios: '02' }),
     modulos: Object.freeze([
       { titulo: 'Estrutura Básica HTML', atividades: 6 },
       { titulo: 'Tags HTML Comuns', atividades: 6 },
@@ -102,14 +73,10 @@ export const COURSES = Object.freeze({
 
   javascript: Object.freeze({
     slug: 'javascript',
-    heading: 'JAVASCRIPT',
+    heading: 'JavaScript',
     titulo: 'JavaScript Developer',
     formationLabel: 'JavaScript Developer',
     salaryAlt: 'Tabela de salário desenvolvedor JavaScript',
-    heroGradientClass: 'bg-[radial-gradient(circle_at_50%_50%,#FFF500_12%,#F2A40B_88%)]',
-    numberColorClass: 'text-course-javascript',
-    symbolColorClass: 'text-course-javascript',
-    showActions: false,
     interactiveModules: true,
     descricao: [
       'Desvende os segredos da programação interativa com JavaScript. Explore a linguagem',
@@ -117,11 +84,7 @@ export const COURSES = Object.freeze({
       'fundamentos do JavaScript, desde manipulação de elementos HTML até interações',
       'avançadas do usuário.',
     ],
-    dados: Object.freeze({
-      horasConteudo: '76',
-      projetos: '07',
-      desafios: '02',
-    }),
+    dados: Object.freeze({ horasConteudo: '76', projetos: '07', desafios: '02' }),
     modulos: Object.freeze([
       { titulo: 'Fundamentos da Linguagem JavaScript', atividades: 6 },
       { titulo: 'Escopos, Funções e Estruturas de Controle', atividades: 6 },
@@ -139,21 +102,13 @@ export const COURSES = Object.freeze({
     titulo: 'Formação em Banco de Dados SQL',
     formationLabel: 'em Banco de dados',
     salaryAlt: 'Tabela de salário especialista em Banco de Dados SQL',
-    heroGradientClass: 'bg-[radial-gradient(circle_at_50%_50%,#0BF0FF_12%,#2978D4_88%)]',
-    numberColorClass: 'text-course-sql',
-    symbolColorClass: 'text-course-sql',
-    showActions: false,
     interactiveModules: true,
     descricao: [
       'Explore o mundo dos bancos de dados com SQL. Aprenda a manipular dados',
       'de forma eficiente e a extrair informações valiosas. Domine consultas SQL e',
       'otimize o desempenho do seu banco de dados.',
     ],
-    dados: Object.freeze({
-      horasConteudo: '76',
-      projetos: '07',
-      desafios: '02',
-    }),
+    dados: Object.freeze({ horasConteudo: '76', projetos: '07', desafios: '02' }),
     modulos: Object.freeze([
       { titulo: 'Fundamentos de Bancos de Dados Relacionais', atividades: 6 },
       { titulo: 'Modelagem de Dados e Normalização', atividades: 6 },
@@ -167,25 +122,17 @@ export const COURSES = Object.freeze({
 
   ruby: Object.freeze({
     slug: 'ruby',
-    heading: 'RUBY',
+    heading: 'Ruby',
     titulo: 'Ruby Developer',
     formationLabel: 'Ruby Developer',
     salaryAlt: 'Tabela de salário desenvolvedor Ruby',
-    heroGradientClass: 'bg-[radial-gradient(circle_at_50%_50%,#FB3F3F_12%,#FF0000_88%)]',
-    numberColorClass: 'text-course-ruby',
-    symbolColorClass: 'text-course-ruby',
-    showActions: false,
     interactiveModules: true,
     descricao: [
       'Explore o mundo da programação com Ruby. Aprenda uma linguagem poderosa e elegante,',
       'ideal para desenvolvimento web e mais. Desenvolva habilidades para criar soluções',
       'eficientes e expressivas para diversos desafios.',
     ],
-    dados: Object.freeze({
-      horasConteudo: '76',
-      projetos: '07',
-      desafios: '02',
-    }),
+    dados: Object.freeze({ horasConteudo: '76', projetos: '07', desafios: '02' }),
     modulos: Object.freeze([
       { titulo: 'Fundamentos da Linguagem Ruby', atividades: 6 },
       { titulo: 'Estruturas de Controle, Blocos e Iteradores', atividades: 6 },

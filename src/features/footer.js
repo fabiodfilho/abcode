@@ -8,10 +8,6 @@ export function pickRandomLink(links = TEAM_GITHUB_LINKS, randomFn = Math.random
   return links[index] ?? links[0];
 }
 
-/**
- * Conecta o botão do GitHub no rodapé para redirecionar aleatoriamente
- * a um dos perfis da equipe ABCode.
- */
 export function initFooter({
   doc = document,
   links = TEAM_GITHUB_LINKS,

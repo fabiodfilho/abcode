@@ -1,8 +1,5 @@
 import { feedbackService as defaultFeedbackService } from '../services/feedback.js';
 
-/**
- * Controla o modal/formulário de feedback dos cursos.
- */
 export function initFeedbackModal({
   doc = document,
   feedback = defaultFeedbackService,

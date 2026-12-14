@@ -32,8 +32,6 @@ describe('dot-matrix-hands math primitives', () => {
     expect(clamp(-2, 0, 1)).toBe(0);
     expect(clamp(5, 0, 1)).toBe(1);
     expect(smoothstep(0, 1, 0.5)).toBeCloseTo(0.5, 5);
-
-    // Mão direita abre em 2.4s e fecha em 10.4s (duração 1.6s)
     expect(mixAt(0, 2.4, 10.4, 1.6)).toBe(0);
     expect(mixAt(6, 2.4, 10.4, 1.6)).toBe(1);
     expect(mixAt(15, 2.4, 10.4, 1.6)).toBe(0);

@@ -31,11 +31,6 @@ export function validatePassword(password) {
   return { valid: true };
 }
 
-/**
- * Serviço de autenticação client-side com injeção de dependência para testes.
- * Migra automaticamente registros legados (`usuarios` em texto puro) para
- * o formato com salt + SHA-256 na primeira leitura.
- */
 export function createAuthService({ persistentStorage = localStore, tempStorage = sessionStore } = {}) {
   function readUsers() {
     const users = persistentStorage.getJson(STORAGE_KEYS.USERS, []);
@@ -63,12 +58,7 @@ export function createAuthService({ persistentStorage = localStore, tempStorage 
       }
       const salt = generateSalt();
       const passwordHash = await hashPassword(senha, salt);
-      current.push({
-        email,
-        salt,
-        passwordHash,
-        createdAt: new Date().toISOString(),
-      });
+      current.push({ email, salt, passwordHash, createdAt: new Date().toISOString() });
       existingEmails.add(email);
     }
 
@@ -95,12 +85,7 @@ export function createAuthService({ persistentStorage = localStore, tempStorage 
 
     const salt = generateSalt();
     const passwordHash = await hashPassword(password, salt);
-    users.push({
-      email: normalizedEmail,
-      salt,
-      passwordHash,
-      createdAt: new Date().toISOString(),
-    });
+    users.push({ email: normalizedEmail, salt, passwordHash, createdAt: new Date().toISOString() });
     writeUsers(users);
 
     if (remember) {
@@ -156,12 +141,7 @@ export function createAuthService({ persistentStorage = localStore, tempStorage 
     tempStorage.removeItem(STORAGE_KEYS.SESSION);
   }
 
-  return Object.freeze({
-    register,
-    login,
-    getSession,
-    logout,
-  });
+  return Object.freeze({ register, login, getSession, logout });
 }
 
 export const authService = createAuthService();

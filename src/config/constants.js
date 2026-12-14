@@ -1,4 +1,3 @@
-/** Chaves de persistência no navegador. */
 export const STORAGE_KEYS = Object.freeze({
   THEME_LIGHT: 'isLightTheme',
   USERS: 'abcode:users',
@@ -7,7 +6,6 @@ export const STORAGE_KEYS = Object.freeze({
   FEEDBACKS: 'abcode:feedbacks',
 });
 
-/** Perfis GitHub da equipe ABCode para o botão do rodapé. */
 export const TEAM_GITHUB_LINKS = Object.freeze([
   'https://github.com/04julxa',
   'https://github.com/WOOB0T',
@@ -15,7 +13,6 @@ export const TEAM_GITHUB_LINKS = Object.freeze([
   'https://github.com/fabiodfilho',
 ]);
 
-/** Limites de ajuste de fonte na barra de acessibilidade. */
 export const FONT_SCALE = Object.freeze({
   STEP_UP: 1.1,
   STEP_DOWN: 0.9,
@@ -23,7 +20,6 @@ export const FONT_SCALE = Object.freeze({
   MAX_RATIO: 1.6,
 });
 
-/** Regras de validação de entrada. */
 export const VALIDATION = Object.freeze({
   EMAIL_REGEX: /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/,
   MIN_PASSWORD_LENGTH: 6,

@@ -1,74 +1,63 @@
 <section id="formlogin" class="mx-auto flex min-h-[calc(100vh-190px)] max-w-6xl items-center justify-center px-6 py-12">
-  <div class="editorial-card w-full max-w-[440px] overflow-hidden">
-    <div class="aura-ribbon h-2 w-full" aria-hidden="true"></div>
-    <div class="p-8 sm:p-10">
-      <form id="{{formId}}" data-auth-form="{{mode}}" novalidate class="flex flex-col gap-5">
-        <div class="flex flex-col items-center text-center">
-          <span class="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-surface shadow-[0_6px_20px_rgba(17,17,17,0.08)] ring-1 ring-line contrast:bg-hc-canvas contrast:ring-hc-line">
-            <svg width="18" height="20" viewBox="0 0 16 18" aria-hidden="true">
-              <defs>
-                <linearGradient id="auth-mark-grad" x1="0" y1="0" x2="1" y2="1">
-                  <stop offset="0%" stop-color="#f59e0b" />
-                  <stop offset="45%" stop-color="#ec4899" />
-                  <stop offset="75%" stop-color="#8b5cf6" />
-                  <stop offset="100%" stop-color="#38bdf8" />
-                </linearGradient>
-              </defs>
-              <path fill="url(#auth-mark-grad)" d="M2 0h4v18H2zM7 9c3-1 5-4 6-9h3c-1 5-3 8-6 9 3 1 5 4 6 9h-3c-1-5-3-8-6-9z" />
-            </svg>
-          </span>
-          <h1 class="text-[28px] leading-[1.1] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">{{heading}}</h1>
-          <p class="mt-2 text-[14px] text-sub contrast:text-hc-sub">Acesse sua trilha de aprendizado gratuita na ABCode.</p>
-        </div>
+  <div class="editorial-card w-full max-w-[440px] p-8 sm:p-10">
+    <form id="{{formId}}" data-auth-form="{{mode}}" novalidate class="flex flex-col gap-5">
+      <div class="flex flex-col items-center text-center">
+        <span class="dafi-pill-aura mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-ink shadow-[0_4px_14px_rgba(17,17,17,0.08)] contrast:border contrast:border-hc-line contrast:text-hc-ink">
+          <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true">
+            <path d="M2 0h4v18H2zM7 9c3-1 5-4 6-9h3c-1 5-3 8-6 9 3 1 5 4 6 9h-3c-1-5-3-8-6-9z" />
+          </svg>
+        </span>
+        <h1 class="text-[28px] leading-[1.1] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">{{heading}}</h1>
+        <p class="mt-2 text-[14px] text-sub contrast:text-hc-sub">Acesse sua trilha de aprendizado gratuita na ABCode.</p>
+      </div>
 
-        <div class="flex flex-col gap-1.5">
-          <label for="{{formId}}-email" class="text-[13px] font-medium text-ink contrast:text-hc-ink">E-mail</label>
-          <input
-            type="email"
-            id="{{formId}}-email"
-            name="email"
-            placeholder="seu-email@gmail.com"
-            autocomplete="email"
-            maxlength="254"
-            required
-            class="editorial-input"
-          />
-        </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="{{formId}}-email" class="text-[13px] font-medium text-ink contrast:text-hc-ink">E-mail</label>
+        <input
+          type="email"
+          id="{{formId}}-email"
+          name="email"
+          placeholder="seu-email@gmail.com"
+          autocomplete="email"
+          maxlength="254"
+          required
+          class="editorial-input"
+        />
+      </div>
 
-        <div class="flex flex-col gap-1.5">
-          <label for="{{formId}}-password" class="text-[13px] font-medium text-ink contrast:text-hc-ink">Senha</label>
-          <input
-            type="password"
-            id="{{formId}}-password"
-            name="password"
-            placeholder="Mínimo de 6 caracteres"
-            autocomplete="{{passwordAutocomplete}}"
-            maxlength="128"
-            required
-            class="editorial-input"
-          />
-        </div>
+      <div class="flex flex-col gap-1.5">
+        <label for="{{formId}}-password" class="text-[13px] font-medium text-ink contrast:text-hc-ink">Senha</label>
+        <input
+          type="password"
+          id="{{formId}}-password"
+          name="password"
+          placeholder="Mínimo de 6 caracteres"
+          autocomplete="{{passwordAutocomplete}}"
+          maxlength="128"
+          required
+          class="editorial-input"
+        />
+      </div>
 
-        <label for="{{formId}}-remember" class="inline-flex cursor-pointer items-center gap-2.5 text-[13.5px] text-sub select-none contrast:text-hc-sub">
-          <input type="checkbox" id="{{formId}}-remember" name="remember" class="h-4 w-4 cursor-pointer rounded border-line accent-ink" />
-          <span>Lembrar minha sessão</span>
-        </label>
+      <label for="{{formId}}-remember" class="inline-flex cursor-pointer items-center gap-2.5 text-[13.5px] text-sub select-none contrast:text-hc-sub">
+        <input type="checkbox" id="{{formId}}-remember" name="remember" class="h-4 w-4 cursor-pointer rounded border-line accent-ink" />
+        <span>Lembrar minha sessão</span>
+      </label>
 
-        <div class="pt-1">
-          <span class="cta-glow block w-full">
-            <button
-              type="submit"
-              class="w-full cursor-pointer rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
-            >
-              {{submitLabel}}
-            </button>
-          </span>
-        </div>
+      <div class="pt-1">
+        <span class="cta-glow block w-full">
+          <button
+            type="submit"
+            class="w-full cursor-pointer rounded-full bg-ink px-5 py-3 text-[14px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+          >
+            {{submitLabel}}
+          </button>
+        </span>
+      </div>
 
-        <p class="pt-1 text-center text-[13.5px] text-sub contrast:text-hc-sub">
-          <a href="{{alternateHref}}" class="font-medium text-ink underline-offset-4 hover:underline contrast:text-hc-ink">{{alternateLabel}}</a>
-        </p>
-      </form>
-    </div>
+      <p class="pt-1 text-center text-[13.5px] text-sub contrast:text-hc-sub">
+        <a href="{{alternateHref}}" class="font-medium text-ink underline-offset-4 hover:underline contrast:text-hc-ink">{{alternateLabel}}</a>
+      </p>
+    </form>
   </div>
 </section>

@@ -6,16 +6,24 @@
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Paleta editorial Kindred + Dafi */
-  --color-canvas: #f7f7f5;
+  /* Paleta editorial quente (Kindred × Dafi) */
+  --color-canvas: #f7f6f2;
   --color-surface: #ffffff;
   --color-ink: #111111;
   --color-ink-dot: #0d0d0d;
   --color-ink-nav: #3a3a3a;
-  --color-mute: #9a9a9a;
-  --color-sub: #7b7b7b;
-  --color-logo: #8d8d8d;
-  --color-line: #e6e6e2;
+  --color-mute: #8c8a84;
+  --color-sub: #6b6963;
+  --color-logo: #7d7a74;
+  --color-line: #e7e4dc;
+
+  /* Acentos vivos e pastéis luminosos (estilo Dafi) */
+  --color-aura-yellow: #fef08a;
+  --color-aura-peach: #fed7aa;
+  --color-aura-rose: #fecdd3;
+  --color-aura-lilac: #e9d5ff;
+  --color-aura-sky: #bae6fd;
+  --color-aura-mint: #bbf7d0;
 
   /* Modo alto contraste */
   --color-hc-canvas: #0d0d0d;
@@ -55,7 +63,7 @@
 }
 
 @layer components {
-  /* Botão pílula preto com rainbow underglow suave (assinatura visual do hero). */
+  /* Botão pílula preto com rainbow underglow vibrante. */
   .cta-glow {
     position: relative;
     display: inline-block;
@@ -64,13 +72,13 @@
   .cta-glow::before {
     content: '';
     position: absolute;
-    left: 10%;
-    right: 10%;
+    left: 8%;
+    right: 8%;
     bottom: -6px;
-    height: 16px;
+    height: 18px;
     border-radius: 50%;
     background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
-    filter: blur(9px);
+    filter: blur(10px);
     opacity: 0.9;
     pointer-events: none;
     transition:
@@ -82,7 +90,7 @@
 
   .cta-glow:hover::before {
     opacity: 1;
-    filter: blur(12px);
+    filter: blur(13px);
     bottom: -9px;
   }
 
@@ -101,112 +109,115 @@
     transform: translateY(-1px);
   }
 
-  /* Aura atmosférica suave nas bordas do hero (inspirada nas telas Dafi). */
-  .aura-hero {
+  /* Aura ambiente luminosa (céu azul + amarelo solar + lilás + pêssego, estilo Dafi). */
+  .aura-backdrop {
+    background-color: var(--color-canvas);
     background-image:
-      radial-gradient(circle at 8% 18%, rgba(125, 200, 255, 0.36) 0%, transparent 42%),
-      radial-gradient(circle at 92% 20%, rgba(255, 214, 79, 0.42) 0%, transparent 44%),
-      radial-gradient(circle at 86% 82%, rgba(255, 134, 189, 0.28) 0%, transparent 40%),
-      radial-gradient(circle at 14% 84%, rgba(167, 139, 250, 0.26) 0%, transparent 42%);
+      radial-gradient(60% 55% at 8% 12%, rgba(147, 197, 253, 0.34), transparent 65%),
+      radial-gradient(55% 55% at 92% 14%, rgba(253, 224, 71, 0.32), transparent 65%),
+      radial-gradient(50% 50% at 85% 88%, rgba(216, 180, 254, 0.3), transparent 65%),
+      radial-gradient(50% 50% at 12% 86%, rgba(253, 186, 116, 0.26), transparent 65%);
   }
 
-  body.high-contrast .aura-hero,
-  body.light-theme .aura-hero {
+  body.high-contrast .aura-backdrop,
+  body.light-theme .aura-backdrop {
+    background-color: var(--color-hc-canvas);
+    background-image: none;
+  }
+
+  /* Aura sutil nas bordas do hero para dar vida sem comprometer os pontos pretos no centro. */
+  .hero-aura {
+    background-color: var(--color-canvas);
     background-image:
-      radial-gradient(circle at 10% 18%, rgba(90, 215, 255, 0.14) 0%, transparent 40%),
-      radial-gradient(circle at 90% 22%, rgba(255, 207, 90, 0.14) 0%, transparent 42%);
+      radial-gradient(45% 45% at 4% 6%, rgba(125, 211, 252, 0.28), transparent 70%),
+      radial-gradient(45% 45% at 96% 8%, rgba(253, 224, 71, 0.3), transparent 70%),
+      radial-gradient(42% 40% at 92% 94%, rgba(216, 180, 254, 0.26), transparent 70%),
+      radial-gradient(42% 40% at 6% 94%, rgba(251, 146, 60, 0.2), transparent 70%);
   }
 
-  /* Aura luminosa suave para fundos de seções e páginas de autenticação/feedback. */
-  .aura-soft {
-    background-image:
-      radial-gradient(circle at 12% 20%, rgba(147, 197, 253, 0.32) 0%, transparent 45%),
-      radial-gradient(circle at 88% 15%, rgba(253, 224, 71, 0.38) 0%, transparent 45%),
-      radial-gradient(circle at 75% 88%, rgba(216, 180, 254, 0.34) 0%, transparent 45%),
-      radial-gradient(circle at 22% 85%, rgba(253, 186, 116, 0.28) 0%, transparent 42%);
+  body.high-contrast .hero-aura,
+  body.light-theme .hero-aura {
+    background-color: var(--color-hc-canvas);
+    background-image: none;
   }
 
-  body.high-contrast .aura-soft,
-  body.light-theme .aura-soft {
-    background-image:
-      radial-gradient(circle at 15% 20%, rgba(96, 165, 250, 0.14) 0%, transparent 45%),
-      radial-gradient(circle at 85% 80%, rgba(192, 132, 252, 0.14) 0%, transparent 45%);
-  }
-
-  /* Faixa luminosa horizontal (estilo "Créer une matière" / "Ajouter un événement"). */
-  .aura-ribbon {
-    background: linear-gradient(95deg, #fef08a 0%, #fde68a 26%, #fbcfe8 64%, #e9d5ff 86%, #dbeafe 100%);
-  }
-
-  body.high-contrast .aura-ribbon,
-  body.light-theme .aura-ribbon {
-    background: linear-gradient(95deg, #27272a 0%, #312e81 100%);
-  }
-
-  /* Capas vivas em gradiente mesh/aquarela para cada trilha ABCode. */
-  .mesh-java {
-    background-color: #f97316;
-    background-image:
-      radial-gradient(at 18% 22%, #ff5722 0%, transparent 56%),
-      radial-gradient(at 84% 18%, #fde047 0%, transparent 58%),
-      radial-gradient(at 78% 86%, #9a3412 0%, transparent 62%),
-      radial-gradient(at 15% 88%, #fb923c 0%, transparent 55%);
-  }
-
-  .mesh-htmlecss {
-    background-color: #f472b6;
-    background-image:
-      radial-gradient(at 20% 24%, #fde68a 0%, transparent 55%),
-      radial-gradient(at 82% 22%, #c084fc 0%, transparent 58%),
-      radial-gradient(at 52% 60%, #fb7185 0%, transparent 58%),
-      radial-gradient(at 14% 85%, #60a5fa 0%, transparent 60%);
-  }
-
-  .mesh-sql {
-    background-color: #2563eb;
-    background-image:
-      radial-gradient(at 22% 20%, #38bdf8 0%, transparent 56%),
-      radial-gradient(at 72% 32%, #e0f2fe 0%, transparent 50%),
-      radial-gradient(at 85% 84%, #1e3a8a 0%, transparent 62%),
-      radial-gradient(at 16% 82%, #1d4ed8 0%, transparent 58%);
-  }
-
-  .mesh-python {
-    background-color: #a855f7;
-    background-image:
-      radial-gradient(at 16% 24%, #facc15 0%, transparent 58%),
-      radial-gradient(at 84% 22%, #c084fc 0%, transparent 56%),
-      radial-gradient(at 78% 88%, #3b0764 0%, transparent 62%),
-      radial-gradient(at 20% 84%, #eab308 0%, transparent 52%);
-  }
-
-  .mesh-javascript {
-    background-color: #22c55e;
-    background-image:
-      radial-gradient(at 18% 20%, #fde047 0%, transparent 58%),
-      radial-gradient(at 82% 24%, #4ade80 0%, transparent 55%),
-      radial-gradient(at 76% 86%, #14532d 0%, transparent 64%),
-      radial-gradient(at 16% 84%, #a3e635 0%, transparent 54%);
-  }
-
-  .mesh-ruby {
-    background-color: #e11d48;
-    background-image:
-      radial-gradient(at 22% 18%, #fda4af 0%, transparent 54%),
-      radial-gradient(at 80% 26%, #fb7185 0%, transparent 55%),
-      radial-gradient(at 74% 88%, #881337 0%, transparent 64%),
-      radial-gradient(at 16% 82%, #f43f5e 0%, transparent 55%);
-  }
-
-  /* Padrão sutil de pontos para fundos secundários. */
+  /* Padrão sutil de pontos + aura para seções secundárias. */
   .dot-grid-bg {
-    background-image: radial-gradient(rgba(17, 17, 17, 0.085) 1px, transparent 1px);
-    background-size: 14px 14px;
+    background-image:
+      radial-gradient(rgba(17, 17, 17, 0.065) 1px, transparent 1px),
+      radial-gradient(55% 65% at 10% 10%, rgba(147, 197, 253, 0.25), transparent 65%),
+      radial-gradient(55% 65% at 90% 15%, rgba(253, 224, 71, 0.28), transparent 65%),
+      radial-gradient(50% 60% at 75% 95%, rgba(216, 180, 254, 0.24), transparent 65%);
+    background-size:
+      14px 14px,
+      100% 100%,
+      100% 100%,
+      100% 100%;
   }
 
   body.high-contrast .dot-grid-bg,
   body.light-theme .dot-grid-bg {
     background-image: radial-gradient(rgba(247, 247, 245, 0.1) 1px, transparent 1px);
+    background-size: 14px 14px;
+  }
+
+  /* Gradientes orgânicos estilo Dafi para cada trilha de programação. */
+  .mesh-java {
+    background:
+      radial-gradient(85% 85% at 15% 18%, #ff6b35 0%, transparent 58%),
+      radial-gradient(80% 80% at 88% 22%, #ffd166 0%, transparent 56%),
+      radial-gradient(75% 75% at 75% 90%, #6f2dbd 0%, transparent 62%),
+      linear-gradient(135deg, #f97316 0%, #fb923c 45%, #7c2d12 100%);
+  }
+
+  .mesh-htmlecss {
+    background:
+      radial-gradient(85% 85% at 18% 20%, #ff8fab 0%, transparent 58%),
+      radial-gradient(80% 80% at 85% 15%, #fde047 0%, transparent 55%),
+      radial-gradient(78% 78% at 78% 88%, #818cf8 0%, transparent 60%),
+      linear-gradient(135deg, #fb7185 0%, #fdba74 50%, #a78bfa 100%);
+  }
+
+  .mesh-sql {
+    background:
+      radial-gradient(85% 85% at 20% 20%, #38bdf8 0%, transparent 58%),
+      radial-gradient(80% 80% at 85% 25%, #e0f2fe 0%, transparent 55%),
+      radial-gradient(80% 80% at 70% 90%, #1d4ed8 0%, transparent 62%),
+      linear-gradient(135deg, #0284c7 0%, #60a5fa 48%, #1e3a8a 100%);
+  }
+
+  .mesh-python {
+    background:
+      radial-gradient(85% 85% at 15% 22%, #facc15 0%, transparent 56%),
+      radial-gradient(80% 80% at 88% 18%, #c084fc 0%, transparent 58%),
+      radial-gradient(78% 78% at 75% 92%, #4f46e5 0%, transparent 62%),
+      linear-gradient(135deg, #eab308 0%, #a855f7 52%, #3b0764 100%);
+  }
+
+  .mesh-javascript {
+    background:
+      radial-gradient(85% 85% at 18% 18%, #fde047 0%, transparent 58%),
+      radial-gradient(80% 80% at 86% 24%, #4ade80 0%, transparent 56%),
+      radial-gradient(75% 75% at 76% 90%, #0ea5e9 0%, transparent 62%),
+      linear-gradient(135deg, #f59e0b 0%, #86efac 52%, #0369a1 100%);
+  }
+
+  .mesh-ruby {
+    background:
+      radial-gradient(85% 85% at 16% 20%, #fb7185 0%, transparent 58%),
+      radial-gradient(80% 80% at 86% 20%, #fecdd3 0%, transparent 55%),
+      radial-gradient(78% 78% at 72% 90%, #be123c 0%, transparent 62%),
+      linear-gradient(135deg, #f43f5e 0%, #fda4af 48%, #881337 100%);
+  }
+
+  /* Barra de ação com gradiente pastel horizontal (estilo botão "Créer une matière" do Dafi). */
+  .dafi-pill-aura {
+    background: linear-gradient(95deg, #fef08a 0%, #fed7aa 38%, #e9d5ff 74%, #bae6fd 100%);
+  }
+
+  body.high-contrast .dafi-pill-aura,
+  body.light-theme .dafi-pill-aura {
+    background: var(--color-hc-surface);
   }
 
   /* Campo de formulário editorial reutilizável. */
@@ -219,13 +230,13 @@
     @apply border-hc-line bg-hc-canvas text-hc-ink placeholder:text-hc-sub focus:border-hc-ink focus:bg-hc-surface;
   }
 
-  /* Superfície de card editorial. */
+  /* Superfície de card editorial com sombra suave quente. */
   .editorial-card {
-    @apply rounded-[22px] border border-line/90 bg-surface/95 shadow-[0_2px_16px_rgba(17,17,17,0.03)] backdrop-blur-sm transition-all duration-200;
+    @apply rounded-[22px] border border-line bg-surface shadow-[0_2px_16px_rgba(17,17,17,0.035)] transition-all duration-200;
   }
 
   body.high-contrast .editorial-card,
   body.light-theme .editorial-card {
-    @apply border-hc-line bg-hc-surface text-hc-ink;
+    @apply border-hc-line bg-hc-surface text-hc-ink shadow-none;
   }
 }

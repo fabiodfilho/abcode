@@ -1,11 +1,6 @@
 import { STORAGE_KEYS, VALIDATION } from '../config/constants.js';
 import { localStore } from './storage.js';
 
-/**
- * Serviço de avaliação/feedback de cursos.
- * Valida nota e comentários e persiste localmente para não descartar
- * as submissões do usuário.
- */
 export function createFeedbackService(storage = localStore) {
   function list() {
     const items = storage.getJson(STORAGE_KEYS.FEEDBACKS, []);
