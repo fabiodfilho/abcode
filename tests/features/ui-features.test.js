@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { STORAGE_KEYS } from '../../src/config/constants.js';
 import { initAccessibility } from '../../src/features/accessibility.js';
 import { initCoursePage } from '../../src/features/course-renderer.js';
+import { initHeaderAuth } from '../../src/features/header-auth.js';
 import { createCourseProgressService } from '../../src/services/course-progress.js';
 import { createStorageAdapter } from '../../src/services/storage.js';
 
@@ -65,5 +66,37 @@ describe('initCoursePage', () => {
     expect(progress.isModuleCompleted(course.titulo, 0)).toBe(true);
     expect(document.querySelector('#modulos-curso').textContent).toContain('1 de 7 módulos');
     expect(notify).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe('initHeaderAuth', () => {
+  it('oculta tanto Entrar quanto Cadastrar quando autenticado e exibe bloco do usuário', async () => {
+    document.body.innerHTML = `
+      <nav>
+        <a href="/login.html" data-auth-guest>Entrar</a>
+        <a href="/cadastrar.html" data-auth-guest class="inline-flex">Cadastrar</a>
+        <div data-auth-user class="hidden"></div>
+      </nav>
+    `;
+
+    await initHeaderAuth({
+      doc: document,
+      authApi: {
+        me: async () => ({ user: { name: 'Administrador ABCode', role: 'admin', xp: 250 } }),
+        logout: async () => ({}),
+      },
+    });
+
+    const guests = document.querySelectorAll('[data-auth-guest]');
+    guests.forEach((el) => {
+      expect(el.hidden).toBe(true);
+      expect(el.classList.contains('hidden')).toBe(true);
+    });
+
+    const userSlot = document.querySelector('[data-auth-user]');
+    expect(userSlot.hidden).toBe(false);
+    expect(userSlot.classList.contains('hidden')).toBe(false);
+    expect(userSlot.textContent).toContain('Administrador · 250 XP');
+    expect(userSlot.textContent).toContain('Admin');
   });
 });

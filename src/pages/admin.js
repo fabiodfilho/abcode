@@ -1,0 +1,929 @@
+import { initAccessibility } from '../features/accessibility.js';
+import { initFooter } from '../features/footer.js';
+import { initHeaderAuth } from '../features/header-auth.js';
+import { api } from '../services/api.js';
+
+const ALLOWED_THEMES = new Set([
+  'mesh-java',
+  'mesh-htmlecss',
+  'mesh-sql',
+  'mesh-python',
+  'mesh-javascript',
+  'mesh-ruby',
+]);
+
+const ROLE_LABELS = Object.freeze({
+  admin: 'Admin',
+  instructor: 'Professor',
+  student: 'Aluno',
+});
+
+const RESOURCE_TYPES = [
+  { value: 'docs', label: 'Documentação' },
+  { value: 'github', label: 'GitHub' },
+  { value: 'slides', label: 'Slides' },
+  { value: 'article', label: 'Artigo' },
+  { value: 'exercise', label: 'Exercício' },
+  { value: 'link', label: 'Outro link' },
+];
+
+function safeTheme(theme) {
+  return ALLOWED_THEMES.has(theme) ? theme : 'mesh-python';
+}
+
+document.addEventListener('DOMContentLoaded', async () => {
+  initAccessibility();
+  initFooter();
+  initHeaderAuth();
+
+  const deniedEl = document.getElementById('admin-denied');
+  const errorEl = document.getElementById('admin-error');
+  const errorMsgEl = document.getElementById('admin-error-msg');
+  const retryAdminBtn = document.getElementById('btn-retry-admin');
+  const panelEl = document.getElementById('admin-panel');
+  const toastEl = document.getElementById('admin-toast');
+
+  function showView(target) {
+    [deniedEl, errorEl, panelEl].forEach((el) => {
+      if (!el) return;
+      const isTarget = el === target;
+      el.hidden = !isTarget;
+      el.classList.toggle('hidden', !isTarget);
+    });
+    if (target === panelEl) {
+      panelEl.classList.add('flex');
+    } else {
+      panelEl?.classList.remove('flex');
+    }
+  }
+
+  const tabBtns = document.querySelectorAll('[data-tab-btn]');
+  const tabPanels = document.querySelectorAll('[data-tab-panel]');
+
+  // Forms e listas
+  const courseForm = document.getElementById('admin-course-form');
+  const courseFormTitle = document.getElementById('course-form-title');
+  const resetCourseBtn = document.getElementById('btn-reset-course');
+  const courseInstructorWrap = document.getElementById('course-instructor-wrap');
+  const courseInstructorSelect = document.getElementById('course-instructor-select');
+  const coursesListEl = document.getElementById('admin-courses-list');
+
+  const lessonForm = document.getElementById('admin-lesson-form');
+  const lessonFormTitle = document.getElementById('lesson-form-title');
+  const resetLessonBtn = document.getElementById('btn-reset-lesson');
+  const lessonCourseSelect = document.getElementById('lesson-course-select');
+  const filterLessonsSelect = document.getElementById('filter-lessons-course');
+  const lessonsListEl = document.getElementById('admin-lessons-list');
+  const resourcesBuilder = document.getElementById('lesson-resources-builder');
+  const addResourceBtn = document.getElementById('btn-add-resource');
+
+  const instructorForm = document.getElementById('admin-instructor-form');
+  const instructorFormTitle = document.getElementById('instructor-form-title');
+  const resetInstructorBtn = document.getElementById('btn-reset-instructor');
+  const instructorsListEl = document.getElementById('admin-instructors-list');
+
+  const userForm = document.getElementById('admin-user-form');
+  const userSearchInput = document.getElementById('user-search-input');
+  const userRoleFilters = document.querySelectorAll('[data-role-filter]');
+  const usersListEl = document.getElementById('admin-users-list');
+
+  let currentUser = null;
+  let courses = [];
+  let lessons = [];
+  let allUsers = [];
+  let activeRoleFilter = '';
+
+  function showToast(message, isError = false) {
+    toastEl.textContent = message;
+    toastEl.classList.remove('hidden', 'bg-aura-mint', 'text-[#166534]', 'bg-aura-rose', 'text-[#9f1239]');
+    toastEl.classList.add(isError ? 'bg-aura-rose' : 'bg-aura-mint', isError ? 'text-[#9f1239]' : 'text-[#166534]');
+  }
+
+  function switchTab(name) {
+    tabBtns.forEach((btn) => {
+      const isSelected = btn.getAttribute('data-tab-btn') === name;
+      btn.setAttribute('aria-selected', String(isSelected));
+      btn.className = isSelected
+        ? 'cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white transition-colors'
+        : 'cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub';
+    });
+
+    tabPanels.forEach((panel) => {
+      const match = panel.getAttribute('data-tab-panel') === name;
+      panel.hidden = !match;
+      panel.classList.toggle('hidden', !match);
+      panel.classList.remove('flex', 'grid');
+      if (match) {
+        panel.classList.add(name === 'users' ? 'flex' : 'grid');
+      }
+    });
+  }
+
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => switchTab(btn.getAttribute('data-tab-btn')));
+  });
+
+  // --- Construtor dinâmico de links da aula ---
+  function addResourceRow(initial = { title: '', url: '', type: 'docs' }) {
+    const row = document.createElement('div');
+    row.className = 'flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 contrast:border-hc-line contrast:bg-hc-surface';
+    row.setAttribute('data-resource-row', '');
+
+    const topRow = document.createElement('div');
+    topRow.className = 'grid grid-cols-1 gap-2 sm:grid-cols-12';
+
+    const titleInput = document.createElement('input');
+    titleInput.type = 'text';
+    titleInput.placeholder = 'Título (ex.: Repositório GitHub)';
+    titleInput.value = initial.title || '';
+    titleInput.setAttribute('data-res-title', '');
+    titleInput.className = 'editorial-input py-2 text-[13px] sm:col-span-7';
+
+    const typeSelect = document.createElement('select');
+    typeSelect.setAttribute('data-res-type', '');
+    typeSelect.className = 'editorial-input py-2 text-[13px] sm:col-span-5';
+    for (const opt of RESOURCE_TYPES) {
+      const o = document.createElement('option');
+      o.value = opt.value;
+      o.textContent = opt.label;
+      if (opt.value === (initial.type || 'docs')) {
+        o.selected = true;
+      }
+      typeSelect.append(o);
+    }
+
+    topRow.append(titleInput, typeSelect);
+
+    const bottomRow = document.createElement('div');
+    bottomRow.className = 'flex items-center gap-2';
+
+    const urlInput = document.createElement('input');
+    urlInput.type = 'url';
+    urlInput.placeholder = 'https://...';
+    urlInput.value = initial.url || '';
+    urlInput.setAttribute('data-res-url', '');
+    urlInput.className = 'editorial-input flex-1 py-2 text-[13px]';
+
+    const removeBtn = document.createElement('button');
+    removeBtn.type = 'button';
+    removeBtn.className = 'cursor-pointer rounded-full bg-aura-rose/90 px-3 py-1.5 text-[11.5px] font-semibold text-[#9f1239]';
+    removeBtn.textContent = 'Remover';
+    removeBtn.addEventListener('click', () => row.remove());
+
+    bottomRow.append(urlInput, removeBtn);
+    row.append(topRow, bottomRow);
+    resourcesBuilder.append(row);
+  }
+
+  function collectResourcesFromBuilder() {
+    const rows = resourcesBuilder.querySelectorAll('[data-resource-row]');
+    const list = [];
+    rows.forEach((row) => {
+      const title = row.querySelector('[data-res-title]')?.value.trim() || '';
+      const url = row.querySelector('[data-res-url]')?.value.trim() || '';
+      const type = row.querySelector('[data-res-type]')?.value || 'link';
+      if (title || url) {
+        list.push({ title, url, type });
+      }
+    });
+    return list;
+  }
+
+  addResourceBtn?.addEventListener('click', () => addResourceRow());
+
+  // --- Resets de formulários ---
+  function resetCourseForm() {
+    courseForm.reset();
+    courseForm.elements.id.value = '';
+    courseForm.elements.is_published.checked = true;
+    courseFormTitle.textContent = 'Novo curso';
+    resetCourseBtn.classList.add('hidden');
+  }
+
+  function resetLessonForm() {
+    lessonForm.reset();
+    lessonForm.elements.id.value = '';
+    lessonForm.elements.is_published.checked = true;
+    resourcesBuilder.textContent = '';
+    lessonFormTitle.textContent = 'Nova aula';
+    resetLessonBtn.classList.add('hidden');
+  }
+
+  function resetInstructorForm() {
+    instructorForm.reset();
+    instructorForm.elements.id.value = '';
+    instructorForm.elements.is_active.checked = true;
+    instructorForm.elements.password.placeholder = 'Senha inicial (mínimo 8 caracteres)';
+    instructorFormTitle.textContent = 'Cadastrar professor';
+    resetInstructorBtn.classList.add('hidden');
+  }
+
+  // --- KPIs ---
+  function renderKPIs() {
+    const published = courses.filter((c) => c.is_published).length;
+    const hidden = courses.length - published;
+    document.getElementById('kpi-courses-total').textContent = String(courses.length);
+    document.getElementById('kpi-courses-detail').textContent = `${published} publicados · ${hidden} ocultos`;
+
+    const pubLessons = lessons.filter((l) => l.is_published).length;
+    document.getElementById('kpi-lessons-total').textContent = String(lessons.length);
+    document.getElementById('kpi-lessons-detail').textContent = `${pubLessons} publicadas · ${lessons.length - pubLessons} rascunhos`;
+
+    if (currentUser.role === 'admin') {
+      const activeInstructors = allUsers.filter((u) => u.role === 'instructor' && u.is_active).length;
+      const studentsCount = allUsers.filter((u) => u.role === 'student').length;
+      document.getElementById('kpi-instructors-total').textContent = String(activeInstructors);
+      document.getElementById('kpi-students-total').textContent = String(studentsCount);
+    }
+  }
+
+  // --- Selects ---
+  function renderSelects() {
+    const prevLessonCourse = lessonCourseSelect.value;
+    const prevFilter = filterLessonsSelect.value;
+    const prevInstructor = courseInstructorSelect.value;
+
+    lessonCourseSelect.textContent = '';
+    filterLessonsSelect.textContent = '';
+
+    const allOpt = document.createElement('option');
+    allOpt.value = '';
+    allOpt.textContent = 'Todos os cursos';
+    filterLessonsSelect.append(allOpt);
+
+    for (const c of courses) {
+      const o1 = document.createElement('option');
+      o1.value = String(c.id);
+      o1.textContent = c.is_published ? c.title : `${c.title} (Oculto)`;
+      lessonCourseSelect.append(o1);
+
+      const o2 = document.createElement('option');
+      o2.value = String(c.id);
+      o2.textContent = c.title;
+      filterLessonsSelect.append(o2);
+    }
+
+    if (prevLessonCourse) {
+      lessonCourseSelect.value = prevLessonCourse;
+    }
+    if (prevFilter) {
+      filterLessonsSelect.value = prevFilter;
+    }
+
+    if (currentUser.role === 'admin') {
+      courseInstructorSelect.textContent = '';
+      const noneOpt = document.createElement('option');
+      noneOpt.value = '';
+      noneOpt.textContent = 'Sem professor vinculado';
+      courseInstructorSelect.append(noneOpt);
+
+      const staff = allUsers.filter((u) => u.role === 'instructor' || u.role === 'admin');
+      for (const s of staff) {
+        const opt = document.createElement('option');
+        opt.value = String(s.id);
+        opt.textContent = `${s.name} (${ROLE_LABELS[s.role]})`;
+        courseInstructorSelect.append(opt);
+      }
+      if (prevInstructor) {
+        courseInstructorSelect.value = prevInstructor;
+      }
+    }
+  }
+
+  // --- Render Aba 1: Cursos ---
+  function renderCourses() {
+    coursesListEl.textContent = '';
+    if (courses.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'py-6 text-center text-[14px] text-sub';
+      empty.textContent = 'Nenhum curso cadastrado ainda.';
+      coursesListEl.append(empty);
+      return;
+    }
+
+    for (const c of courses) {
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap items-center justify-between gap-4 py-4';
+
+      const left = document.createElement('div');
+      left.className = 'flex items-center gap-3.5';
+
+      const swatch = document.createElement('span');
+      swatch.className = `${safeTheme(c.theme_color)} h-11 w-11 shrink-0 rounded-xl shadow-xs`;
+
+      const info = document.createElement('div');
+      const titleLine = document.createElement('div');
+      titleLine.className = 'flex flex-wrap items-center gap-2';
+
+      const title = document.createElement('p');
+      title.className = 'text-[15px] font-semibold text-ink contrast:text-hc-ink';
+      title.textContent = c.title;
+
+      const statusBadge = document.createElement('span');
+      statusBadge.className = c.is_published
+        ? 'rounded-full bg-aura-mint px-2.5 py-0.5 text-[11px] font-semibold text-[#166534]'
+        : 'rounded-full bg-aura-peach px-2.5 py-0.5 text-[11px] font-semibold text-[#9a3412]';
+      statusBadge.textContent = c.is_published ? 'Publicado' : 'Oculto';
+
+      titleLine.append(title, statusBadge);
+
+      const meta = document.createElement('p');
+      meta.className = 'mt-0.5 text-[12.5px] text-sub contrast:text-hc-sub';
+      const profName = c.instructor_name ? `Prof. ${c.instructor_name}` : 'Sem professor';
+      meta.textContent = `${c.level} · ${c.lessons_count ?? 0} aulas · ${profName}`;
+
+      info.append(titleLine, meta);
+      left.append(swatch, info);
+
+      const actions = document.createElement('div');
+      actions.className = 'flex flex-wrap items-center gap-2';
+
+      const toggleVisBtn = document.createElement('button');
+      toggleVisBtn.type = 'button';
+      toggleVisBtn.className = c.is_published
+        ? 'cursor-pointer rounded-full bg-aura-peach/90 px-3 py-1 text-[12px] font-semibold text-[#9a3412]'
+        : 'cursor-pointer rounded-full bg-aura-mint/95 px-3 py-1 text-[12px] font-semibold text-[#166534]';
+      toggleVisBtn.textContent = c.is_published ? 'Ocultar' : 'Publicar';
+      toggleVisBtn.addEventListener('click', async () => {
+        try {
+          await api.courses.toggleVisibility(c.id, !c.is_published);
+          showToast(c.is_published ? `Curso "${c.title}" ocultado da Home.` : `Curso "${c.title}" publicado!`);
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'cursor-pointer rounded-full bg-aura-sky/85 px-3 py-1 text-[12px] font-semibold text-ink';
+      editBtn.textContent = 'Editar';
+      editBtn.addEventListener('click', () => {
+        courseForm.elements.id.value = String(c.id);
+        courseForm.elements.title.value = c.title;
+        courseForm.elements.slug.value = c.slug;
+        courseForm.elements.level.value = c.level;
+        courseForm.elements.theme_color.value = safeTheme(c.theme_color);
+        courseForm.elements.audio_url.value = c.audio_url || '';
+        courseForm.elements.description.value = c.description;
+        courseForm.elements.is_published.checked = Boolean(c.is_published);
+        if (currentUser.role === 'admin') {
+          courseInstructorSelect.value = c.instructor_id ? String(c.instructor_id) : '';
+        }
+        courseFormTitle.textContent = `Editando: ${c.title}`;
+        resetCourseBtn.classList.remove('hidden');
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'cursor-pointer rounded-full bg-aura-rose/90 px-3 py-1 text-[12px] font-semibold text-[#9f1239]';
+      delBtn.textContent = 'Excluir';
+      delBtn.addEventListener('click', async () => {
+        if (!window.confirm(`Excluir o curso "${c.title}" e todas as suas aulas?`)) {
+          return;
+        }
+        try {
+          await api.courses.remove(c.id);
+          showToast('Curso removido com sucesso.');
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      actions.append(toggleVisBtn, editBtn, delBtn);
+      row.append(left, actions);
+      coursesListEl.append(row);
+    }
+  }
+
+  // --- Render Aba 2: Aulas ---
+  function renderLessons() {
+    lessonsListEl.textContent = '';
+    const filterId = filterLessonsSelect.value ? Number.parseInt(filterLessonsSelect.value, 10) : null;
+    const visible = filterId ? lessons.filter((l) => l.course_id === filterId) : lessons;
+
+    if (visible.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'py-6 text-center text-[14px] text-sub';
+      empty.textContent = 'Nenhuma aula encontrada para este filtro.';
+      lessonsListEl.append(empty);
+      return;
+    }
+
+    for (const l of visible) {
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap items-center justify-between gap-3 py-3.5';
+
+      const info = document.createElement('div');
+      const titleLine = document.createElement('div');
+      titleLine.className = 'flex flex-wrap items-center gap-2';
+
+      const title = document.createElement('p');
+      title.className = 'text-[14.5px] font-semibold text-ink contrast:text-hc-ink';
+      title.textContent = `${l.lesson_order}. ${l.title}`;
+
+      const badge = document.createElement('span');
+      badge.className = l.is_published
+        ? 'rounded-full bg-aura-mint px-2 py-0.5 text-[10.5px] font-semibold text-[#166534]'
+        : 'rounded-full bg-aura-peach px-2 py-0.5 text-[10.5px] font-semibold text-[#9a3412]';
+      badge.textContent = l.is_published ? 'Publicada' : 'Rascunho';
+
+      titleLine.append(title, badge);
+
+      const meta = document.createElement('p');
+      meta.className = 'mt-0.5 text-[12.5px] text-sub contrast:text-hc-sub';
+      const linksCount = Array.isArray(l.resources) ? l.resources.length : 0;
+      meta.textContent = `${l.course_title || 'Curso'} · ${linksCount} ${linksCount === 1 ? 'link complementar' : 'links complementares'}`;
+
+      info.append(titleLine, meta);
+
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-2';
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'cursor-pointer rounded-full bg-aura-yellow/90 px-3.5 py-1 text-[12px] font-semibold text-ink';
+      editBtn.textContent = 'Editar';
+      editBtn.addEventListener('click', () => {
+        lessonForm.elements.id.value = String(l.id);
+        lessonForm.elements.course_id.value = String(l.course_id);
+        lessonForm.elements.title.value = l.title;
+        lessonForm.elements.lesson_order.value = String(l.lesson_order);
+        lessonForm.elements.video_url.value = l.video_url;
+        lessonForm.elements.audio_url.value = l.audio_url || '';
+        lessonForm.elements.content.value = l.content;
+        lessonForm.elements.code_example.value = l.code_example || '';
+        lessonForm.elements.transcript.value = l.transcript;
+        lessonForm.elements.is_published.checked = Boolean(l.is_published);
+
+        resourcesBuilder.textContent = '';
+        if (Array.isArray(l.resources)) {
+          l.resources.forEach((resItem) => addResourceRow(resItem));
+        }
+
+        lessonFormTitle.textContent = `Editando aula #${l.id}`;
+        resetLessonBtn.classList.remove('hidden');
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.className = 'cursor-pointer rounded-full bg-aura-rose/90 px-3.5 py-1 text-[12px] font-semibold text-[#9f1239]';
+      delBtn.textContent = 'Excluir';
+      delBtn.addEventListener('click', async () => {
+        if (!window.confirm(`Excluir a aula "${l.title}"?`)) {
+          return;
+        }
+        try {
+          await api.lessons.remove(l.id);
+          showToast('Aula removida com sucesso.');
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      actions.append(editBtn, delBtn);
+      row.append(info, actions);
+      lessonsListEl.append(row);
+    }
+  }
+
+  // --- Render Aba 3: Professores ---
+  function renderInstructors() {
+    if (currentUser.role !== 'admin') {
+      return;
+    }
+    instructorsListEl.textContent = '';
+    const instructors = allUsers.filter((u) => u.role === 'instructor');
+
+    if (instructors.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'py-6 text-center text-[14px] text-sub';
+      empty.textContent = 'Nenhum professor cadastrado ainda.';
+      instructorsListEl.append(empty);
+      return;
+    }
+
+    for (const prof of instructors) {
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap items-start justify-between gap-4 py-4';
+
+      const info = document.createElement('div');
+      info.className = 'max-w-md';
+
+      const nameLine = document.createElement('div');
+      nameLine.className = 'flex flex-wrap items-center gap-2';
+
+      const name = document.createElement('p');
+      name.className = 'text-[15px] font-semibold text-ink contrast:text-hc-ink';
+      name.textContent = prof.name;
+
+      const status = document.createElement('span');
+      status.className = prof.is_active
+        ? 'rounded-full bg-aura-mint px-2.5 py-0.5 text-[11px] font-semibold text-[#166534]'
+        : 'rounded-full bg-aura-rose px-2.5 py-0.5 text-[11px] font-semibold text-[#9f1239]';
+      status.textContent = prof.is_active ? 'Ativo' : 'Desativado';
+
+      nameLine.append(name, status);
+
+      const sub = document.createElement('p');
+      sub.className = 'mt-0.5 text-[12.5px] text-sub contrast:text-hc-sub';
+      sub.textContent = `${prof.email}${prof.specialty ? ` · ${prof.specialty}` : ''}`;
+
+      const coursesInfo = document.createElement('p');
+      coursesInfo.className = 'mt-1 text-[12.5px] text-ink/80 contrast:text-hc-sub';
+      coursesInfo.textContent = prof.courses_titles
+        ? `Cursos: ${prof.courses_titles}`
+        : 'Sem cursos vinculados no momento';
+
+      info.append(nameLine, sub, coursesInfo);
+      if (prof.bio) {
+        const bioEl = document.createElement('p');
+        bioEl.className = 'mt-1 text-[12.5px] text-sub italic contrast:text-hc-sub';
+        bioEl.textContent = prof.bio;
+        info.append(bioEl);
+      }
+
+      const actions = document.createElement('div');
+      actions.className = 'flex items-center gap-2';
+
+      const editBtn = document.createElement('button');
+      editBtn.type = 'button';
+      editBtn.className = 'cursor-pointer rounded-full bg-aura-sky/85 px-3 py-1 text-[12px] font-semibold text-ink';
+      editBtn.textContent = 'Editar';
+      editBtn.addEventListener('click', () => {
+        instructorForm.elements.id.value = String(prof.id);
+        instructorForm.elements.name.value = prof.name;
+        instructorForm.elements.email.value = prof.email;
+        instructorForm.elements.password.value = '';
+        instructorForm.elements.password.placeholder = 'Nova senha (deixe vazio para manter)';
+        instructorForm.elements.specialty.value = prof.specialty || '';
+        instructorForm.elements.bio.value = prof.bio || '';
+        instructorForm.elements.is_active.checked = Boolean(prof.is_active);
+        instructorFormTitle.textContent = `Editando: ${prof.name}`;
+        resetInstructorBtn.classList.remove('hidden');
+      });
+
+      const toggleBtn = document.createElement('button');
+      toggleBtn.type = 'button';
+      toggleBtn.className = prof.is_active
+        ? 'cursor-pointer rounded-full bg-aura-peach/90 px-3 py-1 text-[12px] font-semibold text-[#9a3412]'
+        : 'cursor-pointer rounded-full bg-aura-mint/95 px-3 py-1 text-[12px] font-semibold text-[#166534]';
+      toggleBtn.textContent = prof.is_active ? 'Desativar' : 'Ativar';
+      toggleBtn.addEventListener('click', async () => {
+        try {
+          await api.users.update(prof.id, { is_active: !prof.is_active });
+          showToast(prof.is_active ? 'Professor desativado.' : 'Professor reativado.');
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      actions.append(editBtn, toggleBtn);
+      row.append(info, actions);
+      instructorsListEl.append(row);
+    }
+  }
+
+  // --- Render Aba 4: Usuários e Permissões ---
+  function renderUsers() {
+    if (currentUser.role !== 'admin') {
+      return;
+    }
+    usersListEl.textContent = '';
+
+    const query = (userSearchInput.value || '').trim().toLowerCase();
+    const filtered = allUsers.filter((u) => {
+      if (activeRoleFilter && u.role !== activeRoleFilter) {
+        return false;
+      }
+      if (query) {
+        return (
+          u.name.toLowerCase().includes(query) ||
+          u.email.toLowerCase().includes(query) ||
+          (u.specialty || '').toLowerCase().includes(query)
+        );
+      }
+      return true;
+    });
+
+    if (filtered.length === 0) {
+      const empty = document.createElement('p');
+      empty.className = 'py-6 text-center text-[14px] text-sub';
+      empty.textContent = 'Nenhum usuário encontrado.';
+      usersListEl.append(empty);
+      return;
+    }
+
+    for (const u of filtered) {
+      const row = document.createElement('div');
+      row.className = 'flex flex-wrap items-center justify-between gap-4 py-3.5';
+
+      const info = document.createElement('div');
+      const top = document.createElement('div');
+      top.className = 'flex flex-wrap items-center gap-2';
+
+      const name = document.createElement('p');
+      name.className = 'text-[14.5px] font-semibold text-ink contrast:text-hc-ink';
+      name.textContent = u.id === currentUser.id ? `${u.name} (Você)` : u.name;
+
+      const activeBadge = document.createElement('span');
+      activeBadge.className = u.is_active
+        ? 'rounded-full bg-aura-mint px-2 py-0.5 text-[10.5px] font-semibold text-[#166534]'
+        : 'rounded-full bg-aura-rose px-2 py-0.5 text-[10.5px] font-semibold text-[#9f1239]';
+      activeBadge.textContent = u.is_active ? 'Ativo' : 'Bloqueado';
+
+      top.append(name, activeBadge);
+
+      const meta = document.createElement('p');
+      meta.className = 'mt-0.5 text-[12.5px] text-sub contrast:text-hc-sub';
+      meta.textContent = `${u.email} · ${u.xp ?? 0} XP`;
+
+      info.append(top, meta);
+
+      const controls = document.createElement('div');
+      controls.className = 'flex flex-wrap items-center gap-2';
+
+      const roleSelect = document.createElement('select');
+      roleSelect.className = 'editorial-input w-auto py-1.5 text-[12.5px]';
+      roleSelect.disabled = u.id === currentUser.id;
+      for (const [val, label] of Object.entries(ROLE_LABELS)) {
+        const o = document.createElement('option');
+        o.value = val;
+        o.textContent = label;
+        if (val === u.role) {
+          o.selected = true;
+        }
+        roleSelect.append(o);
+      }
+      roleSelect.addEventListener('change', async () => {
+        try {
+          await api.users.update(u.id, { role: roleSelect.value });
+          showToast(`Perfil de ${u.name} atualizado para ${ROLE_LABELS[roleSelect.value]}.`);
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+          roleSelect.value = u.role;
+        }
+      });
+
+      const resetPwdBtn = document.createElement('button');
+      resetPwdBtn.type = 'button';
+      resetPwdBtn.className = 'cursor-pointer rounded-full bg-aura-yellow/90 px-3 py-1 text-[12px] font-semibold text-ink';
+      resetPwdBtn.textContent = 'Redefinir senha';
+      resetPwdBtn.addEventListener('click', async () => {
+        const nextPwd = window.prompt(`Nova senha para ${u.name} (mínimo 8 caracteres):`);
+        if (!nextPwd) {
+          return;
+        }
+        try {
+          await api.users.update(u.id, { password: nextPwd });
+          showToast(`Senha de ${u.name} redefinida com sucesso.`);
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      const blockBtn = document.createElement('button');
+      blockBtn.type = 'button';
+      blockBtn.disabled = u.id === currentUser.id;
+      blockBtn.className = u.is_active
+        ? 'cursor-pointer rounded-full bg-aura-peach/90 px-3 py-1 text-[12px] font-semibold text-[#9a3412] disabled:opacity-40'
+        : 'cursor-pointer rounded-full bg-aura-mint/95 px-3 py-1 text-[12px] font-semibold text-[#166534] disabled:opacity-40';
+      blockBtn.textContent = u.is_active ? 'Bloquear' : 'Ativar';
+      blockBtn.addEventListener('click', async () => {
+        try {
+          await api.users.update(u.id, { is_active: !u.is_active });
+          showToast(u.is_active ? `Acesso de ${u.name} bloqueado.` : `Acesso de ${u.name} ativado.`);
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.disabled = u.id === currentUser.id;
+      delBtn.className =
+        'cursor-pointer rounded-full bg-aura-rose/90 px-3 py-1 text-[12px] font-semibold text-[#9f1239] disabled:opacity-40';
+      delBtn.textContent = 'Excluir';
+      delBtn.addEventListener('click', async () => {
+        if (!window.confirm(`Remover permanentemente o usuário "${u.name}"?`)) {
+          return;
+        }
+        try {
+          await api.users.remove(u.id);
+          showToast('Usuário excluído com sucesso.');
+          await refreshAll();
+        } catch (err) {
+          showToast(err.message, true);
+        }
+      });
+
+      controls.append(roleSelect, resetPwdBtn, blockBtn, delBtn);
+      row.append(info, controls);
+      usersListEl.append(row);
+    }
+  }
+
+  async function refreshAll() {
+    const tasks = [api.courses.list({ includeHidden: true }), api.lessons.list({ includeHidden: true })];
+    if (currentUser.role === 'admin') {
+      tasks.push(api.users.list());
+    }
+    const [coursesRes, lessonsRes, usersRes] = await Promise.all(tasks);
+    courses = coursesRes.courses;
+    lessons = lessonsRes.lessons;
+    allUsers = usersRes?.users || [];
+
+    renderKPIs();
+    renderSelects();
+    renderCourses();
+    renderLessons();
+    renderInstructors();
+    renderUsers();
+  }
+
+  // --- Inicialização e verificação de acesso (mutuamente exclusivo) ---
+  async function bootAdmin() {
+    let user;
+    try {
+      const res = await api.auth.me();
+      user = res?.user ?? null;
+    } catch (err) {
+      if (err?.status === 401 || err?.status === 403) {
+        showView(deniedEl);
+      } else {
+        if (errorMsgEl) {
+          errorMsgEl.textContent = err?.message || 'Erro técnico ao verificar sessão.';
+        }
+        showView(errorEl);
+      }
+      return false;
+    }
+
+    if (!user || (user.role !== 'admin' && user.role !== 'instructor')) {
+      showView(deniedEl);
+      return false;
+    }
+
+    currentUser = user;
+    showView(panelEl);
+
+    if (currentUser.role !== 'admin') {
+      document.getElementById('panel-role-pill').textContent = 'Painel do Professor';
+      document.getElementById('panel-subtitle').textContent = `Olá, ${currentUser.name}! Gerencie suas trilhas, aulas e materiais complementares.`;
+      document.querySelectorAll('[data-admin-only]').forEach((el) => {
+        el.hidden = true;
+        el.classList.add('hidden');
+      });
+      courseInstructorWrap.hidden = true;
+      courseInstructorWrap.classList.add('hidden');
+    }
+
+    try {
+      await refreshAll();
+    } catch (err) {
+      showToast(err?.message || 'Erro ao carregar os dados do painel. Tente recarregar a página.', true);
+    }
+    return true;
+  }
+
+  retryAdminBtn?.addEventListener('click', bootAdmin);
+  const authorized = await bootAdmin();
+  if (!authorized) {
+    return;
+  }
+
+  // --- Listeners dos formulários ---
+  resetCourseBtn.addEventListener('click', resetCourseForm);
+  resetLessonBtn.addEventListener('click', resetLessonForm);
+  resetInstructorBtn.addEventListener('click', resetInstructorForm);
+  filterLessonsSelect.addEventListener('change', renderLessons);
+  userSearchInput?.addEventListener('input', renderUsers);
+
+  userRoleFilters.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      activeRoleFilter = btn.getAttribute('data-role-filter') || '';
+      userRoleFilters.forEach((b) => {
+        const active = (b.getAttribute('data-role-filter') || '') === activeRoleFilter;
+        b.className = active
+          ? 'cursor-pointer rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-medium text-white'
+          : 'cursor-pointer rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-medium text-ink';
+      });
+      renderUsers();
+    });
+  });
+
+  courseForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const id = courseForm.elements.id.value;
+    const payload = {
+      title: courseForm.elements.title.value,
+      slug: courseForm.elements.slug.value,
+      level: courseForm.elements.level.value,
+      theme_color: courseForm.elements.theme_color.value,
+      audio_url: courseForm.elements.audio_url.value,
+      description: courseForm.elements.description.value,
+      is_published: courseForm.elements.is_published.checked,
+    };
+    if (currentUser.role === 'admin') {
+      payload.instructor_id = courseInstructorSelect.value ? Number.parseInt(courseInstructorSelect.value, 10) : null;
+    }
+
+    try {
+      if (id) {
+        await api.courses.update(id, payload);
+        showToast('Curso atualizado com sucesso.');
+      } else {
+        await api.courses.create(payload);
+        showToast('Curso criado com sucesso.');
+      }
+      resetCourseForm();
+      await refreshAll();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  lessonForm.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const id = lessonForm.elements.id.value;
+    const payload = {
+      course_id: Number.parseInt(lessonForm.elements.course_id.value, 10),
+      title: lessonForm.elements.title.value,
+      lesson_order: Number.parseInt(lessonForm.elements.lesson_order.value, 10),
+      video_url: lessonForm.elements.video_url.value,
+      audio_url: lessonForm.elements.audio_url.value,
+      content: lessonForm.elements.content.value,
+      code_example: lessonForm.elements.code_example.value,
+      transcript: lessonForm.elements.transcript.value,
+      is_published: lessonForm.elements.is_published.checked,
+      resources: collectResourcesFromBuilder(),
+    };
+
+    try {
+      if (id) {
+        await api.lessons.update(id, payload);
+        showToast('Aula atualizada com sucesso.');
+      } else {
+        await api.lessons.create(payload);
+        showToast('Aula cadastrada com sucesso.');
+      }
+      resetLessonForm();
+      await refreshAll();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  instructorForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const id = instructorForm.elements.id.value;
+    const payload = {
+      name: instructorForm.elements.name.value,
+      email: instructorForm.elements.email.value,
+      role: 'instructor',
+      specialty: instructorForm.elements.specialty.value,
+      bio: instructorForm.elements.bio.value,
+      is_active: instructorForm.elements.is_active.checked,
+    };
+    if (instructorForm.elements.password.value) {
+      payload.password = instructorForm.elements.password.value;
+    }
+
+    try {
+      if (id) {
+        await api.users.update(id, payload);
+        showToast('Professor atualizado com sucesso.');
+      } else {
+        await api.users.create(payload);
+        showToast('Professor cadastrado com sucesso.');
+      }
+      resetInstructorForm();
+      await refreshAll();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+
+  userForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const payload = {
+      name: userForm.elements.name.value,
+      email: userForm.elements.email.value,
+      password: userForm.elements.password.value,
+      role: userForm.elements.role.value,
+    };
+    try {
+      await api.users.create(payload);
+      showToast('Usuário criado com sucesso.');
+      userForm.reset();
+      await refreshAll();
+    } catch (err) {
+      showToast(err.message, true);
+    }
+  });
+});

@@ -2,13 +2,26 @@
   <div class="editorial-card w-full max-w-[440px] p-8 sm:p-10">
     <form id="{{formId}}" data-auth-form="{{mode}}" novalidate class="flex flex-col gap-5">
       <div class="flex flex-col items-center text-center">
-        <span class="dafi-pill-aura mb-4 flex h-12 w-12 items-center justify-center rounded-2xl text-ink shadow-[0_4px_14px_rgba(17,17,17,0.08)] contrast:border contrast:border-hc-line contrast:text-hc-ink">
-          <svg width="16" height="18" viewBox="0 0 16 18" fill="currentColor" aria-hidden="true">
-            <path d="M2 0h4v18H2zM7 9c3-1 5-4 6-9h3c-1 5-3 8-6 9 3 1 5 4 6 9h-3c-1-5-3-8-6-9z" />
-          </svg>
-        </span>
+        <a href="/home.html" aria-label="ABCode" class="mb-4 inline-flex items-center contrast:rounded-xl contrast:bg-white/95 contrast:px-3 contrast:py-1.5">
+          <img src="/images/logo-abcode.png" alt="ABCode" class="h-10 w-auto object-contain" />
+        </a>
         <h1 class="text-[28px] leading-[1.1] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">{{heading}}</h1>
         <p class="mt-2 text-[14px] text-sub contrast:text-hc-sub">Acesse sua trilha de aprendizado gratuita na ABCode.</p>
+      </div>
+
+      <div data-auth-status role="alert" class="hidden rounded-xl px-4 py-2.5 text-[13px] font-medium"></div>
+
+      <div data-register-only class="hidden flex-col gap-1.5">
+        <label for="{{formId}}-name" class="text-[13px] font-medium text-ink contrast:text-hc-ink">Nome completo</label>
+        <input
+          type="text"
+          id="{{formId}}-name"
+          name="name"
+          placeholder="Seu nome"
+          autocomplete="name"
+          maxlength="80"
+          class="editorial-input"
+        />
       </div>
 
       <div class="flex flex-col gap-1.5">
@@ -31,7 +44,7 @@
           type="password"
           id="{{formId}}-password"
           name="password"
-          placeholder="Mínimo de 6 caracteres"
+          placeholder="Mínimo de 8 caracteres"
           autocomplete="{{passwordAutocomplete}}"
           maxlength="128"
           required
@@ -40,7 +53,7 @@
       </div>
 
       <label for="{{formId}}-remember" class="inline-flex cursor-pointer items-center gap-2.5 text-[13.5px] text-sub select-none contrast:text-hc-sub">
-        <input type="checkbox" id="{{formId}}-remember" name="remember" class="h-4 w-4 cursor-pointer rounded border-line accent-ink" />
+        <input type="checkbox" id="{{formId}}-remember" name="remember" checked class="h-4 w-4 cursor-pointer rounded border-line accent-ink" />
         <span>Lembrar minha sessão</span>
       </label>
 

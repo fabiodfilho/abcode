@@ -2,7 +2,7 @@ import { readdirSync } from 'node:fs';
 import { join, relative } from 'node:path';
 
 export const PAGE_DIRECTORIES = ['.', 'pags_cursos'];
-const IGNORED_DIRECTORIES = new Set(['node_modules', 'dist', 'public', 'src', 'tests', 'tools', 'docs']);
+const IGNORED_DIRECTORIES = new Set(['node_modules', 'dist', 'public', 'src', 'server', 'data', 'tests', 'tools', 'docs']);
 
 function walk(directory, recursive) {
   return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {

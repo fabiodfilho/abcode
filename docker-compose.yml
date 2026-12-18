@@ -1,0 +1,22 @@
+services:
+  abcode:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        VITE_FORMSUBMIT_ACTION: ${VITE_FORMSUBMIT_ACTION:-https://formsubmit.co/jessica.luiz@maisunifacisa.com.br}
+    container_name: abcode-app
+    ports:
+      - "3000:3000"
+    env_file:
+      - .env
+    environment:
+      NODE_ENV: production
+      PORT: 3000
+      DB_PATH: /app/data/abcode.db
+    volumes:
+      - abcode_data:/app/data
+    restart: unless-stopped
+
+volumes:
+  abcode_data:

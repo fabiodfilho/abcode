@@ -1,0 +1,87 @@
+import { api } from '../services/api.js';
+
+/**
+ * Consulta /api/auth/me (fonte única de verdade da sessão) e atualiza
+ * dinamicamente o bloco de conta no cabeçalho, ocultando Entrar e Cadastrar
+ * quando autenticado.
+ */
+export async function initHeaderAuth({ doc = document, authApi = api.auth } = {}) {
+  const guestEls = doc.querySelectorAll('[data-auth-guest]');
+  const userSlot = doc.querySelector('[data-auth-user]');
+  if (!userSlot) {
+    return null;
+  }
+
+  function showGuestState() {
+    guestEls.forEach((el) => {
+      el.hidden = false;
+      el.classList.remove('hidden');
+    });
+    userSlot.hidden = true;
+    userSlot.classList.add('hidden');
+    userSlot.classList.remove('flex');
+    userSlot.textContent = '';
+  }
+
+  try {
+    const { user } = await authApi.me();
+    if (!user) {
+      showGuestState();
+      return null;
+    }
+
+    guestEls.forEach((el) => {
+      el.hidden = true;
+      el.classList.add('hidden');
+    });
+
+    userSlot.hidden = false;
+    userSlot.classList.remove('hidden');
+    userSlot.classList.add('flex');
+    userSlot.textContent = '';
+
+    const firstName = String(user.name || user.email || 'Aluno').split(' ')[0];
+
+    const dashLink = doc.createElement('a');
+    dashLink.href = '/dashboard';
+    dashLink.className =
+      'text-ink-nav transition-colors duration-200 hover:text-black max-[760px]:hidden contrast:text-hc-sub contrast:hover:text-hc-ink';
+    dashLink.textContent = 'Dashboard';
+    userSlot.append(dashLink);
+
+    if (user.role === 'admin' || user.role === 'instructor') {
+      const adminLink = doc.createElement('a');
+      adminLink.href = '/admin';
+      adminLink.className =
+        'rounded-full bg-aura-lilac px-3 py-1 text-[12px] font-semibold text-ink transition-opacity hover:opacity-85 max-[760px]:hidden contrast:bg-hc-surface contrast:text-hc-ink';
+      adminLink.textContent = user.role === 'admin' ? 'Admin' : 'Gestão';
+      userSlot.append(adminLink);
+    }
+
+    const userBadge = doc.createElement('a');
+    userBadge.href = '/dashboard';
+    userBadge.className =
+      'inline-flex items-center gap-1.5 rounded-full bg-aura-yellow/90 px-3 py-1.5 text-[12.5px] font-semibold text-ink contrast:bg-hc-surface contrast:text-hc-ink';
+    userBadge.textContent = `${firstName} · ${user.xp ?? 0} XP`;
+    userSlot.append(userBadge);
+
+    const logoutBtn = doc.createElement('button');
+    logoutBtn.type = 'button';
+    logoutBtn.className =
+      'inline-flex cursor-pointer items-center justify-center rounded-full bg-ink px-[18px] py-[9px] text-[13px] font-medium text-white transition-transform duration-[250ms] hover:-translate-y-px contrast:bg-hc-ink contrast:text-hc-canvas';
+    logoutBtn.textContent = 'Sair';
+    logoutBtn.addEventListener('click', async () => {
+      try {
+        await authApi.logout();
+      } finally {
+        window.location.href = '/home.html';
+      }
+    });
+    userSlot.append(logoutBtn);
+
+    return user;
+  } catch {
+    showGuestState();
+    return null;
+  }
+}

@@ -13,7 +13,7 @@ export default [
     },
   },
   {
-    files: ['tools/**/*.js', 'tests/**/*.js', '*.config.js'],
+    files: ['server/**/*.js', 'tools/**/*.js', 'tests/**/*.js', '*.config.js'],
     languageOptions: {
       ecmaVersion: 2022,
       sourceType: 'module',

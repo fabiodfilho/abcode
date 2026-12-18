@@ -60,6 +60,19 @@
     background-color: var(--color-hc-canvas);
     color: var(--color-hc-ink);
   }
+
+  /* Modo leitura amigável para dislexia (ativado pela barra de acessibilidade). */
+  body.dyslexia-font {
+    letter-spacing: 0.045em;
+    word-spacing: 0.14em;
+    line-height: 1.75;
+  }
+}
+
+/* Garante que [hidden] e .hidden nunca sejam sobrescritos por flex/inline-flex/grid no Tailwind v4. */
+[hidden],
+.hidden {
+  display: none !important;
 }
 
 @layer components {

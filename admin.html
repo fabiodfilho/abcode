@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <!-- @include head.html title="ABCode | Painel de Gestão" -->
+  </head>
+  <body class="aura-backdrop">
+    <main>
+      <!-- @include header.html -->
+      <!-- @include accessibility-bar.html -->
+
+      <section class="mx-auto max-w-6xl px-6 pt-10 pb-24">
+        <!-- Aviso de acesso restrito -->
+        <div id="admin-denied" hidden class="editorial-card mx-auto hidden max-w-lg p-10 text-center">
+          <span class="inline-flex rounded-full bg-aura-rose px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-[#9f1239] uppercase">Acesso restrito</span>
+          <h1 class="mt-4 text-[26px] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">Área restrita à equipe ABCode</h1>
+          <p class="mt-2.5 text-[14.5px] text-sub contrast:text-hc-sub">Entre com uma conta de administrador ou professor para acessar o Painel de Gestão.</p>
+          <div class="cta-glow mt-7">
+            <a href="/login.html" class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white">Fazer login</a>
+          </div>
+        </div>
+
+        <!-- Erro técnico separado do estado de autenticação -->
+        <div id="admin-error" hidden class="editorial-card mx-auto hidden max-w-lg p-10 text-center">
+          <span class="inline-flex rounded-full bg-aura-rose px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-[#9f1239] uppercase">Erro técnico</span>
+          <h1 class="mt-4 text-[24px] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">Não foi possível conectar ao servidor</h1>
+          <p id="admin-error-msg" class="mt-2.5 text-[14.5px] text-sub contrast:text-hc-sub">Ocorreu um erro técnico ao verificar suas permissões.</p>
+          <div class="mt-7">
+            <button id="btn-retry-admin" type="button" class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white">Tentar novamente</button>
+          </div>
+        </div>
+
+        <!-- Painel Unificado -->
+        <div id="admin-panel" hidden class="hidden flex-col gap-8">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span id="panel-role-pill" class="inline-flex rounded-full bg-aura-lilac px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">Painel de Gestão</span>
+              <h1 class="mt-3 text-[clamp(30px,3.6vw,46px)] leading-[1.06] font-medium tracking-[-0.035em] text-ink contrast:text-hc-ink">Gestão Acadêmica ABCode</h1>
+              <p id="panel-subtitle" class="mt-1.5 text-[15px] text-sub contrast:text-hc-sub">Gerencie trilhas, aulas, materiais complementares, professores e permissões da plataforma.</p>
+            </div>
+            <a href="/dashboard" class="inline-flex items-center rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink contrast:border-hc-line contrast:bg-hc-surface contrast:text-hc-ink">
+              Ver Dashboard do Aluno →
+            </a>
+          </div>
+
+          <!-- KPIs de Resumo -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="editorial-card p-6">
+              <span class="rounded-full bg-aura-sky/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Cursos</span>
+              <div id="kpi-courses-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p id="kpi-courses-detail" class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">0 publicados · 0 ocultos</p>
+            </div>
+            <div class="editorial-card p-6">
+              <span class="rounded-full bg-aura-yellow/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Aulas</span>
+              <div id="kpi-lessons-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p id="kpi-lessons-detail" class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">Aulas cadastradas</p>
+            </div>
+            <div data-admin-only class="editorial-card p-6">
+              <span class="rounded-full bg-aura-lilac/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Professores</span>
+              <div id="kpi-instructors-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">Professores ativos</p>
+            </div>
+            <div data-admin-only class="editorial-card p-6">
+              <span class="rounded-full bg-aura-mint/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#166534] uppercase">Alunos</span>
+              <div id="kpi-students-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">Alunos matriculados</p>
+            </div>
+          </div>
+
+          <!-- Toast de status -->
+          <div id="admin-toast" role="status" class="hidden rounded-2xl px-5 py-3 text-[13.5px] font-medium"></div>
+
+          <!-- Barra de Abas -->
+          <div role="tablist" aria-label="Seções do painel de gestão" class="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-2 contrast:border-hc-line contrast:bg-hc-surface">
+            <button type="button" role="tab" data-tab-btn="courses" aria-selected="true" class="cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white transition-colors">
+              1. Gestão de Cursos
+            </button>
+            <button type="button" role="tab" data-tab-btn="lessons" aria-selected="false" class="cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub">
+              2. Conteúdos, Aulas e Links
+            </button>
+            <button type="button" role="tab" data-tab-btn="instructors" data-admin-only aria-selected="false" class="cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub">
+              3. Professores
+            </button>
+            <button type="button" role="tab" data-tab-btn="users" data-admin-only aria-selected="false" class="cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub">
+              4. Usuários e Permissões
+            </button>
+          </div>
+
+          <!-- ABA 1: GESTÃO DE CURSOS -->
+          <div data-tab-panel="courses" class="grid grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <div class="editorial-card p-7 lg:col-span-5">
+              <div class="flex items-center justify-between">
+                <h2 id="course-form-title" class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Novo curso</h2>
+                <button id="btn-reset-course" type="button" class="hidden cursor-pointer text-[12.5px] font-medium text-sub underline">Cancelar edição</button>
+              </div>
+              <form id="admin-course-form" class="mt-5 flex flex-col gap-3.5">
+                <input type="hidden" name="id" />
+                <input name="title" placeholder="Título do curso (ex.: TypeScript)" required class="editorial-input" />
+                <input name="slug" placeholder="Slug na URL (ex.: typescript)" required class="editorial-input" />
+                <div class="grid grid-cols-2 gap-3">
+                  <select name="level" aria-label="Nível do curso" class="editorial-input">
+                    <option value="Iniciante">Iniciante</option>
+                    <option value="Intermediário">Intermediário</option>
+                    <option value="Avançado">Avançado</option>
+                  </select>
+                  <select name="theme_color" aria-label="Tema visual" class="editorial-input">
+                    <option value="mesh-python">Tema Python (Violeta/Ouro)</option>
+                    <option value="mesh-java">Tema Java (Laranja/Âmbar)</option>
+                    <option value="mesh-htmlecss">Tema HTML (Coral/Lavanda)</option>
+                    <option value="mesh-sql">Tema SQL (Azul Céu)</option>
+                    <option value="mesh-javascript">Tema JS (Verde/Limão)</option>
+                    <option value="mesh-ruby">Tema Ruby (Carmesim)</option>
+                  </select>
+                </div>
+                <div id="course-instructor-wrap" class="flex flex-col gap-1">
+                  <label for="course-instructor-select" class="text-[12.5px] font-medium text-sub contrast:text-hc-sub">Professor responsável</label>
+                  <select id="course-instructor-select" name="instructor_id" class="editorial-input"></select>
+                </div>
+                <input name="audio_url" placeholder="Audiodescrição MP3 opcional (ex.: /audio/python.mp3)" class="editorial-input" />
+                <textarea name="description" rows="3" placeholder="Descrição do curso..." required class="editorial-input resize-y"></textarea>
+                <label class="inline-flex cursor-pointer items-center gap-2.5 text-[13.5px] text-ink select-none contrast:text-hc-ink">
+                  <input type="checkbox" name="is_published" checked class="h-4 w-4 cursor-pointer rounded accent-[#16a34a]" />
+                  <span>Publicado (visível na Home e catálogo)</span>
+                </label>
+                <div class="pt-1">
+                  <span class="cta-glow">
+                    <button type="submit" class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white">Salvar curso</button>
+                  </span>
+                </div>
+              </form>
+            </div>
+
+            <div class="editorial-card p-7 lg:col-span-7">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Cursos cadastrados</h2>
+                <span class="text-[12.5px] text-sub contrast:text-hc-sub">Alterne a visibilidade sem excluir</span>
+              </div>
+              <div id="admin-courses-list" class="mt-4 flex flex-col divide-y divide-line contrast:divide-hc-line"></div>
+            </div>
+          </div>
+
+          <!-- ABA 2: CONTEÚDOS, AULAS E LINKS -->
+          <div data-tab-panel="lessons" class="hidden grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <div class="editorial-card p-7 lg:col-span-5">
+              <div class="flex items-center justify-between">
+                <h2 id="lesson-form-title" class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Nova aula</h2>
+                <button id="btn-reset-lesson" type="button" class="hidden cursor-pointer text-[12.5px] font-medium text-sub underline">Cancelar edição</button>
+              </div>
+              <form id="admin-lesson-form" class="mt-5 flex flex-col gap-3.5">
+                <input type="hidden" name="id" />
+                <select id="lesson-course-select" name="course_id" aria-label="Curso da aula" required class="editorial-input"></select>
+                <div class="grid grid-cols-3 gap-3">
+                  <input name="title" placeholder="Título da aula" required class="editorial-input col-span-2" />
+                  <input name="lesson_order" type="number" min="1" value="1" placeholder="Ordem" required class="editorial-input" />
+                </div>
+                <input name="video_url" placeholder="URL do vídeo (YouTube, Vimeo ou .mp4)" required class="editorial-input" />
+                <input name="audio_url" placeholder="Audiodescrição MP3 opcional (ex.: /audio/python.mp3)" class="editorial-input" />
+                <textarea name="content" rows="3" placeholder="Conteúdo teórico da aula..." required class="editorial-input resize-y"></textarea>
+                <textarea name="code_example" rows="3" placeholder="Exemplo de código (opcional)..." class="editorial-input font-mono text-[13px] resize-y"></textarea>
+                <textarea name="transcript" rows="3" placeholder="Transcrição completa da aula (acessibilidade)..." required class="editorial-input resize-y"></textarea>
+
+                <!-- Gestor dinâmico de links complementares -->
+                <div class="rounded-2xl border border-line bg-canvas p-4 contrast:border-hc-line contrast:bg-hc-canvas">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[13px] font-semibold text-ink contrast:text-hc-ink">Links e materiais complementares</span>
+                    <button id="btn-add-resource" type="button" class="dafi-pill-aura cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold text-ink">
+                      + Adicionar Link
+                    </button>
+                  </div>
+                  <div id="lesson-resources-builder" class="mt-3 flex flex-col gap-2.5"></div>
+                </div>
+
+                <label class="inline-flex cursor-pointer items-center gap-2.5 text-[13.5px] text-ink select-none contrast:text-hc-ink">
+                  <input type="checkbox" name="is_published" checked class="h-4 w-4 cursor-pointer rounded accent-[#16a34a]" />
+                  <span>Aula publicada (desmarque para salvar como rascunho)</span>
+                </label>
+
+                <div class="pt-1">
+                  <span class="cta-glow">
+                    <button type="submit" class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white">Salvar aula</button>
+                  </span>
+                </div>
+              </form>
+            </div>
+
+            <div class="editorial-card p-7 lg:col-span-7">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <h2 class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Aulas cadastradas</h2>
+                <select id="filter-lessons-course" aria-label="Filtrar aulas por curso" class="editorial-input max-w-[230px] py-2 text-[13px]"></select>
+              </div>
+              <div id="admin-lessons-list" class="mt-4 flex flex-col divide-y divide-line contrast:divide-hc-line"></div>
+            </div>
+          </div>
+
+          <!-- ABA 3: PROFESSORES (EXCLUSIVO ADMIN) -->
+          <div data-tab-panel="instructors" data-admin-only class="hidden grid-cols-1 items-start gap-6 lg:grid-cols-12">
+            <div class="editorial-card p-7 lg:col-span-5">
+              <div class="flex items-center justify-between">
+                <h2 id="instructor-form-title" class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Cadastrar professor</h2>
+                <button id="btn-reset-instructor" type="button" class="hidden cursor-pointer text-[12.5px] font-medium text-sub underline">Cancelar edição</button>
+              </div>
+              <form id="admin-instructor-form" class="mt-5 flex flex-col gap-3.5">
+                <input type="hidden" name="id" />
+                <input name="name" placeholder="Nome completo (ex.: Prof. Carla Mendes)" required class="editorial-input" />
+                <input name="email" type="email" placeholder="E-mail institucional" required class="editorial-input" />
+                <input name="password" type="password" placeholder="Senha inicial (mínimo 8 caracteres)" class="editorial-input" />
+                <input name="specialty" placeholder="Especialidade (ex.: Java & Arquitetura)" class="editorial-input" />
+                <textarea name="bio" rows="3" placeholder="Bio curta do professor..." class="editorial-input resize-y"></textarea>
+                <label class="inline-flex cursor-pointer items-center gap-2.5 text-[13.5px] text-ink select-none contrast:text-hc-ink">
+                  <input type="checkbox" name="is_active" checked class="h-4 w-4 cursor-pointer rounded accent-[#16a34a]" />
+                  <span>Conta ativa</span>
+                </label>
+                <div class="pt-1">
+                  <span class="cta-glow">
+                    <button type="submit" class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white">Salvar professor</button>
+                  </span>
+                </div>
+              </form>
+            </div>
+
+            <div class="editorial-card p-7 lg:col-span-7">
+              <h2 class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Corpo docente</h2>
+              <div id="admin-instructors-list" class="mt-4 flex flex-col divide-y divide-line contrast:divide-hc-line"></div>
+            </div>
+          </div>
+
+          <!-- ABA 4: USUÁRIOS E PERMISSÕES (EXCLUSIVO ADMIN) -->
+          <div data-tab-panel="users" data-admin-only class="hidden flex-col gap-6">
+            <div class="editorial-card p-7">
+              <h2 class="text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Novo usuário / administrador</h2>
+              <form id="admin-user-form" class="mt-4 grid grid-cols-1 gap-3 md:grid-cols-12">
+                <input name="name" placeholder="Nome completo" required class="editorial-input md:col-span-3" />
+                <input name="email" type="email" placeholder="E-mail" required class="editorial-input md:col-span-3" />
+                <input name="password" type="password" placeholder="Senha inicial (8+ chars)" required class="editorial-input md:col-span-3" />
+                <select name="role" aria-label="Perfil do usuário" class="editorial-input md:col-span-2">
+                  <option value="student">Aluno</option>
+                  <option value="instructor">Professor</option>
+                  <option value="admin">Administrador</option>
+                </select>
+                <button type="submit" class="cursor-pointer rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-white md:col-span-1">
+                  Criar
+                </button>
+              </form>
+            </div>
+
+            <div class="editorial-card p-7">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div class="flex flex-wrap items-center gap-2" id="user-role-filters">
+                  <button type="button" data-role-filter="" class="cursor-pointer rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-medium text-white">Todos</button>
+                  <button type="button" data-role-filter="admin" class="cursor-pointer rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-medium text-ink">Admins</button>
+                  <button type="button" data-role-filter="instructor" class="cursor-pointer rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-medium text-ink">Professores</button>
+                  <button type="button" data-role-filter="student" class="cursor-pointer rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-medium text-ink">Alunos</button>
+                </div>
+                <input id="user-search-input" type="search" placeholder="Buscar por nome ou e-mail..." class="editorial-input max-w-xs py-2 text-[13px]" />
+              </div>
+
+              <div id="admin-users-list" class="mt-5 flex flex-col divide-y divide-line contrast:divide-hc-line"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- @include footer.html -->
+    </main>
+
+    <script type="module" src="/src/pages/admin.js"></script>
+  </body>
+</html>

@@ -9,6 +9,9 @@
   },
   "scripts": {
     "dev": "vite",
+    "server": "node server/index.js",
+    "start": "node server/index.js",
+    "seed": "node server/database/seed.js",
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
@@ -28,5 +31,15 @@
     "tailwindcss": "^4.3.5",
     "vite": "^8.4.3",
     "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "jsonwebtoken": "^9.0.3"
+  },
+  "optionalDependencies": {
+    "better-sqlite3": "^12.11.1"
   }
 }
