@@ -5,6 +5,7 @@ import htmlIncludes from './tools/vite/html-includes.js';
 import { collectPages } from './tools/vite/pages.js';
 
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
+const clientDir = fileURLToPath(new URL('./client', import.meta.url));
 
 /** Permite acessar /aula, /dashboard e /admin sem .html também no vite dev. */
 function cleanRoutesPlugin() {
@@ -30,19 +31,20 @@ function cleanRoutesPlugin() {
 }
 
 export default defineConfig({
-  root: rootDir,
+  root: clientDir,
+  envDir: rootDir,
   publicDir: 'public',
   plugins: [
     cleanRoutesPlugin(),
-    htmlIncludes({ partialsDir: fileURLToPath(new URL('./src/partials', import.meta.url)) }),
+    htmlIncludes({ partialsDir: fileURLToPath(new URL('./client/src/partials', import.meta.url)) }),
     tailwindcss(),
   ],
   build: {
-    outDir: 'dist',
+    outDir: fileURLToPath(new URL('./dist', import.meta.url)),
     emptyOutDir: true,
     target: 'es2022',
     rollupOptions: {
-      input: collectPages(rootDir),
+      input: collectPages(clientDir),
     },
   },
   server: {

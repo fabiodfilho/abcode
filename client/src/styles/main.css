@@ -45,6 +45,10 @@
   }
 
   body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
     font-family: var(--font-sans);
     background-color: var(--color-canvas);
     color: var(--color-ink);
@@ -53,6 +57,17 @@
     transition:
       background-color 0.25s ease,
       color 0.25s ease;
+  }
+
+  main {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: 100%;
+  }
+
+  main > section {
+    width: 100%;
   }
 
   body.high-contrast,
@@ -132,6 +147,8 @@
       radial-gradient(50% 50% at 12% 86%, rgba(253, 186, 116, 0.26), transparent 65%);
   }
 
+  body.high-contrast.aura-backdrop,
+  body.light-theme.aura-backdrop,
   body.high-contrast .aura-backdrop,
   body.light-theme .aura-backdrop {
     background-color: var(--color-hc-canvas);
@@ -148,6 +165,8 @@
       radial-gradient(42% 40% at 6% 94%, rgba(251, 146, 60, 0.2), transparent 70%);
   }
 
+  body.high-contrast.hero-aura,
+  body.light-theme.hero-aura,
   body.high-contrast .hero-aura,
   body.light-theme .hero-aura {
     background-color: var(--color-hc-canvas);
@@ -168,8 +187,11 @@
       100% 100%;
   }
 
+  body.high-contrast.dot-grid-bg,
+  body.light-theme.dot-grid-bg,
   body.high-contrast .dot-grid-bg,
   body.light-theme .dot-grid-bg {
+    background-color: var(--color-hc-canvas);
     background-image: radial-gradient(rgba(247, 247, 245, 0.1) 1px, transparent 1px);
     background-size: 14px 14px;
   }

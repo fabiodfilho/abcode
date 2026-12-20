@@ -1,7 +1,8 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { createCourseProgressService } from '../../src/services/course-progress.js';
-import { createFeedbackService } from '../../src/services/feedback.js';
-import { createStorageAdapter } from '../../src/services/storage.js';
+import { createCourseProgressService } from '../../client/src/services/course-progress.js';
+import { createFeedbackService } from '../../client/src/services/feedback.js';
+import { createStorageAdapter } from '../../client/src/services/storage.js';
 
 describe('courseProgressService', () => {
   it('alterna conclusão de módulos e persiste o estado', () => {

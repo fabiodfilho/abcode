@@ -66,6 +66,7 @@ describe('Security hardening', () => {
   it('envia cabeçalhos HTTP de segurança e no-store em rotas sensíveis', async () => {
     const res = await req('/api/auth/me', { token: adminToken });
     expect(res.status).toBe(200);
+    expect(res.headers.get('content-security-policy')).toContain("frame-ancestors 'self'");
     expect(res.headers.get('x-content-type-options')).toBe('nosniff');
     expect(res.headers.get('x-frame-options')).toBe('SAMEORIGIN');
     expect(res.headers.get('referrer-policy')).toBe('strict-origin-when-cross-origin');
@@ -112,12 +113,30 @@ describe('Security hardening', () => {
     expect(badTheme.status).toBe(400);
   });
 
-  it('bloqueia requisições mutáveis com Origin cross-site (CSRF guard)', async () => {
-    const res = await req('/api/auth/logout', {
+  it('bloqueia requisições mutáveis cross-site por Origin, Referer, Sec-Fetch-Site e cookie sem origem (CSRF guard)', async () => {
+    const crossOrigin = await req('/api/auth/logout', {
       method: 'POST',
       extraHeaders: { Origin: 'https://evil.example.com' },
     });
-    expect(res.status).toBe(403);
+    expect(crossOrigin.status).toBe(403);
+
+    const crossReferer = await req('/api/auth/logout', {
+      method: 'POST',
+      extraHeaders: { Referer: 'https://evil.example.com/attack' },
+    });
+    expect(crossReferer.status).toBe(403);
+
+    const crossFetchSite = await req('/api/auth/logout', {
+      method: 'POST',
+      extraHeaders: { 'Sec-Fetch-Site': 'cross-site' },
+    });
+    expect(crossFetchSite.status).toBe(403);
+
+    const cookieWithoutOrigin = await req('/api/auth/logout', {
+      method: 'POST',
+      extraHeaders: { Cookie: `abcode_token=${adminToken}` },
+    });
+    expect(cookieWithoutOrigin.status).toBe(403);
   });
 
   it('exige senha mínima de 8 caracteres no cadastro e aplica rate limit em tentativas repetidas', async () => {

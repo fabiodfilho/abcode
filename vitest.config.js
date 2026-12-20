@@ -6,7 +6,7 @@ export default defineConfig({
     include: ['tests/**/*.test.js'],
     restoreMocks: true,
     coverage: {
-      include: ['src/**/*.js', 'tools/**/*.js'],
+      include: ['client/src/**/*.js', 'server/**/*.js', 'tools/**/*.js'],
     },
   },
 });

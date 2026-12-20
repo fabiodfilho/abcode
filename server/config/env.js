@@ -25,6 +25,12 @@ export function loadConfig(env = process.env) {
 
   const isWindows = process.platform === 'win32';
   const defaultDbPath = isWindows ? resolve(process.cwd(), 'data', 'abcode.db') : '/app/data/abcode.db';
+  const parsedTrustProxy =
+    env.TRUST_PROXY === 'true'
+      ? 1
+      : env.TRUST_PROXY && /^\d+$/.test(env.TRUST_PROXY)
+        ? Number.parseInt(env.TRUST_PROXY, 10)
+        : false;
 
   return Object.freeze({
     port: Number.isInteger(port) && port > 0 && port < 65536 ? port : 3000,
@@ -33,11 +39,14 @@ export function loadConfig(env = process.env) {
     jwtExpiresIn: env.JWT_EXPIRES_IN || '7d',
     cookieName: 'abcode_token',
     cookieSecure: env.COOKIE_SECURE === 'true',
+    trustProxy: parsedTrustProxy,
+    bcryptRounds: nodeEnv === 'production' ? 12 : 10,
     dbPath: env.DB_PATH || defaultDbPath,
     xpPerLesson: 50,
     adminInitialPassword: env.ADMIN_INITIAL_PASSWORD || 'Admin@123',
     instructorInitialPassword: env.INSTRUCTOR_INITIAL_PASSWORD || 'Prof@123',
     demoInitialPassword: env.DEMO_INITIAL_PASSWORD || 'Aluno@123',
+    usingDefaultSeedPasswords: !env.ADMIN_INITIAL_PASSWORD || !env.INSTRUCTOR_INITIAL_PASSWORD,
     disableRateLimit: env.DISABLE_RATE_LIMIT === 'true' || nodeEnv === 'test',
   });
 }

@@ -1,5 +1,6 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
-import { createStorageAdapter } from '../../src/services/storage.js';
+import { createStorageAdapter } from '../../client/src/services/storage.js';
 
 describe('createStorageAdapter', () => {
   it('armazena e recupera valores JSON com segurança', () => {

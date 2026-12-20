@@ -1,10 +1,10 @@
 import { describe, expect, it, vi } from 'vitest';
-import { STORAGE_KEYS } from '../../src/config/constants.js';
-import { initAccessibility } from '../../src/features/accessibility.js';
-import { initCoursePage } from '../../src/features/course-renderer.js';
-import { initHeaderAuth } from '../../src/features/header-auth.js';
-import { createCourseProgressService } from '../../src/services/course-progress.js';
-import { createStorageAdapter } from '../../src/services/storage.js';
+import { STORAGE_KEYS } from '../../client/src/config/constants.js';
+import { initAccessibility } from '../../client/src/features/accessibility.js';
+import { initCoursePage } from '../../client/src/features/course-renderer.js';
+import { initHeaderAuth } from '../../client/src/features/header-auth.js';
+import { createCourseProgressService } from '../../client/src/services/course-progress.js';
+import { createStorageAdapter } from '../../client/src/services/storage.js';
 
 describe('initAccessibility', () => {
   it('alterna tema claro/escuro, persiste estado e limita escala da fonte', () => {

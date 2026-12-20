@@ -336,6 +336,12 @@ export function seedDatabase(db) {
     return { seeded: false };
   }
 
+  if (config.nodeEnv === 'production' && config.usingDefaultSeedPasswords) {
+    console.warn(
+      '[security] AVISO: Contas iniciais sendo criadas em produção com senhas padrão. Defina ADMIN_INITIAL_PASSWORD e INSTRUCTOR_INITIAL_PASSWORD no .env ou altere as senhas imediatamente.',
+    );
+  }
+
   const runSeed = db.transaction(() => {
     const insertUser = db.prepare(
       `INSERT OR IGNORE INTO users (name, email, password_hash, role, xp, bio, specialty, is_active)
@@ -345,7 +351,7 @@ export function seedDatabase(db) {
     insertUser.run(
       'Administrador ABCode',
       'admin@abcode.com.br',
-      bcrypt.hashSync(config.adminInitialPassword, 10),
+      bcrypt.hashSync(config.adminInitialPassword, config.bcryptRounds),
       'admin',
       250,
       'Coordenação técnica e gestão acadêmica da plataforma ABCode.',
@@ -354,7 +360,7 @@ export function seedDatabase(db) {
     insertUser.run(
       'Prof. Ana Souza',
       'professor@abcode.com.br',
-      bcrypt.hashSync(config.instructorInitialPassword, 10),
+      bcrypt.hashSync(config.instructorInitialPassword, config.bcryptRounds),
       'instructor',
       150,
       'Engenheira de Software e educadora focada em acessibilidade digital e fundamentos de programação.',
@@ -363,7 +369,7 @@ export function seedDatabase(db) {
     insertUser.run(
       'Aluno Demonstração',
       'aluno@abcode.com.br',
-      bcrypt.hashSync(config.demoInitialPassword, 10),
+      bcrypt.hashSync(config.demoInitialPassword, config.bcryptRounds),
       'student',
       50,
       'Estudante da comunidade ABCode.',

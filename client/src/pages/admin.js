@@ -104,8 +104,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const isSelected = btn.getAttribute('data-tab-btn') === name;
       btn.setAttribute('aria-selected', String(isSelected));
       btn.className = isSelected
-        ? 'cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white transition-colors'
-        : 'cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub';
+        ? 'cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white transition-colors contrast:bg-hc-ink contrast:text-hc-canvas'
+        : 'cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub contrast:hover:text-hc-ink';
     });
 
     tabPanels.forEach((panel) => {
@@ -810,8 +810,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       userRoleFilters.forEach((b) => {
         const active = (b.getAttribute('data-role-filter') || '') === activeRoleFilter;
         b.className = active
-          ? 'cursor-pointer rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-medium text-white'
-          : 'cursor-pointer rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-medium text-ink';
+          ? 'cursor-pointer rounded-full bg-ink px-3.5 py-1.5 text-[12.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas'
+          : 'cursor-pointer rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-medium text-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink';
       });
       renderUsers();
     });

@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 import {
   HAND_RECTS,
@@ -8,7 +9,7 @@ import {
   mixAt,
   quantiseLevel,
   smoothstep,
-} from '../../src/features/dot-matrix-hands.js';
+} from '../../client/src/features/dot-matrix-hands.js';
 
 describe('dot-matrix-hands math primitives', () => {
   it('mantém constantes e geometria da folha de mãos conforme especificação', () => {

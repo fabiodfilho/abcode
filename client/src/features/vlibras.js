@@ -48,6 +48,7 @@ export function loadVLibras({ doc = document, win = window } = {}) {
     const script = doc.createElement('script');
     script.src = VLIBRAS_SCRIPT_URL;
     script.async = true;
+    script.referrerPolicy = 'no-referrer';
     script.onload = () => {
       try {
         if (win.VLibras?.Widget) {

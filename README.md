@@ -55,57 +55,59 @@ O **ABCode** é uma plataforma web full-stack gratuita, aberta e inclusiva para 
 
 ```text
 abcode/
+├── client/                         # Frontend completo (root do Vite MPA)
+│   ├── src/                        # Código-fonte modular (compilado pelo Vite)
+│   │   ├── config/                 # Constantes e chaves de storage
+│   │   ├── data/                   # Metadados estáticos das páginas de apresentação de trilhas
+│   │   ├── features/               # Módulos funcionais (acessibilidade, auth-form, header-auth, vlibras, dot-matrix-hands, footer, feedback)
+│   │   ├── pages/                  # Entrypoints por página (home, classroom, dashboard, admin, auth, course, feedback, common)
+│   │   ├── partials/               # Partials HTML reutilizáveis (head, header, footer, accessibility-bar, auth-form, contact-forms, course-*)
+│   │   ├── services/               # Cliente HTTP da API (api.js) e utilitários de storage
+│   │   └── styles/
+│   │       └── main.css            # Tailwind CSS v4, tokens @theme, gradientes mesh e variantes
+│   ├── public/                     # Ativos públicos servidos na raiz (/images, /audio)
+│   ├── pags_cursos/                # Rotas HTML de apresentação de cursos, vídeos e contato
+│   ├── index.html                  # Redireciona para /home.html
+│   ├── home.html                   # Página inicial (Hero Dot-Matrix + Catálogo + Ecossistema)
+│   ├── aula.html                   # Sala de Aula (/aula?curso=<slug>)
+│   ├── dashboard.html              # Dashboard do Aluno (/dashboard)
+│   ├── admin.html                  # Painel Administrativo (/admin)
+│   ├── how-it-works.html           # Página Como Funciona + Fale Conosco
+│   ├── login.html / cadastrar.html # Autenticação
+│   └── notification-pag.html       # Confirmação de formulário
+│
 ├── server/                         # Backend Node.js + Express + SQLite
 │   ├── config/
 │   │   └── env.js                  # Carregamento e validação estrita de variáveis de ambiente
 │   ├── database/
-│   │   ├── connection.js           # Conexão SQLite (WAL + FK) e criação automática de tabelas
+│   │   ├── connection.js           # Conexão SQLite (WAL + FK) e migrações idempotentes
 │   │   └── seed.js                 # Seed idempotente (usuários demo, 6 cursos e 12 aulas)
 │   ├── middleware/
 │   │   ├── auth.js                 # Extração/verificação JWT (cookie HttpOnly + Bearer) e RBAC
-│   │   ├── rate-limit.js           # Sliding-window rate limiter por IP (anti força bruta)
-│   │   ├── security.js             # Security headers HTTP, no-store e proteção CSRF (Origin)
+│   │   ├── rate-limit.js           # Sliding-window rate limiter por IP com teto de memória
+│   │   ├── security.js             # Security headers HTTP (CSP, HSTS, etc.), no-store e CSRF guard
 │   │   └── validate.js             # Allowlists de temas/níveis, validação de URLs seguras e limites
 │   ├── routes/
 │   │   ├── auth.js                 # /api/auth/*
+│   │   ├── users.js                # /api/users/*
 │   │   ├── courses.js              # /api/courses/*
 │   │   ├── lessons.js              # /api/lessons/*
 │   │   └── progress.js             # /api/progress/*
 │   ├── app.js                      # Factory do Express (API + rotas limpas + arquivos dist/)
 │   └── index.js                    # Bootstrap do servidor HTTP e graceful shutdown
 │
-├── src/                            # Frontend modular (compilado pelo Vite)
-│   ├── config/                     # Constantes e chaves de storage
-│   ├── data/                       # Metadados estáticos das páginas de apresentação de trilhas
-│   ├── features/                   # Módulos funcionais (acessibilidade, auth-form, header-auth, vlibras, dot-matrix-hands, footer, feedback)
-│   ├── pages/                      # Entrypoints por página (home, classroom, dashboard, admin, auth, course, feedback, common)
-│   ├── partials/                   # Partials HTML reutilizáveis (head, header, footer, accessibility-bar, auth-form, contact-forms, course-*)
-│   ├── services/                   # Cliente HTTP da API (api.js) e utilitários de storage
-│   └── styles/
-│       └── main.css                # Tailwind CSS v4, tokens @theme, gradientes mesh e variantes
-│
-├── public/                         # Ativos públicos servidos na raiz
-│   ├── audio/                      # Audiodescrições .mp3 dos cursos e páginas
-│   └── images/                     # Apenas os 12 ativos efetivamente usados pela interface
-│
 ├── tools/vite/                     # Plugins Vite (html-includes e descoberta de páginas)
 ├── tests/                          # Suíte automatizada Vitest
-│   ├── server/                     # Testes de integração da API e suíte de segurança
+│   ├── server/                     # Testes de integração da API, migrações e suíte de segurança
 │   ├── services/                   # Testes de storage, progresso e feedback
 │   ├── features/                   # Testes de acessibilidade, cursos e motor dot-matrix
 │   └── tools/                      # Testes dos plugins de build
 │
-├── pags_cursos/                    # Rotas HTML de apresentação de cursos, vídeos e contato
-├── index.html                      # Redireciona para /home.html
-├── home.html                       # Página inicial (Hero Dot-Matrix + Catálogo + Ecossistema)
-├── aula.html                       # Sala de Aula (/aula?curso=<slug>)
-├── dashboard.html                  # Dashboard do Aluno (/dashboard)
-├── admin.html                      # Painel Administrativo (/admin)
-├── how-it-works.html               # Página Como Funciona + Fale Conosco
-├── login.html / cadastrar.html     # Autenticação
-├── notification-pag.html           # Confirmação de formulário
 ├── Dockerfile                      # Multi-stage build seguro (USER node + HEALTHCHECK)
-├── docker-compose.yml              # Serviço abcode na porta 3000 + volume SQLite
+├── docker-compose.yml              # Serviço abcode endurecido (no-new-privileges, cap_drop ALL)
+├── vite.config.js                  # Configuração Vite (root: client/, outDir: dist/)
+├── vitest.config.js                # Configuração Vitest
+├── eslint.config.js                # Regras ESLint flat config
 └── .env.example                    # Modelo documentado de variáveis de ambiente
 ```
 

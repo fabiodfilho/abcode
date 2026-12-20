@@ -16,6 +16,10 @@ services:
       DB_PATH: /app/data/abcode.db
     volumes:
       - abcode_data:/app/data
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
     restart: unless-stopped
 
 volumes:

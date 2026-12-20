@@ -8,21 +8,28 @@ export function signAuthToken(user) {
   });
 }
 
-export function setAuthCookie(res, token, remember = true) {
+function shouldUseSecureCookie(req) {
+  if (config.cookieSecure) {
+    return true;
+  }
+  return Boolean(req && (req.secure || req.headers?.['x-forwarded-proto'] === 'https'));
+}
+
+export function setAuthCookie(res, token, remember = true, req = null) {
   res.cookie(config.cookieName, token, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: config.cookieSecure,
+    secure: shouldUseSecureCookie(req),
     path: '/',
     maxAge: remember ? 7 * 24 * 60 * 60 * 1000 : undefined,
   });
 }
 
-export function clearAuthCookie(res) {
+export function clearAuthCookie(res, req = null) {
   res.clearCookie(config.cookieName, {
     httpOnly: true,
     sameSite: 'lax',
-    secure: config.cookieSecure,
+    secure: shouldUseSecureCookie(req),
     path: '/',
   });
 }

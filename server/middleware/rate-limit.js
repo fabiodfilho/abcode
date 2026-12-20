@@ -3,7 +3,7 @@
  * Protege autenticação contra força bruta e API contra abuso.
  */
 
-export function createRateLimiter({ windowMs, max, message, enabled = true } = {}) {
+export function createRateLimiter({ windowMs, max, message, enabled = true, maxKeys = 10_000 } = {}) {
   const buckets = new Map();
 
   const cleanup = setInterval(() => {
@@ -35,6 +35,13 @@ export function createRateLimiter({ windowMs, max, message, enabled = true } = {
       return res.status(429).json({
         error: message || 'Muitas tentativas em sequência. Aguarde alguns instantes e tente novamente.',
       });
+    }
+
+    if (!buckets.has(ip) && buckets.size >= maxKeys) {
+      const oldestKey = buckets.keys().next().value;
+      if (oldestKey !== undefined) {
+        buckets.delete(oldestKey);
+      }
     }
 
     recent.push(now);

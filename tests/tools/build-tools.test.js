@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { HtmlIncludeError, renderIncludes } from '../../tools/vite/html-includes.js';
@@ -52,8 +53,8 @@ describe('html-includes plugin', () => {
 
 describe('collectPages', () => {
   it('descobre todas as páginas publicadas sem incluir partials de src/', () => {
-    const rootDir = process.cwd();
-    const pages = collectPages(rootDir);
+    const clientDir = resolve(process.cwd(), 'client');
+    const pages = collectPages(clientDir);
 
     expect(pages).toHaveProperty('home');
     expect(pages).toHaveProperty('index');

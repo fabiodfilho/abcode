@@ -1,0 +1,54 @@
+<header id="header" class="relative z-[3] w-full">
+  <nav
+    aria-label="Navegação principal"
+    class="mx-auto flex max-w-6xl items-center justify-between gap-4 px-6 py-5 text-[13.5px] sm:py-6"
+  >
+    <a
+      href="/home.html"
+      aria-label="ABCode — Página inicial"
+      class="inline-flex shrink-0 items-center transition-opacity duration-200 hover:opacity-80"
+    >
+      <img src="/images/logo-main.svg" alt="ABCode" class="h-7 w-auto object-contain sm:h-8 contrast:brightness-0 contrast:invert" />
+    </a>
+
+    <div class="hidden items-center gap-1 md:flex">
+      <a
+        href="/how-it-works.html"
+        class="rounded-full px-3.5 py-1.5 font-medium text-ink-nav transition-colors duration-200 hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink"
+        >Como Funciona</a
+      >
+      <a
+        href="/home.html#table-cursos"
+        class="rounded-full px-3.5 py-1.5 font-medium text-ink-nav transition-colors duration-200 hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink"
+        >Cursos</a
+      >
+      <a
+        href="/aula?curso=python"
+        class="rounded-full px-3.5 py-1.5 font-medium text-ink-nav transition-colors duration-200 hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink"
+        >Sala de Aula</a
+      >
+      <a
+        href="/how-it-works.html#fale-conosco"
+        class="rounded-full px-3.5 py-1.5 font-medium text-ink-nav transition-colors duration-200 hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink"
+        >Contato</a
+      >
+    </div>
+
+    <div class="flex shrink-0 items-center gap-2">
+      <a
+        href="/login.html"
+        data-auth-guest
+        class="rounded-full px-4 py-2 font-medium text-ink-nav transition-colors duration-200 hover:bg-ink/5 hover:text-ink max-[480px]:hidden contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink"
+        >Entrar</a
+      >
+      <a
+        href="/cadastrar.html"
+        data-auth-guest
+        class="inline-flex items-center justify-center rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-white shadow-[0_2px_10px_rgba(17,17,17,0.08)] transition-transform duration-200 hover:-translate-y-px contrast:bg-hc-ink contrast:text-hc-canvas contrast:shadow-none"
+        >Cadastrar</a
+      >
+
+      <div data-auth-user class="hidden items-center gap-2.5"></div>
+    </div>
+  </nav>
+</header>

@@ -93,14 +93,14 @@ export function createProgressRouter(db, { requireAuth }) {
 
       const updatedUser = db.prepare('SELECT id, name, email, role, xp FROM users WHERE id = ?').get(req.user.id);
       const totalLessons = db
-        .prepare('SELECT COUNT(*) AS total FROM lessons WHERE course_id = ?')
+        .prepare('SELECT COUNT(*) AS total FROM lessons WHERE course_id = ? AND is_published = 1')
         .get(lesson.course_id).total;
       const completedLessons = db
         .prepare(
           `SELECT COUNT(*) AS total
            FROM user_progress up
            INNER JOIN lessons l ON l.id = up.lesson_id
-           WHERE up.user_id = ? AND l.course_id = ?`,
+           WHERE up.user_id = ? AND l.course_id = ? AND l.is_published = 1`,
         )
         .get(req.user.id, lesson.course_id).total;
 

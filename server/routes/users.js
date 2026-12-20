@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
+import { config } from '../config/env.js';
 import { noStore } from '../middleware/security.js';
 import { ALLOWED_ROLES, EMAIL_REGEX, parseBooleanFlag, sanitizeText } from '../middleware/validate.js';
 
@@ -24,8 +25,11 @@ export function createUsersRouter(db, { requireAdmin }) {
     }
 
     if (search) {
-      conditions.push('(LOWER(u.name) LIKE ? OR LOWER(u.email) LIKE ? OR LOWER(u.specialty) LIKE ?)');
-      const pattern = `%${search}%`;
+      const escapedSearch = search.replaceAll('\\', '\\\\').replaceAll('%', '\\%').replaceAll('_', '\\_');
+      conditions.push(
+        "(LOWER(u.name) LIKE ? ESCAPE '\\' OR LOWER(u.email) LIKE ? ESCAPE '\\' OR LOWER(u.specialty) LIKE ? ESCAPE '\\')",
+      );
+      const pattern = `%${escapedSearch}%`;
       params.push(pattern, pattern, pattern);
     }
 
@@ -71,7 +75,7 @@ export function createUsersRouter(db, { requireAdmin }) {
         return res.status(409).json({ error: 'Já existe um usuário com este e-mail.' });
       }
 
-      const passwordHash = await bcrypt.hash(password, 10);
+      const passwordHash = await bcrypt.hash(password, config.bcryptRounds);
       const info = db
         .prepare(
           `INSERT INTO users (name, email, password_hash, role, xp, bio, specialty, is_active)
@@ -82,6 +86,9 @@ export function createUsersRouter(db, { requireAdmin }) {
       const created = findPublicById.get(Number(info.lastInsertRowid));
       return res.status(201).json({ user: created });
     } catch (err) {
+      if (err?.code === 'SQLITE_CONSTRAINT_UNIQUE' || String(err?.message || '').includes('UNIQUE')) {
+        return res.status(409).json({ error: 'Já existe um usuário com este e-mail.' });
+      }
       console.error('[users/create]', err);
       return res.status(500).json({ error: 'Não foi possível criar o usuário.' });
     }
@@ -129,7 +136,7 @@ export function createUsersRouter(db, { requireAdmin }) {
         if (req.body.password.length < 8 || req.body.password.length > 128) {
           return res.status(400).json({ error: 'A nova senha deve ter entre 8 e 128 caracteres.' });
         }
-        passwordHash = await bcrypt.hash(req.body.password, 10);
+        passwordHash = await bcrypt.hash(req.body.password, config.bcryptRounds);
       }
 
       db.prepare(

@@ -62,7 +62,17 @@ export function initAuthForm({
       const role = response?.user?.role;
       const defaultTarget = role === 'admin' || role === 'instructor' ? '/admin' : '/dashboard';
       const rawNext = new URLSearchParams(window.location.search).get('next') || '';
-      const safeNext = rawNext.startsWith('/') && !rawNext.startsWith('//') ? rawNext : '';
+      let safeNext = '';
+      if (rawNext.startsWith('/') && !rawNext.startsWith('//') && !rawNext.includes('\\')) {
+        try {
+          const parsed = new URL(rawNext, window.location.origin);
+          if (parsed.origin === window.location.origin) {
+            safeNext = `${parsed.pathname}${parsed.search}${parsed.hash}`;
+          }
+        } catch {
+          safeNext = '';
+        }
+      }
       const target = safeNext || defaultTarget;
       showStatus(
         mode === 'register'

@@ -1,5 +1,6 @@
 import bcrypt from 'bcryptjs';
 import { Router } from 'express';
+import { config } from '../config/env.js';
 import { clearAuthCookie, setAuthCookie, signAuthToken } from '../middleware/auth.js';
 import { noStore } from '../middleware/security.js';
 import { EMAIL_REGEX, sanitizeText } from '../middleware/validate.js';
@@ -40,15 +41,18 @@ export function createAuthRouter(db, { requireAuth, authRateLimiter }) {
       }
 
       const displayName = rawName || rawEmail.split('@')[0];
-      const passwordHash = await bcrypt.hash(rawPassword, 10);
+      const passwordHash = await bcrypt.hash(rawPassword, config.bcryptRounds);
       const info = insertUser.run(displayName, rawEmail, passwordHash, 'student', '', '');
       const user = findPublicById.get(Number(info.lastInsertRowid));
 
       const token = signAuthToken(user);
-      setAuthCookie(res, token, remember);
+      setAuthCookie(res, token, remember, req);
 
       return res.status(201).json({ user, token });
     } catch (err) {
+      if (err?.code === 'SQLITE_CONSTRAINT_UNIQUE' || String(err?.message || '').includes('UNIQUE')) {
+        return res.status(409).json({ error: 'Este e-mail já está cadastrado.' });
+      }
       console.error('[auth/register]', err);
       return res.status(500).json({ error: 'Não foi possível concluir o cadastro.' });
     }
@@ -88,7 +92,7 @@ export function createAuthRouter(db, { requireAuth, authRateLimiter }) {
         created_at: found.created_at,
       };
       const token = signAuthToken(user);
-      setAuthCookie(res, token, remember);
+      setAuthCookie(res, token, remember, req);
 
       return res.json({ user, token });
     } catch (err) {
@@ -97,8 +101,8 @@ export function createAuthRouter(db, { requireAuth, authRateLimiter }) {
     }
   });
 
-  router.post('/logout', (_req, res) => {
-    clearAuthCookie(res);
+  router.post('/logout', (req, res) => {
+    clearAuthCookie(res, req);
     return res.json({ ok: true, message: 'Sessão encerrada com sucesso.' });
   });
 

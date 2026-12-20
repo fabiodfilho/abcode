@@ -22,7 +22,7 @@ export function createApp(
 ) {
   const app = express();
   app.disable('x-powered-by');
-  app.set('trust proxy', 1);
+  app.set('trust proxy', config.trustProxy);
 
   app.use(securityHeaders);
   app.use(express.json({ limit: '512kb' }));
