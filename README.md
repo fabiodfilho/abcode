@@ -142,6 +142,16 @@ As tabelas são criadas automaticamente na inicialização (`server/database/con
    - O banco de dados é salvo em `/app/data/abcode.db` no volume Docker `abcode_data`.
    - O healthcheck do container valida automaticamente `GET /api/health`.
 
+### Portainer (Stack via Git)
+
+Se a Stack foi criada a partir do Git, não dependa de um `.env` local que não está no repositório. No Portainer, cadastre `JWT_SECRET` nas variáveis de ambiente da Stack com uma chave aleatória gerada localmente:
+
+```bash
+node -e "console.log(require('crypto').randomBytes(48).toString('hex'))"
+```
+
+Mantenha a chave somente nas variáveis da Stack do Portainer, nunca no Git. Após atualizar o repositório com o `docker-compose.yml`, faça o redeploy da Stack para aplicar a variável.
+
 ---
 
 ## Execução Local (sem Docker)
