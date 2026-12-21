@@ -2,9 +2,9 @@
   role="toolbar"
   aria-label="Recursos de acessibilidade"
   data-a11y-bar
-  class="a11y-dock fixed top-1/2 left-4 z-40 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full border border-line bg-surface/92 p-1.5 shadow-[0_4px_20px_rgba(17,17,17,0.08)] backdrop-blur-md max-[760px]:top-auto max-[760px]:right-4 max-[760px]:bottom-4 max-[760px]:left-auto max-[760px]:translate-y-0 max-[760px]:flex-col-reverse max-[760px]:rounded-2xl max-[760px]:p-1.5 contrast:border-hc-line contrast:bg-hc-surface/95"
+  class="a11y-dock fixed top-1/2 left-4 z-40 flex -translate-y-1/2 flex-col items-center gap-1 rounded-full border border-line bg-surface/92 p-1.5 shadow-[0_4px_20px_rgba(17,17,17,0.08)] backdrop-blur-md max-[760px]:top-auto max-[760px]:right-auto max-[760px]:bottom-4 max-[760px]:left-4 max-[760px]:translate-y-0 max-[760px]:flex-col-reverse max-[760px]:rounded-full max-[760px]:p-1.5 contrast:border-hc-line contrast:bg-hc-surface/95"
 >
-  <!-- Botão compacto visível apenas em telas menores para não cobrir conteúdo -->
+  <!-- Botão compacto visível apenas em telas menores (<= 760px) no canto inferior esquerdo -->
   <button
     type="button"
     data-a11y-mobile-toggle
@@ -12,7 +12,7 @@
     aria-controls="a11y-dock-items"
     aria-label="Abrir recursos de acessibilidade"
     data-tooltip="Acessibilidade"
-    class="a11y-btn a11y-mobile-trigger hidden h-10 w-10 cursor-pointer items-center justify-center rounded-full max-[760px]:flex"
+    class="a11y-btn a11y-mobile-trigger h-10 w-10 cursor-pointer items-center justify-center rounded-full"
   >
     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
       <circle cx="12" cy="4.5" r="2" fill="currentColor" stroke="none" />

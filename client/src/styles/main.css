@@ -394,9 +394,9 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
   }
 }
 
-/* Garante que [hidden] e .hidden nunca sejam sobrescritos por flex/inline-flex/grid no Tailwind v4. */
+/* Garante que [hidden] e .hidden (sem variantes responsivas) nunca sejam sobrescritos por flex/grid. */
 [hidden],
-.hidden {
+.hidden:not([class*=':flex']):not([class*=':inline-flex']):not([class*=':grid']):not([class*=':block']) {
   display: none !important;
 }
 
@@ -695,11 +695,11 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
     animation: ab-xp-float 950ms var(--ease-smooth) forwards;
   }
 
-  /* Toasts flutuantes animados no canto inferior direito. */
+  /* Toasts flutuantes animados no canto inferior direito (acima do botão voltar ao topo). */
   .ab-toast-container {
     position: fixed;
     right: 1.25rem;
-    bottom: 1.25rem;
+    bottom: 5rem;
     z-index: 50;
     display: flex;
     flex-direction: column;
@@ -1150,8 +1150,17 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
   box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
 }
 
-/* Comportamento recolhível do Dock em mobile/tablet para não sobrepor formulários/botões */
+/* Gatilho mobile da barra de acessibilidade (controlado por media query sem conflito com .hidden) */
+.a11y-mobile-trigger {
+  display: none;
+}
+
+/* Comportamento recolhível do Dock em mobile/tablet (canto inferior esquerdo, sem cobrir conteúdo) */
 @media (max-width: 760px) {
+  .a11y-mobile-trigger {
+    display: inline-flex;
+  }
+
   .a11y-dock .a11y-dock-items {
     display: none;
     padding-bottom: 0.25rem;
@@ -1161,18 +1170,80 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
     display: flex;
     animation: ab-panel-in 180ms var(--ease-editorial) both;
   }
+}
 
-  .a11y-btn[data-tooltip]::after {
-    left: auto;
-    right: calc(100% + 10px);
-    top: 50%;
-    transform: translate(4px, -50%);
-  }
+/* Botão independente "Voltar ao topo" no canto inferior direito (separado da barra de acessibilidade) */
+.ab-back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 9999px;
+  border: 1px solid var(--color-line);
+  background-color: rgba(255, 255, 255, 0.94);
+  color: #111111;
+  box-shadow: 0 6px 22px rgba(17, 17, 17, 0.1);
+  backdrop-filter: blur(10px);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) scale(0.94);
+  pointer-events: none;
+  transition:
+    opacity var(--duration-base) var(--ease-editorial),
+    transform var(--duration-base) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
 
-  .a11y-btn[data-tooltip]:hover::after,
-  .a11y-btn[data-tooltip]:focus-visible::after {
-    opacity: 1;
-    transform: translate(0, -50%);
+.ab-back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.ab-back-to-top:hover {
+  background-color: #111111;
+  border-color: #111111;
+  color: #ffffff;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: 0 10px 26px rgba(17, 17, 17, 0.18);
+}
+
+.ab-back-to-top:active {
+  transform: translateY(0) scale(0.95);
+}
+
+.ab-back-to-top svg {
+  color: inherit;
+  pointer-events: none;
+}
+
+:is(.high-contrast, .light-theme) .ab-back-to-top {
+  background-color: #161616;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+}
+
+:is(.high-contrast, .light-theme) .ab-back-to-top:hover {
+  background-color: var(--color-hc-focus);
+  border-color: var(--color-hc-focus);
+  color: #000000;
+}
+
+@media (max-width: 760px) {
+  .ab-back-to-top {
+    right: 1rem;
+    bottom: 1rem;
+    width: 2.65rem;
+    height: 2.65rem;
   }
 }
 
@@ -1521,6 +1592,7 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
   .ab-row-muted,
   .ab-row-active,
   .ab-row-exit,
+  .ab-back-to-top,
   .skip-link {
     transition-duration: 0.01ms !important;
     transition-delay: 0ms !important;
@@ -1540,6 +1612,8 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
   .a11y-btn:hover,
   .a11y-btn:focus-visible,
   .a11y-btn:active,
+  .ab-back-to-top:hover,
+  .ab-back-to-top:active,
   .editorial-card-lift:hover,
   .group:hover .mesh-cover-bg,
   .group:focus-visible .mesh-cover-bg {

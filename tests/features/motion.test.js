@@ -3,6 +3,7 @@ import {
   animateRowRemoval,
   formatInstructorLabel,
   highlightAccessibilityDock,
+  initBackToTop,
   initMobileNav,
   initPageTransitionFallback,
   markActiveNavLinks,
@@ -216,5 +217,35 @@ describe('motion system', () => {
 
     highlightAccessibilityDock({ doc: document, win: window, action: 'toggle-contrast' });
     expect(document.querySelector('[data-a11y-bar]').classList.contains('is-open')).toBe(true);
+  });
+
+  it('exibe botão independente "Voltar ao topo" ao rolar e sobe suavemente ao clicar', () => {
+    const scrollTo = vi.fn();
+    let currentY = 0;
+    const listeners = new Map();
+    const mockWin = {
+      get scrollY() {
+        return currentY;
+      },
+      scrollTo,
+      matchMedia: () => ({ matches: false }),
+      addEventListener: (name, fn) => listeners.set(name, fn),
+      removeEventListener: (name) => listeners.delete(name),
+    };
+
+    const controller = initBackToTop({ doc: document, win: mockWin, threshold: 200 });
+    expect(controller.button.classList.contains('is-visible')).toBe(false);
+    expect(controller.button.tabIndex).toBe(-1);
+
+    currentY = 420;
+    listeners.get('scroll')?.();
+    expect(controller.button.classList.contains('is-visible')).toBe(true);
+    expect(controller.button.tabIndex).toBe(0);
+
+    controller.button.click();
+    expect(scrollTo).toHaveBeenCalledWith({ top: 0, behavior: 'smooth' });
+
+    controller.destroy();
+    expect(document.querySelector('[data-back-to-top]')).toBeNull();
   });
 });

@@ -523,6 +523,70 @@ export function spawnXpFloat(anchorEl, text = '+50 XP', { doc = document, win = 
 }
 
 /**
+ * Botão flutuante independente "Voltar ao topo" no canto inferior direito.
+ * Aparece suavemente ao rolar a página e respeita prefers-reduced-motion.
+ */
+export function initBackToTop({ doc = document, win = window, threshold = 260 } = {}) {
+  if (!doc?.body || doc.querySelector('[data-back-to-top]')) {
+    return null;
+  }
+
+  const btn = doc.createElement('button');
+  btn.type = 'button';
+  btn.setAttribute('data-back-to-top', '');
+  btn.setAttribute('aria-label', 'Voltar ao topo da página');
+  btn.setAttribute('title', 'Voltar ao topo');
+  btn.setAttribute('aria-hidden', 'true');
+  btn.tabIndex = -1;
+  btn.className = 'ab-back-to-top';
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = doc.createElementNS(svgNS, 'svg');
+  svg.setAttribute('width', '18');
+  svg.setAttribute('height', '18');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('fill', 'none');
+  svg.setAttribute('stroke', 'currentColor');
+  svg.setAttribute('stroke-width', '2.2');
+  svg.setAttribute('stroke-linecap', 'round');
+  svg.setAttribute('stroke-linejoin', 'round');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const path = doc.createElementNS(svgNS, 'path');
+  path.setAttribute('d', 'M12 19V5M5 12l7-7 7 7');
+  svg.append(path);
+  btn.append(svg);
+
+  function updateVisibility() {
+    const scrollY = win.scrollY ?? doc.documentElement?.scrollTop ?? 0;
+    const visible = scrollY > threshold;
+    btn.classList.toggle('is-visible', visible);
+    btn.setAttribute('aria-hidden', String(!visible));
+    btn.tabIndex = visible ? 0 : -1;
+  }
+
+  btn.addEventListener('click', () => {
+    const behavior = prefersReducedMotion(win) ? 'auto' : 'smooth';
+    if (typeof win.scrollTo === 'function') {
+      win.scrollTo({ top: 0, behavior });
+    }
+  });
+
+  doc.body.append(btn);
+  updateVisibility();
+  win.addEventListener('scroll', updateVisibility, { passive: true });
+
+  return Object.freeze({
+    button: btn,
+    updateVisibility,
+    destroy() {
+      win.removeEventListener('scroll', updateVisibility);
+      btn.remove();
+    },
+  });
+}
+
+/**
  * Inicializa todos os comportamentos globais do Motion System.
  */
 export function initMotion({ doc = document, win = window } = {}) {
@@ -537,6 +601,7 @@ export function initMotion({ doc = document, win = window } = {}) {
   }
   initPageTransition({ doc, win });
   initMobileNav({ doc });
+  initBackToTop({ doc, win });
   markActiveNavLinks({ doc, win });
   observeReveals(doc, { doc, win });
 
