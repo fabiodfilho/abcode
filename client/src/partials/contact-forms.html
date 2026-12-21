@@ -1,0 +1,53 @@
+<div class="mx-auto grid max-w-5xl grid-cols-1 gap-6 md:grid-cols-2">
+  <div class="editorial-card p-8">
+    <span class="inline-flex rounded-full bg-aura-sky/85 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-canvas contrast:text-hc-ink">Suporte</span>
+    <h2 id="form-duvidas-titulo" class="mt-3 text-[22px] font-medium tracking-[-0.025em] text-ink contrast:text-hc-ink">Dúvidas</h2>
+    <p class="mt-1.5 text-[14px] text-sub contrast:text-hc-sub">Tem alguma pergunta sobre trilhas, aulas ou acessibilidade? Escreva para nós.</p>
+    <form action="%VITE_FORMSUBMIT_ACTION%" method="POST" aria-labelledby="form-duvidas-titulo" class="mt-6 flex flex-col gap-3.5">
+      <input type="hidden" name="_subject" value="Nova duvida pelo formulário do ABCODE" />
+      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input class="editorial-input" type="text" name="nome" placeholder="Nome*" aria-label="Nome" autocomplete="name" maxlength="120" required />
+      <input class="editorial-input" type="email" name="email" placeholder="E-mail*" aria-label="E-mail" autocomplete="email" maxlength="254" required />
+      <input class="editorial-input" type="text" name="curso" placeholder="Curso" aria-label="Curso" maxlength="120" />
+      <textarea class="editorial-input min-h-[112px] resize-y" name="texto" placeholder="Digite sua dúvida aqui..." aria-label="Mensagem" rows="4" maxlength="5000"></textarea>
+      <div class="pt-2">
+        <span class="cta-glow">
+          <button
+            type="submit"
+            class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+          >
+            Enviar dúvida
+          </button>
+        </span>
+      </div>
+    </form>
+  </div>
+
+  <div class="editorial-card p-8">
+    <span class="inline-flex rounded-full bg-aura-lilac/85 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-canvas contrast:text-hc-ink">Comunidade</span>
+    <h2 id="form-contato-titulo" class="mt-3 text-[22px] font-medium tracking-[-0.025em] text-ink contrast:text-hc-ink">Contato</h2>
+    <p class="mt-1.5 text-[14px] text-sub contrast:text-hc-sub">Quer colaborar, sugerir parcerias ou falar com a equipe ABCode?</p>
+    <form action="%VITE_FORMSUBMIT_ACTION%" method="POST" aria-labelledby="form-contato-titulo" class="mt-6 flex flex-col gap-3.5">
+      <input type="hidden" name="_subject" value="Novo contato pelo formulário DO ABCODE" />
+      <input type="text" name="_honey" class="hidden" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <input class="editorial-input" type="text" name="nome" placeholder="Nome*" aria-label="Nome" autocomplete="name" maxlength="120" required />
+      <input class="editorial-input" type="email" name="email" placeholder="E-mail*" aria-label="E-mail" autocomplete="email" maxlength="254" required />
+      <div class="grid grid-cols-1 gap-3.5 sm:grid-cols-2">
+        <input class="editorial-input" type="text" name="estado" placeholder="Estado" aria-label="Estado" autocomplete="address-level1" maxlength="60" />
+        <input class="editorial-input" type="text" name="cidade" placeholder="Cidade" aria-label="Cidade" autocomplete="address-level2" maxlength="120" />
+      </div>
+      <input class="editorial-input" type="text" name="curso" placeholder="Curso" aria-label="Curso" maxlength="120" />
+      <textarea class="editorial-input min-h-[112px] resize-y" name="texto" placeholder="Digite sua mensagem aqui..." aria-label="Mensagem" rows="4" maxlength="5000"></textarea>
+      <div class="pt-2">
+        <span class="cta-glow">
+          <button
+            type="submit"
+            class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+          >
+            Enviar mensagem
+          </button>
+        </span>
+      </div>
+    </form>
+  </div>
+</div>

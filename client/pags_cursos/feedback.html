@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <!-- @include head.html title="Feedback - ABCode Python" -->
+  </head>
+  <body class="dot-grid-bg">
+    <main id="main-content" tabindex="-1">
+      <!-- @include header.html -->
+      <!-- @include accessibility-bar.html -->
+
+      <section class="mx-auto flex min-h-[calc(100vh-200px)] max-w-6xl items-center justify-center px-6 py-12">
+        <div data-feedback-container data-feedback-course="python" class="editorial-card hidden w-full max-w-md p-8 sm:p-10">
+          <div class="mb-6 text-center">
+            <span class="inline-flex rounded-full bg-aura-mint px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-[#166534] uppercase contrast:bg-hc-canvas contrast:text-hc-ink">Avaliação</span>
+            <h1 class="mt-2 text-[26px] leading-[1.1] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">Seu feedback é importante</h1>
+            <p class="mt-2 text-[14px] text-sub contrast:text-hc-sub">Ajude-nos a melhorar os cursos da ABCode.</p>
+          </div>
+
+          <form data-feedback-form class="flex flex-col gap-4">
+            <div class="flex flex-col gap-1.5">
+              <label for="avaliacao-geral" class="text-[13px] font-medium text-ink contrast:text-hc-ink">Avaliação Geral</label>
+              <select id="avaliacao-geral" name="avaliacao" class="editorial-input">
+                <option value="1">1 - Ruim</option>
+                <option value="2">2 - Regular</option>
+                <option value="3">3 - Bom</option>
+                <option value="4">4 - Ótimo</option>
+                <option value="5" selected>5 - Excelente</option>
+              </select>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <label for="comentarios" class="text-[13px] font-medium text-ink contrast:text-hc-ink">Comentários (opcional)</label>
+              <textarea id="comentarios" name="comentarios" rows="5" maxlength="2000" placeholder="Conte o que achou da trilha..." class="editorial-input min-h-[112px] resize-y"></textarea>
+            </div>
+
+            <div class="pt-2">
+              <span class="cta-glow block w-full">
+                <button
+                  type="submit"
+                  class="w-full cursor-pointer rounded-full bg-ink px-5 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+                >
+                  Enviar feedback
+                </button>
+              </span>
+            </div>
+          </form>
+        </div>
+      </section>
+
+      <!-- @include footer.html -->
+    </main>
+
+    <script type="module" src="/src/pages/feedback.js"></script>
+  </body>
+</html>

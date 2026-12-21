@@ -1,0 +1,51 @@
+<section class="px-6 pt-10 pb-8">
+  <div class="mx-auto max-w-5xl">
+    <div class="{{meshClass}} relative overflow-hidden rounded-[28px] px-8 py-14 text-center text-white shadow-[0_14px_40px_rgba(17,17,17,0.12)] sm:px-14 sm:py-20">
+      <span class="inline-flex items-center gap-2 rounded-full bg-white/25 px-3.5 py-1 text-[12px] font-semibold tracking-[0.03em] text-white backdrop-blur-md">
+        <span class="h-1.5 w-1.5 rounded-full bg-white"></span>
+        Trilha ABCode · Gratuita e Inclusiva
+      </span>
+      <h1 class="mt-5 text-[clamp(40px,5.2vw,72px)] leading-[1.03] font-semibold tracking-[-0.035em] text-white drop-shadow-xs">{{heading}}</h1>
+      <div id="descricao-curso" class="mx-auto mt-5 max-w-2xl text-[clamp(14px,1.15vw,16.5px)] leading-[1.55] text-white/92"></div>
+    </div>
+  </div>
+</section>
+
+<section id="dados-curso" class="mx-auto max-w-5xl px-6 py-8"></section>
+
+<section class="mx-auto max-w-5xl px-6 pt-4 pb-16">
+  <div class="grid grid-cols-1 items-start gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-5">
+      <span class="inline-flex items-center rounded-full bg-aura-yellow px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">
+        Grade curricular
+      </span>
+      <h2 class="mt-4 text-[clamp(30px,3.2vw,44px)] leading-[1.06] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">
+        <span class="block text-mute contrast:text-hc-sub">O que você vai</span>
+        estudar <span class="font-normal italic">{/}</span>
+      </h2>
+      <p class="mt-4 max-w-sm text-[15px] leading-[1.5] text-sub contrast:text-hc-sub">
+        Conheça os conteúdos dos módulos da Formação <strong class="font-medium text-ink contrast:text-hc-ink">{{formationLabel}}</strong> e acompanhe seu progresso marcando cada etapa concluída.
+      </p>
+
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <span class="cta-glow">
+          <a
+            href="/aula?curso=python"
+            data-course-watch
+            class="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+          >
+            Assistir vídeos
+          </a>
+        </span>
+        <a
+          href="/pags_cursos/feedback.html"
+          class="dafi-pill-aura btn-tactile inline-flex items-center rounded-full px-5 py-2.5 text-[13.5px] font-medium text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink"
+        >
+          Enviar feedback
+        </a>
+      </div>
+    </div>
+
+    <div id="modulos-curso" class="editorial-card p-6 sm:p-8 lg:col-span-7"></div>
+  </div>
+</section>

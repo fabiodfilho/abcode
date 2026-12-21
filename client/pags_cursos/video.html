@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <!-- @include head.html title="ABCode | Vídeos" -->
+  </head>
+  <body class="dot-grid-bg">
+    <main id="main-content" tabindex="-1">
+      <!-- @include header.html -->
+      <!-- @include accessibility-bar.html -->
+
+      <section id="main-body" class="mx-auto max-w-4xl px-6 py-14">
+        <div class="mb-8 text-center">
+          <span class="inline-flex items-center rounded-full bg-aura-lilac px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">Sala de aula</span>
+          <h1 class="mt-2 text-[clamp(30px,3.6vw,46px)] leading-[1.06] font-medium tracking-[-0.032em] text-ink contrast:text-hc-ink">Conteúdo em vídeo</h1>
+        </div>
+
+        <div class="editorial-card p-5 sm:p-7">
+          <div class="aspect-video w-full overflow-hidden rounded-xl border border-line bg-black contrast:border-hc-line">
+            <iframe
+              class="h-full w-full"
+              src="https://www.youtube.com/embed/EF7KmZ1VNPM"
+              title="Como incorporar vídeo do YouTube no HTML da forma correta"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerpolicy="strict-origin-when-cross-origin"
+              allowfullscreen
+            ></iframe>
+          </div>
+
+          <div class="mt-6 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <button
+                type="button"
+                class="cursor-pointer rounded-full bg-aura-yellow/90 px-5 py-2 text-[13.5px] font-medium text-ink transition-transform duration-200 hover:-translate-y-px contrast:border contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+              >
+                Libras
+              </button>
+              <button
+                type="button"
+                class="cursor-pointer rounded-full bg-aura-sky/85 px-5 py-2 text-[13.5px] font-medium text-ink transition-transform duration-200 hover:-translate-y-px contrast:border contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+              >
+                Texto
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button
+                type="button"
+                aria-label="Vídeo anterior"
+                class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-ink text-[14px] text-white transition-transform duration-200 hover:-translate-y-px contrast:bg-hc-ink contrast:text-hc-canvas"
+              >
+                ◄
+              </button>
+              <button
+                type="button"
+                aria-label="Próximo vídeo"
+                class="flex h-10 w-10 cursor-pointer items-center justify-center rounded-full bg-ink text-[14px] text-white transition-transform duration-200 hover:-translate-y-px contrast:bg-hc-ink contrast:text-hc-canvas"
+              >
+                ►
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- @include footer.html -->
+    </main>
+
+    <script type="module" src="/src/pages/common.js"></script>
+  </body>
+</html>

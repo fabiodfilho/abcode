@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-br">
+  <head>
+    <!-- @include head.html title="ABCode | Dashboard do Aluno" -->
+  </head>
+  <body class="aura-backdrop">
+    <main id="main-content" tabindex="-1">
+      <!-- @include header.html -->
+      <!-- @include accessibility-bar.html -->
+
+      <section class="mx-auto max-w-6xl px-6 pt-10 pb-24">
+        <!-- Skeleton Loader enquanto /api/progress carrega -->
+        <div id="dashboard-skeleton" aria-busy="true" aria-label="Carregando dashboard do aluno" class="flex flex-col gap-10">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div class="flex flex-col gap-3">
+              <div class="ab-skeleton h-6 w-36 rounded-full"></div>
+              <div class="ab-skeleton h-11 w-64 sm:w-80"></div>
+              <div class="ab-skeleton h-4 w-72 sm:w-96"></div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-24 rounded-full"></div><div class="ab-skeleton mt-4 h-10 w-24"></div><div class="ab-skeleton mt-3 h-3.5 w-36"></div></div>
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-16 rounded-full"></div><div class="ab-skeleton mt-4 h-10 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-40"></div></div>
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-28 rounded-full"></div><div class="ab-skeleton mt-4 h-10 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-32"></div></div>
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-24 rounded-full"></div><div class="ab-skeleton mt-4 h-10 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-36"></div></div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
+            <div class="editorial-card p-3"><div class="ab-skeleton h-32 w-full rounded-[15px]"></div><div class="px-2.5 pt-4 pb-2"><div class="ab-skeleton h-3.5 w-36"></div><div class="ab-skeleton mt-3 h-2 w-full rounded-full"></div><div class="ab-skeleton mt-4 h-4 w-28"></div></div></div>
+            <div class="editorial-card p-3"><div class="ab-skeleton h-32 w-full rounded-[15px]"></div><div class="px-2.5 pt-4 pb-2"><div class="ab-skeleton h-3.5 w-36"></div><div class="ab-skeleton mt-3 h-2 w-full rounded-full"></div><div class="ab-skeleton mt-4 h-4 w-28"></div></div></div>
+            <div class="editorial-card p-3"><div class="ab-skeleton h-32 w-full rounded-[15px]"></div><div class="px-2.5 pt-4 pb-2"><div class="ab-skeleton h-3.5 w-36"></div><div class="ab-skeleton mt-3 h-2 w-full rounded-full"></div><div class="ab-skeleton mt-4 h-4 w-28"></div></div></div>
+          </div>
+        </div>
+
+        <div id="dashboard-guest" hidden class="editorial-card mx-auto hidden max-w-lg p-10 text-center">
+          <span class="inline-flex rounded-full bg-aura-yellow px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase">Área do aluno</span>
+          <h1 class="mt-4 text-[28px] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">Entre para acompanhar seu progresso</h1>
+          <p class="mt-2.5 text-[14.5px] text-sub contrast:text-hc-sub">Faça login para visualizar seus cursos em andamento, aulas concluídas e XP acumulado.</p>
+          <div class="cta-glow mt-7">
+            <a href="/login.html" class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Ir para Login</a>
+          </div>
+        </div>
+
+        <div id="dashboard-error" hidden class="editorial-card mx-auto hidden max-w-lg p-10 text-center">
+          <span class="inline-flex rounded-full bg-aura-rose px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-[#9f1239] uppercase">Erro técnico</span>
+          <h1 class="mt-4 text-[24px] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">Não foi possível carregar seu progresso</h1>
+          <p id="dashboard-error-msg" class="mt-2.5 text-[14.5px] text-sub contrast:text-hc-sub">Ocorreu um erro ao consultar o servidor. Tente novamente em instantes.</p>
+          <div class="mt-7">
+            <button id="btn-retry-dashboard" type="button" class="btn-pill-primary cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Tentar novamente</button>
+          </div>
+        </div>
+
+        <div id="dashboard-content" hidden class="hidden flex-col gap-10">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <span class="inline-flex rounded-full bg-aura-lilac px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">Dashboard do Aluno</span>
+              <h1 id="dash-greeting" class="mt-3 text-[clamp(30px,3.8vw,48px)] leading-[1.06] font-medium tracking-[-0.035em] text-ink contrast:text-hc-ink">Olá!</h1>
+              <p class="mt-1.5 text-[15px] text-sub contrast:text-hc-sub">Continue evoluindo nas suas trilhas gratuitas de programação.</p>
+            </div>
+            <a id="dash-admin-link" href="/admin" class="dafi-pill-aura btn-tactile hidden items-center gap-1.5 rounded-full px-5 py-2.5 text-[13.5px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink">
+              <span id="dash-admin-label">Abrir Painel Admin</span> <span class="motion-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+
+          <!-- KPIs -->
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div data-reveal data-reveal-index="0" class="editorial-card editorial-card-lift p-6">
+              <span class="rounded-full bg-aura-yellow/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Experiência</span>
+              <div id="kpi-xp" class="mt-4 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0 XP</div>
+              <p class="mt-2 text-[13px] text-sub contrast:text-hc-sub">+50 XP por aula concluída</p>
+            </div>
+            <div data-reveal data-reveal-index="1" class="editorial-card editorial-card-lift p-6">
+              <span class="rounded-full bg-aura-mint/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#166534] uppercase">Aulas</span>
+              <div id="kpi-lessons" class="mt-4 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p class="mt-2 text-[13px] text-sub contrast:text-hc-sub">Aulas concluídas no total</p>
+            </div>
+            <div data-reveal data-reveal-index="2" class="editorial-card editorial-card-lift p-6">
+              <span class="rounded-full bg-aura-sky/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Em andamento</span>
+              <div id="kpi-started" class="mt-4 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p class="mt-2 text-[13px] text-sub contrast:text-hc-sub">Trilhas iniciadas</p>
+            </div>
+            <div data-reveal data-reveal-index="3" class="editorial-card editorial-card-lift p-6">
+              <span class="rounded-full bg-aura-peach/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Concluídas</span>
+              <div id="kpi-completed" class="mt-4 text-[40px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
+              <p class="mt-2 text-[13px] text-sub contrast:text-hc-sub">Formações finalizadas</p>
+            </div>
+          </div>
+
+          <!-- Continuar de onde parou -->
+          <div id="continue-card" data-reveal class="editorial-card hidden overflow-hidden p-3">
+            <div id="continue-mesh" class="mesh-python flex flex-col justify-between gap-6 rounded-[18px] p-7 text-white sm:flex-row sm:items-center">
+              <div>
+                <span class="rounded-full bg-white/25 px-3 py-1 text-[11.5px] font-semibold uppercase backdrop-blur-md">Continuar de onde parou</span>
+                <h2 id="continue-title" class="mt-3 text-[28px] font-semibold tracking-[-0.025em]"></h2>
+                <p id="continue-subtitle" class="mt-1 text-[14px] text-white/90"></p>
+              </div>
+              <span class="cta-glow shrink-0">
+                <a id="continue-link" href="/aula?curso=python" class="inline-flex items-center gap-1.5 rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">
+                  Continuar aula <span class="motion-arrow" aria-hidden="true">→</span>
+                </a>
+              </span>
+            </div>
+          </div>
+
+          <!-- Todos os cursos com progresso real -->
+          <div>
+            <h2 class="mb-5 text-[22px] font-medium tracking-[-0.025em] text-ink contrast:text-hc-ink">Suas trilhas e progresso</h2>
+            <div id="dash-courses-grid" class="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- @include footer.html -->
+    </main>
+
+    <script type="module" src="/src/pages/dashboard.js"></script>
+  </body>
+</html>

@@ -1,0 +1,1548 @@
+@import 'tailwindcss';
+
+/* Modo alto contraste (escuro) ativado pelo botão da barra de acessibilidade ou pelo script pré-paint no <head>. */
+@custom-variant contrast (&:is(.high-contrast, .high-contrast *, .light-theme, .light-theme *));
+
+@theme {
+  --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Paleta editorial quente (Kindred × Dafi) */
+  --color-canvas: #f7f6f2;
+  --color-surface: #ffffff;
+  --color-ink: #111111;
+  --color-ink-dot: #0d0d0d;
+  --color-ink-nav: #3a3a3a;
+  --color-mute: #8c8a84;
+  --color-sub: #6b6963;
+  --color-logo: #7d7a74;
+  --color-line: #e7e4dc;
+
+  /* Acentos vivos e pastéis luminosos (estilo Dafi) */
+  --color-aura-yellow: #fef08a;
+  --color-aura-peach: #fed7aa;
+  --color-aura-rose: #fecdd3;
+  --color-aura-lilac: #e9d5ff;
+  --color-aura-sky: #bae6fd;
+  --color-aura-mint: #bbf7d0;
+
+  /* Modo alto contraste (WCAG AAA) */
+  --color-hc-canvas: #0d0d0d;
+  --color-hc-surface: #161616;
+  --color-hc-ink: #f7f7f5;
+  --color-hc-sub: #c9c9c4;
+  --color-hc-line: #3a3a36;
+  --color-hc-focus: #ffe600;
+}
+
+/* ==========================================================================
+   1. Tokens de Movimento & Cross-Document View Transitions API
+   ========================================================================== */
+:root {
+  --duration-fast: 150ms;
+  --duration-base: 240ms;
+  --duration-slow: 420ms;
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-smooth: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+  }
+
+  html,
+  body {
+    min-height: 100%;
+  }
+
+  html.high-contrast,
+  html.light-theme {
+    background-color: var(--color-hc-canvas);
+    color: var(--color-hc-ink);
+    color-scheme: dark;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    transition:
+      background-color var(--duration-base) var(--ease-editorial),
+      color var(--duration-base) var(--ease-editorial);
+  }
+
+  main {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    width: 100%;
+    view-transition-name: page-main;
+  }
+
+  main#main-content:focus {
+    outline: none;
+  }
+
+  #header {
+    view-transition-name: site-header;
+  }
+
+  [data-a11y-bar] {
+    view-transition-name: a11y-dock;
+  }
+
+  main > section {
+    width: 100%;
+  }
+
+  html.high-contrast body,
+  html.light-theme body,
+  body.high-contrast,
+  body.light-theme {
+    background-color: var(--color-hc-canvas);
+    color: var(--color-hc-ink);
+  }
+
+  /* Modo leitura amigável para dislexia (ativado pela barra de acessibilidade). */
+  html.dyslexia-font body,
+  body.dyslexia-font {
+    letter-spacing: 0.045em;
+    word-spacing: 0.14em;
+    line-height: 1.75;
+  }
+
+  /* Anel de foco nítido e consistente (WCAG AAA) para teclado. */
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+
+  :is(.high-contrast, .light-theme) :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline: 2.5px solid var(--color-hc-focus);
+    outline-offset: 2px;
+  }
+}
+
+/* ==========================================================================
+   View Transitions API: cabeçalho e dock fixos; <main> com crossfade + slide
+   ========================================================================== */
+::view-transition-group(site-header),
+::view-transition-group(a11y-dock) {
+  animation-duration: 0s;
+  z-index: 30;
+}
+
+::view-transition-old(site-header),
+::view-transition-new(site-header),
+::view-transition-old(a11y-dock),
+::view-transition-new(a11y-dock) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(page-main) {
+  animation: ab-vt-out 220ms var(--ease-editorial) both;
+}
+
+::view-transition-new(page-main) {
+  animation: ab-vt-in 320ms var(--ease-editorial) both;
+}
+
+/* ==========================================================================
+   Orquestrador JS de Transição de Página (saída 180ms + entrada 280ms + barra 2px)
+   Anima apenas os filhos de conteúdo de <main>, mantendo #header e [data-a11y-bar]
+   estáveis e sem quebrar position:fixed.
+   ========================================================================== */
+.ab-page-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  z-index: 9999;
+  pointer-events: none;
+  background-color: var(--color-ink);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  transition:
+    transform 420ms var(--ease-smooth),
+    opacity 180ms ease;
+}
+
+.ab-page-progress.is-active {
+  opacity: 1;
+  transform: scaleX(0.76);
+}
+
+.ab-page-progress.is-finishing {
+  opacity: 0;
+  transform: scaleX(1);
+  transition:
+    transform 180ms var(--ease-editorial),
+    opacity 220ms ease 60ms;
+}
+
+:is(.high-contrast, .light-theme) .ab-page-progress {
+  background-color: var(--color-hc-focus);
+}
+
+/* Evita flash antes da entrada suave quando vindo de navegação interna; failsafe garante visibilidade. */
+html.ab-nav-arriving main > :not(#header):not([data-a11y-bar]):not(.skip-link) {
+  opacity: 0;
+  animation: ab-arriving-failsafe 1ms linear 650ms forwards;
+}
+
+main.ab-page-leaving > :not(#header):not([data-a11y-bar]):not(.skip-link) {
+  animation: ab-page-leave 180ms var(--ease-editorial) forwards;
+  pointer-events: none;
+}
+
+main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
+  animation: ab-page-enter 280ms var(--ease-editorial) both;
+}
+
+/* Skip Link acessível ("Pular para o conteúdo principal") visível ao focar com Tab. */
+.skip-link {
+  position: fixed;
+  top: -120px;
+  left: 1rem;
+  z-index: 10000;
+  border-radius: 9999px;
+  background-color: var(--color-ink);
+  color: #ffffff;
+  padding: 0.65rem 1.25rem;
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 8px 24px rgba(17, 17, 17, 0.22);
+  transition: top var(--duration-fast) var(--ease-editorial);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  top: 1rem;
+}
+
+:is(.high-contrast, .light-theme) .skip-link {
+  background-color: var(--color-hc-focus);
+  color: #000000;
+  border: 2px solid #000000;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.7);
+}
+
+@keyframes ab-vt-out {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes ab-vt-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ab-page-leave {
+  from {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+}
+
+@keyframes ab-page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ab-arriving-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ab-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes ab-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ab-lesson-in {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes ab-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ab-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ab-toast-out {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(8px) scale(0.97);
+  }
+}
+
+@keyframes ab-pop {
+  0% {
+    transform: scale(0.94);
+  }
+  55% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes ab-xp-float {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, 6px) scale(0.9);
+  }
+  20% {
+    opacity: 1;
+    transform: translate(-50%, -6px) scale(1.04);
+  }
+  75% {
+    opacity: 1;
+    transform: translate(-50%, -22px) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -32px) scale(0.96);
+  }
+}
+
+@keyframes ab-shimmer {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Garante que [hidden] e .hidden nunca sejam sobrescritos por flex/inline-flex/grid no Tailwind v4. */
+[hidden],
+.hidden {
+  display: none !important;
+}
+
+@layer components {
+  /* Botão pílula preto com rainbow underglow vibrante e resposta tátil. */
+  .cta-glow {
+    position: relative;
+    display: inline-block;
+  }
+
+  .cta-glow::before {
+    content: '';
+    position: absolute;
+    left: 8%;
+    right: 8%;
+    bottom: -6px;
+    height: 18px;
+    border-radius: 50%;
+    background: linear-gradient(90deg, #ffcf5a, #7dffa8, #5ad7ff, #9b7bff, #ff6fd8, #ffb36b);
+    filter: blur(10px);
+    opacity: 0.88;
+    pointer-events: none;
+    transition:
+      opacity var(--duration-base) var(--ease-editorial),
+      filter var(--duration-base) var(--ease-editorial),
+      bottom var(--duration-base) var(--ease-editorial),
+      transform var(--duration-base) var(--ease-editorial);
+    z-index: 0;
+  }
+
+  .cta-glow:hover::before {
+    opacity: 1;
+    filter: blur(13px);
+    bottom: -9px;
+    transform: scaleX(1.04);
+  }
+
+  .cta-glow:has(> :active)::before {
+    opacity: 0.82;
+    filter: blur(9px);
+    bottom: -4px;
+    transform: scaleX(0.97);
+  }
+
+  .cta-glow > a,
+  .cta-glow > button {
+    position: relative;
+    z-index: 1;
+    transition:
+      transform var(--duration-fast) var(--ease-editorial),
+      box-shadow var(--duration-fast) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial),
+      border-color var(--duration-fast) var(--ease-editorial),
+      opacity var(--duration-fast) var(--ease-editorial);
+  }
+
+  .cta-glow:hover > a:not(:disabled),
+  .cta-glow:hover > button:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(17, 17, 17, 0.16);
+  }
+
+  .cta-glow > a:active:not(:disabled),
+  .cta-glow > button:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    box-shadow: 0 2px 8px rgba(17, 17, 17, 0.12);
+  }
+
+  /* Botões primários em pílula (fora do wrapper .cta-glow) com resposta tátil consistente. */
+  .btn-pill-primary {
+    transition:
+      transform var(--duration-fast) var(--ease-editorial),
+      box-shadow var(--duration-fast) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial),
+      border-color var(--duration-fast) var(--ease-editorial),
+      opacity var(--duration-fast) var(--ease-editorial);
+  }
+
+  .btn-pill-primary:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(17, 17, 17, 0.14);
+  }
+
+  .btn-pill-primary:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
+  }
+
+  /* Botões secundários e badges clicáveis com resposta tátil leve (150ms). */
+  .btn-tactile {
+    transition:
+      transform var(--duration-fast) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial),
+      border-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial),
+      box-shadow var(--duration-fast) var(--ease-editorial),
+      opacity var(--duration-fast) var(--ease-editorial);
+  }
+
+  .btn-tactile:hover:not(:disabled) {
+    transform: translateY(-1px);
+  }
+
+  .btn-tactile:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+  }
+
+  /* Deslize suave de setas/ícones dentro de botões, links e cards. */
+  .motion-arrow,
+  .motion-arrow-left,
+  .motion-arrow-diag {
+    display: inline-block;
+    transition: transform var(--duration-fast) var(--ease-editorial);
+  }
+
+  :is(a, button, .group, .cta-glow):hover .motion-arrow,
+  :is(a, button, .group, .cta-glow):focus-visible .motion-arrow {
+    transform: translateX(3px);
+  }
+
+  :is(a, button, .group):hover .motion-arrow-left,
+  :is(a, button, .group):focus-visible .motion-arrow-left {
+    transform: translateX(-3px);
+  }
+
+  :is(a, button, .group):hover .motion-arrow-diag,
+  :is(a, button, .group):focus-visible .motion-arrow-diag {
+    transform: translate(2px, -2px);
+  }
+
+  /* Links de navegação do cabeçalho. */
+  .nav-link {
+    position: relative;
+    transition:
+      color var(--duration-fast) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial),
+      transform var(--duration-fast) var(--ease-editorial);
+  }
+
+  .nav-link:active {
+    transform: scale(0.97);
+  }
+
+  /* Spinner leve interno para estados de carregamento em botões de ação. */
+  .btn-spinner {
+    display: inline-block;
+    width: 14px;
+    height: 14px;
+    border-radius: 9999px;
+    border: 2px solid currentColor;
+    border-right-color: transparent;
+    animation: ab-spin 650ms linear infinite;
+    flex-shrink: 0;
+  }
+
+  /* Capas .mesh-* com zoom interno suave sem distorcer texto ou bordas do card. */
+  .mesh-cover-wrap {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+
+  .mesh-cover-bg {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    transition: transform var(--duration-slow) var(--ease-editorial);
+    will-change: transform;
+  }
+
+  .mesh-cover-content {
+    position: relative;
+    z-index: 1;
+  }
+
+  .group:hover .mesh-cover-bg,
+  .group:focus-visible .mesh-cover-bg {
+    transform: scale(1.035);
+  }
+
+  /* Scroll Reveal progressivo (só oculta quando JS inicializa html.js-motion-ready). */
+  html.js-motion-ready [data-reveal]:not(.is-revealed) {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  html.js-motion-ready [data-reveal].is-revealing {
+    transition:
+      opacity var(--duration-slow) var(--ease-editorial) var(--reveal-delay, 0ms),
+      transform var(--duration-slow) var(--ease-editorial) var(--reveal-delay, 0ms);
+  }
+
+  /* Cards interativos com elevação suave (-4px) e sombra difusa. */
+  .editorial-card-lift {
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      box-shadow var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-editorial);
+  }
+
+  .editorial-card-lift:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 34px rgba(17, 17, 17, 0.085);
+  }
+
+  /* Transições de painéis internos (Abas Admin e Troca de Aulas). */
+  .ab-tab-enter {
+    animation: ab-panel-in 180ms var(--ease-editorial) both;
+  }
+
+  .ab-lesson-enter {
+    animation: ab-lesson-in 200ms var(--ease-editorial) both;
+  }
+
+  .ab-row-enter {
+    animation: ab-row-in 210ms var(--ease-editorial) both;
+  }
+
+  .ab-row-exit {
+    opacity: 0;
+    transform: translateY(-4px) scale(0.98);
+    transition:
+      opacity 160ms var(--ease-editorial),
+      transform 160ms var(--ease-editorial);
+    pointer-events: none;
+  }
+
+  .ab-pop {
+    animation: ab-pop 280ms var(--ease-editorial);
+  }
+
+  .ab-row-muted {
+    opacity: 0.72;
+    transition: opacity var(--duration-base) var(--ease-editorial);
+  }
+
+  .ab-row-active {
+    opacity: 1;
+    transition: opacity var(--duration-base) var(--ease-editorial);
+  }
+
+  /* Acordeão fluido de transcrição (grid-template-rows 0fr -> 1fr + opacity). */
+  .ab-accordion {
+    display: grid;
+    grid-template-rows: 0fr;
+    opacity: 0;
+    transition:
+      grid-template-rows var(--duration-base) var(--ease-editorial),
+      opacity var(--duration-base) var(--ease-editorial),
+      margin-top var(--duration-base) var(--ease-editorial);
+  }
+
+  .ab-accordion[data-open='true'] {
+    grid-template-rows: 1fr;
+    opacity: 1;
+    margin-top: 1rem;
+  }
+
+  .ab-accordion-inner {
+    overflow: hidden;
+    min-height: 0;
+  }
+
+  .ab-chevron {
+    display: inline-block;
+    transition: transform var(--duration-base) var(--ease-editorial);
+  }
+
+  [aria-expanded='true'] .ab-chevron {
+    transform: rotate(180deg);
+  }
+
+  /* Barra de progresso fluida (Dashboard e Sala de Aula). */
+  .ab-progress-bar {
+    transition: width 600ms var(--ease-smooth);
+  }
+
+  /* Microanimação de +50 XP subindo suavemente. */
+  .ab-xp-float {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 6px);
+    z-index: 30;
+    pointer-events: none;
+    white-space: nowrap;
+    border-radius: 9999px;
+    background-color: var(--color-aura-mint);
+    color: #166534;
+    padding: 4px 12px;
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(22, 101, 52, 0.16);
+    animation: ab-xp-float 950ms var(--ease-smooth) forwards;
+  }
+
+  /* Toasts flutuantes animados no canto inferior direito. */
+  .ab-toast-container {
+    position: fixed;
+    right: 1.25rem;
+    bottom: 1.25rem;
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 0.625rem;
+    max-width: min(92vw, 380px);
+    pointer-events: none;
+  }
+
+  @media (max-width: 760px) {
+    .ab-toast-container {
+      right: 1rem;
+      bottom: 4.75rem;
+    }
+  }
+
+  .ab-toast {
+    pointer-events: auto;
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    border-radius: 1rem;
+    border: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    box-shadow: 0 12px 32px rgba(17, 17, 17, 0.12);
+    backdrop-filter: blur(12px);
+    animation: ab-toast-in var(--duration-base) var(--ease-smooth) both;
+  }
+
+  .ab-toast-leaving {
+    animation: ab-toast-out 180ms var(--ease-editorial) forwards;
+  }
+
+  .ab-toast-success {
+    background-color: rgba(187, 247, 208, 0.96);
+    border-color: rgba(22, 101, 52, 0.22);
+    color: #14532d;
+  }
+
+  .ab-toast-error {
+    background-color: rgba(254, 205, 211, 0.96);
+    border-color: rgba(159, 18, 57, 0.24);
+    color: #881337;
+  }
+
+  .ab-toast-info {
+    background-color: rgba(254, 240, 138, 0.96);
+    border-color: rgba(17, 17, 17, 0.16);
+    color: var(--color-ink);
+  }
+
+  /* Skeleton loaders discretos com shimmer editorial acelerado por GPU. */
+  .ab-skeleton {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0.75rem;
+    background-color: #eae7df;
+  }
+
+  .ab-skeleton::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      transparent 0%,
+      rgba(255, 255, 255, 0.65) 50%,
+      transparent 100%
+    );
+    transform: translateX(-100%);
+    animation: ab-shimmer 1.35s ease-in-out infinite;
+    will-change: transform;
+  }
+
+  /* Aura ambiente luminosa (céu azul + amarelo solar + lilás + pêssego, estilo Dafi). */
+  .aura-backdrop {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(60% 55% at 8% 12%, rgba(147, 197, 253, 0.34), transparent 65%),
+      radial-gradient(55% 55% at 92% 14%, rgba(253, 224, 71, 0.32), transparent 65%),
+      radial-gradient(50% 50% at 85% 88%, rgba(216, 180, 254, 0.3), transparent 65%),
+      radial-gradient(50% 50% at 12% 86%, rgba(253, 186, 116, 0.26), transparent 65%);
+  }
+
+  /* Aura sutil nas bordas do hero para dar vida sem comprometer os pontos pretos no centro. */
+  .hero-aura {
+    background-color: var(--color-canvas);
+    background-image:
+      radial-gradient(45% 45% at 4% 6%, rgba(125, 211, 252, 0.28), transparent 70%),
+      radial-gradient(45% 45% at 96% 8%, rgba(253, 224, 71, 0.3), transparent 70%),
+      radial-gradient(42% 40% at 92% 94%, rgba(216, 180, 254, 0.26), transparent 70%),
+      radial-gradient(42% 40% at 6% 94%, rgba(251, 146, 60, 0.2), transparent 70%);
+  }
+
+  /* Máscara radial suave atrás do bloco central do Hero garantindo leitura sobre o canvas dot-matrix. */
+  .hero-text-scrim {
+    background: radial-gradient(
+      ellipse 78% 72% at 50% 50%,
+      rgba(247, 246, 242, 0.9) 0%,
+      rgba(247, 246, 242, 0.68) 54%,
+      rgba(247, 246, 242, 0) 100%
+    );
+  }
+
+  /* Seção editorial escura #111111 com glow arco-íris difuso e contido. */
+  .section-dark-editorial {
+    background-color: #111111;
+    color: #ffffff;
+  }
+
+  .dark-rainbow-glow {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(42% 48% at 10% 8%, rgba(90, 215, 255, 0.16), transparent 72%),
+      radial-gradient(40% 45% at 92% 14%, rgba(155, 123, 255, 0.16), transparent 72%),
+      radial-gradient(38% 44% at 86% 92%, rgba(255, 179, 107, 0.14), transparent 72%),
+      radial-gradient(36% 42% at 14% 92%, rgba(125, 255, 168, 0.12), transparent 72%);
+  }
+
+  .dark-banner-aura {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image:
+      radial-gradient(46% 58% at 50% 48%, rgba(155, 123, 255, 0.2), transparent 68%),
+      radial-gradient(34% 48% at 28% 58%, rgba(90, 215, 255, 0.16), transparent 70%),
+      radial-gradient(34% 48% at 72% 58%, rgba(255, 207, 90, 0.16), transparent 70%);
+  }
+
+  .dark-editorial-card {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-editorial);
+  }
+
+  .dark-editorial-card:hover {
+    transform: translateY(-3px);
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.26);
+  }
+
+  /* Botão pílula claro sobre fundos escuros #111111. */
+  .btn-pill-light {
+    transition:
+      transform var(--duration-fast) var(--ease-editorial),
+      box-shadow var(--duration-fast) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial),
+      color var(--duration-fast) var(--ease-editorial);
+  }
+
+  .btn-pill-light:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.18);
+  }
+
+  .btn-pill-light:active:not(:disabled) {
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
+  }
+
+  /* Seção editorial com mesh vibrante inspirado no arco-íris da marca (contraste AAA com texto escuro). */
+  .section-vibrant-mesh {
+    background-color: #f3f7fa;
+    background-image:
+      radial-gradient(58% 65% at 8% 14%, rgba(125, 211, 252, 0.56), transparent 68%),
+      radial-gradient(54% 62% at 92% 16%, rgba(167, 243, 208, 0.52), transparent 68%),
+      radial-gradient(56% 64% at 84% 88%, rgba(216, 180, 254, 0.52), transparent 68%),
+      radial-gradient(52% 62% at 14% 90%, rgba(254, 240, 138, 0.58), transparent 68%);
+  }
+
+  /* Destaque de cor no topo dos cards de pilares do ecossistema. */
+  .pillar-card-sky {
+    border-top: 3px solid #38bdf8;
+  }
+
+  .pillar-card-yellow {
+    border-top: 3px solid #eab308;
+  }
+
+  .pillar-card-lilac {
+    border-top: 3px solid #a855f7;
+  }
+
+  .pillar-card-peach {
+    border-top: 3px solid #fb923c;
+  }
+
+  /* FAQ nativo acessível (<details>/<summary>) com rotação do sinal + e entrada suave. */
+  .ab-faq-item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .ab-faq-icon {
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial);
+  }
+
+  .ab-faq-item[open] .ab-faq-icon {
+    transform: rotate(45deg);
+  }
+
+  .ab-faq-item[open] .ab-faq-body {
+    animation: ab-panel-in 200ms var(--ease-editorial) both;
+  }
+
+  /* Padrão sutil de pontos + aura para seções secundárias. */
+  .dot-grid-bg {
+    background-image:
+      radial-gradient(rgba(17, 17, 17, 0.065) 1px, transparent 1px),
+      radial-gradient(55% 65% at 10% 10%, rgba(147, 197, 253, 0.25), transparent 65%),
+      radial-gradient(55% 65% at 90% 15%, rgba(253, 224, 71, 0.28), transparent 65%),
+      radial-gradient(50% 60% at 75% 95%, rgba(216, 180, 254, 0.24), transparent 65%);
+    background-size:
+      14px 14px,
+      100% 100%,
+      100% 100%,
+      100% 100%;
+  }
+
+  /* Gradientes orgânicos estilo Dafi para cada trilha de programação. */
+  .mesh-java {
+    background:
+      radial-gradient(85% 85% at 15% 18%, #ff6b35 0%, transparent 58%),
+      radial-gradient(80% 80% at 88% 22%, #ffd166 0%, transparent 56%),
+      radial-gradient(75% 75% at 75% 90%, #6f2dbd 0%, transparent 62%),
+      linear-gradient(135deg, #f97316 0%, #fb923c 45%, #7c2d12 100%);
+  }
+
+  .mesh-htmlecss {
+    background:
+      radial-gradient(85% 85% at 18% 20%, #ff8fab 0%, transparent 58%),
+      radial-gradient(80% 80% at 85% 15%, #fde047 0%, transparent 55%),
+      radial-gradient(78% 78% at 78% 88%, #818cf8 0%, transparent 60%),
+      linear-gradient(135deg, #fb7185 0%, #fdba74 50%, #a78bfa 100%);
+  }
+
+  .mesh-sql {
+    background:
+      radial-gradient(85% 85% at 20% 20%, #38bdf8 0%, transparent 58%),
+      radial-gradient(80% 80% at 85% 25%, #e0f2fe 0%, transparent 55%),
+      radial-gradient(80% 80% at 70% 90%, #1d4ed8 0%, transparent 62%),
+      linear-gradient(135deg, #0284c7 0%, #60a5fa 48%, #1e3a8a 100%);
+  }
+
+  .mesh-python {
+    background:
+      radial-gradient(85% 85% at 15% 22%, #facc15 0%, transparent 56%),
+      radial-gradient(80% 80% at 88% 18%, #c084fc 0%, transparent 58%),
+      radial-gradient(78% 78% at 75% 92%, #4f46e5 0%, transparent 62%),
+      linear-gradient(135deg, #eab308 0%, #a855f7 52%, #3b0764 100%);
+  }
+
+  .mesh-javascript {
+    background:
+      radial-gradient(85% 85% at 18% 18%, #fde047 0%, transparent 58%),
+      radial-gradient(80% 80% at 86% 24%, #4ade80 0%, transparent 56%),
+      radial-gradient(75% 75% at 76% 90%, #0ea5e9 0%, transparent 62%),
+      linear-gradient(135deg, #f59e0b 0%, #86efac 52%, #0369a1 100%);
+  }
+
+  .mesh-ruby {
+    background:
+      radial-gradient(85% 85% at 16% 20%, #fb7185 0%, transparent 58%),
+      radial-gradient(80% 80% at 86% 20%, #fecdd3 0%, transparent 55%),
+      radial-gradient(78% 78% at 72% 90%, #be123c 0%, transparent 62%),
+      linear-gradient(135deg, #f43f5e 0%, #fda4af 48%, #881337 100%);
+  }
+
+  /* Barra de ação com gradiente pastel horizontal (estilo botão "Créer une matière" do Dafi). */
+  .dafi-pill-aura {
+    background: linear-gradient(95deg, #fef08a 0%, #fed7aa 38%, #e9d5ff 74%, #bae6fd 100%);
+  }
+
+  /* Campo de formulário editorial reutilizável. */
+  .editorial-input {
+    @apply w-full rounded-xl border border-line bg-canvas px-4 py-3 text-[14px] text-ink outline-none placeholder:text-mute focus:border-ink focus:bg-surface;
+    transition:
+      border-color var(--duration-fast) var(--ease-editorial),
+      background-color var(--duration-fast) var(--ease-editorial),
+      box-shadow var(--duration-fast) var(--ease-editorial);
+  }
+
+  .editorial-input:focus {
+    box-shadow: 0 0 0 3px rgba(17, 17, 17, 0.06);
+  }
+
+  /* Superfície de card editorial com sombra suave quente. */
+  .editorial-card {
+    @apply rounded-[22px] border border-line bg-surface shadow-[0_2px_16px_rgba(17,17,17,0.035)];
+    transition:
+      transform var(--duration-base) var(--ease-editorial),
+      box-shadow var(--duration-base) var(--ease-editorial),
+      border-color var(--duration-base) var(--ease-editorial),
+      background-color var(--duration-base) var(--ease-editorial);
+  }
+}
+
+/* ==========================================================================
+   2. Regras de Estado & Contraste Fora de @layer components
+   Garantem precedência sobre @layer utilities do Tailwind CSS v4 para que
+   botões ativos do dock, links ativos da navbar e modo Alto Contraste
+   jamais sofram conflito de especificidade ou fiquem ilegíveis.
+   ========================================================================== */
+
+/* --- Dock de Acessibilidade (Modo Claro + Modo Alto Contraste + Responsivo) --- */
+.a11y-dock {
+  transition:
+    background-color var(--duration-base) var(--ease-editorial),
+    border-color var(--duration-base) var(--ease-editorial),
+    box-shadow var(--duration-base) var(--ease-editorial);
+}
+
+.a11y-btn {
+  position: relative;
+  background-color: transparent;
+  color: #111111;
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial),
+    opacity var(--duration-fast) var(--ease-editorial);
+}
+
+.a11y-btn svg {
+  color: inherit;
+  pointer-events: none;
+}
+
+.a11y-btn:hover:not(:disabled),
+.a11y-btn:focus-visible:not(:disabled) {
+  background-color: rgba(17, 17, 17, 0.08);
+  color: #111111;
+  transform: scale(1.08);
+}
+
+.a11y-btn:active:not(:disabled) {
+  transform: scale(0.94);
+}
+
+.a11y-btn:disabled,
+.a11y-btn[aria-disabled='true'] {
+  opacity: 0.34;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* Estado ATIVO no Modo Claro: fundo preto #111111 + ícone/texto branco #FFFFFF */
+.a11y-btn[aria-pressed='true'],
+.a11y-btn.is-active {
+  background-color: #111111;
+  color: #ffffff;
+}
+
+.a11y-btn[aria-pressed='true']:hover:not(:disabled),
+.a11y-btn.is-active:hover:not(:disabled),
+.a11y-btn[aria-pressed='true']:focus-visible:not(:disabled),
+.a11y-btn.is-active:focus-visible:not(:disabled) {
+  background-color: #262626;
+  color: #ffffff;
+}
+
+.a11y-zoom-badge {
+  color: #3a3a3a;
+}
+
+/* Modo Alto Contraste no Dock: inativo branco sobre escuro; ATIVO branco #FFFFFF com ícone/texto PRETO #000000 (21:1) */
+:is(.high-contrast, .light-theme) .a11y-dock {
+  background-color: rgba(18, 18, 18, 0.96);
+  border-color: #4a4a46;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.72);
+}
+
+:is(.high-contrast, .light-theme) .a11y-btn {
+  background-color: transparent;
+  color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .a11y-btn:hover:not(:disabled),
+:is(.high-contrast, .light-theme) .a11y-btn:focus-visible:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .a11y-btn[aria-pressed='true'],
+:is(.high-contrast, .light-theme) .a11y-btn.is-active {
+  background-color: #ffffff;
+  color: #000000;
+  box-shadow: 0 0 0 1px #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .a11y-btn[aria-pressed='true']:hover:not(:disabled),
+:is(.high-contrast, .light-theme) .a11y-btn.is-active:hover:not(:disabled),
+:is(.high-contrast, .light-theme) .a11y-btn[aria-pressed='true']:focus-visible:not(:disabled),
+:is(.high-contrast, .light-theme) .a11y-btn.is-active:focus-visible:not(:disabled) {
+  background-color: var(--color-hc-focus);
+  color: #000000;
+  box-shadow: 0 0 0 1px var(--color-hc-focus);
+}
+
+:is(.high-contrast, .light-theme) .a11y-zoom-badge {
+  color: var(--color-hc-focus);
+}
+
+/* Tooltips laterais legíveis com pointer-events: none e sem vazar da tela */
+.a11y-btn[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 10px);
+  top: 50%;
+  transform: translate(-4px, -50%);
+  padding: 5px 10px;
+  border-radius: 9999px;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  box-shadow: 0 4px 14px rgba(17, 17, 17, 0.22);
+  transition:
+    opacity var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+  z-index: 60;
+}
+
+.a11y-btn[data-tooltip]:hover::after,
+.a11y-btn[data-tooltip]:focus-visible::after {
+  opacity: 1;
+  transform: translate(0, -50%);
+}
+
+:is(.high-contrast, .light-theme) .a11y-btn[data-tooltip]::after {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7);
+}
+
+/* Comportamento recolhível do Dock em mobile/tablet para não sobrepor formulários/botões */
+@media (max-width: 760px) {
+  .a11y-dock .a11y-dock-items {
+    display: none;
+    padding-bottom: 0.25rem;
+  }
+
+  .a11y-dock.is-open .a11y-dock-items {
+    display: flex;
+    animation: ab-panel-in 180ms var(--ease-editorial) both;
+  }
+
+  .a11y-btn[data-tooltip]::after {
+    left: auto;
+    right: calc(100% + 10px);
+    top: 50%;
+    transform: translate(4px, -50%);
+  }
+
+  .a11y-btn[data-tooltip]:hover::after,
+  .a11y-btn[data-tooltip]:focus-visible::after {
+    opacity: 1;
+    transform: translate(0, -50%);
+  }
+}
+
+/* --- Indicador de Página Atual na Navbar (Light + Alto Contraste) --- */
+.nav-link[aria-current='page'],
+.nav-link.nav-link-active {
+  background-color: rgba(17, 17, 17, 0.085);
+  color: #111111;
+  font-weight: 600;
+}
+
+.nav-link[aria-current='page']::after,
+.nav-link.nav-link-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  width: 16px;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #111111;
+  transform: translateX(-50%);
+}
+
+:is(.high-contrast, .light-theme) .nav-link[aria-current='page'],
+:is(.high-contrast, .light-theme) .nav-link.nav-link-active {
+  background-color: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.42);
+}
+
+:is(.high-contrast, .light-theme) .nav-link[aria-current='page']::after,
+:is(.high-contrast, .light-theme) .nav-link.nav-link-active::after {
+  background-color: var(--color-hc-focus);
+}
+
+/* --- Auditoria Global de Alto Contraste (WCAG AAA) --- */
+:is(.high-contrast, .light-theme).aura-backdrop,
+:is(.high-contrast, .light-theme) .aura-backdrop,
+:is(.high-contrast, .light-theme).hero-aura,
+:is(.high-contrast, .light-theme) .hero-aura {
+  background-color: var(--color-hc-canvas);
+  background-image: none;
+}
+
+:is(.high-contrast, .light-theme).dot-grid-bg,
+:is(.high-contrast, .light-theme) .dot-grid-bg {
+  background-color: var(--color-hc-canvas);
+  background-image: radial-gradient(rgba(247, 247, 245, 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+:is(.high-contrast, .light-theme) .dafi-pill-aura {
+  background: var(--color-hc-surface);
+  color: #ffffff;
+  border: 1.5px solid #6b6b65;
+}
+
+:is(.high-contrast, .light-theme) .dafi-pill-aura:hover:not(:disabled) {
+  border-color: #ffffff;
+}
+
+/* Botões primários (.cta-glow e .btn-pill-primary): sempre branco puro + texto preto no Alto Contraste */
+:is(.high-contrast, .light-theme) .cta-glow::before {
+  display: none;
+}
+
+:is(.high-contrast, .light-theme) .cta-glow > a,
+:is(.high-contrast, .light-theme) .cta-glow > button,
+:is(.high-contrast, .light-theme) .btn-pill-primary {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid #ffffff;
+  box-shadow: none;
+}
+
+:is(.high-contrast, .light-theme) .cta-glow:hover > a:not(:disabled),
+:is(.high-contrast, .light-theme) .cta-glow:hover > button:not(:disabled),
+:is(.high-contrast, .light-theme) .btn-pill-primary:hover:not(:disabled) {
+  background-color: var(--color-hc-focus);
+  border-color: var(--color-hc-focus);
+  color: #000000;
+  box-shadow: none;
+}
+
+/* Abas ativas e filtros no Admin no Alto Contraste */
+:is(.high-contrast, .light-theme) [role='tab'][aria-selected='true'] {
+  background-color: #ffffff;
+  color: #000000;
+  font-weight: 600;
+}
+
+:is(.high-contrast, .light-theme) [role='tab'][aria-selected='false'] {
+  color: #d6d6d0;
+}
+
+:is(.high-contrast, .light-theme) [role='tab'][aria-selected='false']:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Inputs, textareas e <select>/<option> no Alto Contraste */
+:is(.high-contrast, .light-theme) .editorial-input {
+  border-color: #52524c;
+  background-color: var(--color-hc-canvas);
+  color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .editorial-input::placeholder {
+  color: #b8b8b2;
+}
+
+:is(.high-contrast, .light-theme) .editorial-input:focus {
+  border-color: var(--color-hc-focus);
+  background-color: var(--color-hc-surface);
+  box-shadow: 0 0 0 3px rgba(255, 230, 0, 0.2);
+}
+
+:is(.high-contrast, .light-theme) select,
+:is(.high-contrast, .light-theme) select option {
+  background-color: #161616;
+  color: #f7f7f5;
+}
+
+/* Cards e blocos de código no Alto Contraste */
+:is(.high-contrast, .light-theme) .editorial-card {
+  border-color: var(--color-hc-line);
+  background-color: var(--color-hc-surface);
+  color: var(--color-hc-ink);
+  box-shadow: none;
+}
+
+:is(.high-contrast, .light-theme) .editorial-card-lift:hover {
+  border-color: rgba(255, 255, 255, 0.55);
+  box-shadow: none;
+}
+
+:is(.high-contrast, .light-theme) pre {
+  border: 1px solid #4a4a46;
+}
+
+/* Badges pastéis e status pills no Alto Contraste: contraste >= 12:1 garantido */
+:is(.high-contrast, .light-theme) [class*='bg-aura-']:not([class*='contrast:bg-hc-']) {
+  color: #000000;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+:is(.high-contrast, .light-theme) [class*='bg-aura-'][class*='contrast:bg-hc-'] {
+  border: 1px solid #4a4a46;
+  color: #ffffff;
+}
+
+/* Spotlight temporário na barra de acessibilidade quando destacada por botões de demonstração */
+.a11y-dock-spotlight {
+  box-shadow:
+    0 0 0 3px #111111,
+    0 10px 30px rgba(17, 17, 17, 0.24);
+}
+
+:is(.high-contrast, .light-theme) .a11y-dock-spotlight {
+  box-shadow:
+    0 0 0 3px var(--color-hc-focus),
+    0 10px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Chips interativos de demonstração de acessibilidade na Home (Modo Claro + Alto Contraste) */
+:is(.high-contrast, .light-theme) .a11y-demo-chip {
+  background-color: #161616;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .a11y-demo-chip[aria-pressed='true'] {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: #000000;
+}
+
+/* Regras obrigatórias de Alto Contraste para as novas seções escuras, vibrantes e pilares */
+:is(.high-contrast, .light-theme) .hero-text-scrim {
+  background: radial-gradient(
+    ellipse 78% 72% at 50% 50%,
+    rgba(13, 13, 13, 0.92) 0%,
+    rgba(13, 13, 13, 0.72) 56%,
+    rgba(13, 13, 13, 0) 100%
+  );
+}
+
+:is(.high-contrast, .light-theme) .section-dark-editorial,
+:is(.high-contrast, .light-theme) .section-vibrant-mesh {
+  background-color: #000000;
+  background-image: none;
+  color: #ffffff;
+  border-color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .dark-rainbow-glow,
+:is(.high-contrast, .light-theme) .dark-banner-aura {
+  display: none;
+}
+
+:is(.high-contrast, .light-theme) .dark-editorial-card {
+  background-color: #111111;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .dark-editorial-card:hover {
+  background-color: #1a1a1a;
+  border-color: var(--color-hc-focus);
+}
+
+:is(.high-contrast, .light-theme) .btn-pill-light {
+  background-color: #ffffff;
+  color: #000000;
+  border: 1.5px solid #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .btn-pill-light:hover:not(:disabled) {
+  background-color: var(--color-hc-focus);
+  border-color: var(--color-hc-focus);
+  color: #000000;
+}
+
+:is(.high-contrast, .light-theme) .pillar-card-sky,
+:is(.high-contrast, .light-theme) .pillar-card-yellow,
+:is(.high-contrast, .light-theme) .pillar-card-lilac,
+:is(.high-contrast, .light-theme) .pillar-card-peach {
+  border-top: 3px solid #ffffff;
+}
+
+/* Toasts, XP float e Skeletons no Alto Contraste */
+:is(.high-contrast, .light-theme) .ab-toast {
+  background-color: #161616;
+  border: 1.5px solid #ffffff;
+  color: #ffffff;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.8);
+}
+
+:is(.high-contrast, .light-theme) .ab-toast-error {
+  border-color: #fca5a5;
+}
+
+:is(.high-contrast, .light-theme) .ab-toast-success {
+  border-color: #86efac;
+}
+
+:is(.high-contrast, .light-theme) .ab-toast-info {
+  border-color: var(--color-hc-focus);
+}
+
+:is(.high-contrast, .light-theme) .ab-xp-float {
+  background-color: var(--color-hc-focus);
+  color: #000000;
+  border: 1px solid #000000;
+  box-shadow: none;
+}
+
+:is(.high-contrast, .light-theme) .ab-skeleton {
+  background-color: #202020;
+  border: 1px solid var(--color-hc-line);
+}
+
+:is(.high-contrast, .light-theme) .ab-skeleton::after {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(247, 247, 245, 0.14) 50%,
+    transparent 100%
+  );
+}
+
+/* ==========================================================================
+   3. Acessibilidade obrigatória: @media (prefers-reduced-motion: reduce)
+   Desativa deslocamentos e efeitos decorativos sem quebrar foco, alto
+   contraste, dislexia ou VLibras.
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  ::view-transition-old(page-main),
+  ::view-transition-new(page-main) {
+    animation-duration: 0.01ms !important;
+  }
+
+  html.ab-nav-arriving main > :not(#header):not([data-a11y-bar]):not(.skip-link) {
+    opacity: 1 !important;
+    animation: none !important;
+  }
+
+  main.ab-page-leaving > :not(#header):not([data-a11y-bar]):not(.skip-link),
+  main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link),
+  .ab-tab-enter,
+  .ab-lesson-enter,
+  .ab-row-enter,
+  .ab-toast,
+  .ab-toast-leaving,
+  .ab-pop,
+  .ab-xp-float,
+  .ab-faq-item[open] .ab-faq-body,
+  .a11y-dock.is-open .a11y-dock-items {
+    animation: none !important;
+  }
+
+  .ab-page-progress {
+    display: none !important;
+  }
+
+  .ab-skeleton::after {
+    animation: none !important;
+    display: none;
+  }
+
+  .btn-spinner {
+    animation-duration: 1.4s;
+  }
+
+  html.js-motion-ready [data-reveal]:not(.is-revealed) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .cta-glow::before,
+  .cta-glow > a,
+  .cta-glow > button,
+  .btn-pill-primary,
+  .btn-pill-light,
+  .btn-tactile,
+  .dark-editorial-card,
+  .ab-faq-icon,
+  .nav-link,
+  .a11y-btn,
+  .a11y-btn::after,
+  .mesh-cover-bg,
+  .editorial-card,
+  .editorial-card-lift,
+  .editorial-input,
+  .motion-arrow,
+  .motion-arrow-left,
+  .motion-arrow-diag,
+  .ab-accordion,
+  .ab-chevron,
+  .ab-progress-bar,
+  .ab-row-muted,
+  .ab-row-active,
+  .ab-row-exit,
+  .skip-link {
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
+  }
+
+  .cta-glow:hover > a,
+  .cta-glow:hover > button,
+  .cta-glow > a:active,
+  .cta-glow > button:active,
+  .btn-pill-primary:hover,
+  .btn-pill-primary:active,
+  .btn-pill-light:hover,
+  .btn-pill-light:active,
+  .dark-editorial-card:hover,
+  .btn-tactile:hover,
+  .btn-tactile:active,
+  .a11y-btn:hover,
+  .a11y-btn:focus-visible,
+  .a11y-btn:active,
+  .editorial-card-lift:hover,
+  .group:hover .mesh-cover-bg,
+  .group:focus-visible .mesh-cover-bg {
+    transform: none !important;
+  }
+}
