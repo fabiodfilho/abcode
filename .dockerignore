@@ -3,7 +3,7 @@ node_modules
 .env
 .env.local
 dist
-data
+/data/
 coverage
 *.log
 .DS_Store
