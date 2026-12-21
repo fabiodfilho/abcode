@@ -8,12 +8,16 @@ import { createStorageAdapter } from '../../client/src/services/storage.js';
 
 describe('initAccessibility', () => {
   it('alterna tema claro/escuro, persiste estado e limita escala da fonte', () => {
+    document.documentElement.className = '';
     document.body.className = '';
     document.body.innerHTML = `
       <div data-a11y-bar>
+        <button data-a11y-mobile-toggle aria-expanded="false"></button>
         <button data-a11y-action="increase-font"></button>
+        <span data-a11y-zoom-badge class="hidden">100%</span>
         <button data-a11y-action="decrease-font"></button>
         <button data-a11y-action="toggle-contrast" aria-pressed="false"></button>
+        <button data-a11y-action="toggle-dyslexia" aria-pressed="false"></button>
         <button data-a11y-action="read"></button>
         <button data-a11y-action="pause" class="hidden"></button>
         <button data-a11y-action="resume" class="hidden"></button>
@@ -26,16 +30,54 @@ describe('initAccessibility', () => {
 
     expect(controller.getTheme()).toBe('dark');
 
-    document.querySelector('[data-a11y-action="toggle-contrast"]').click();
+    const contrastBtn = document.querySelector('[data-a11y-action="toggle-contrast"]');
+    contrastBtn.click();
     expect(document.body.classList.contains('light-theme')).toBe(true);
+    expect(document.documentElement.classList.contains('high-contrast')).toBe(true);
+    expect(contrastBtn.getAttribute('aria-pressed')).toBe('true');
+    expect(contrastBtn.classList.contains('is-active')).toBe(true);
     expect(storage.getItem(STORAGE_KEYS.THEME_LIGHT)).toBe('true');
 
+    const incBtn = document.querySelector('[data-a11y-action="increase-font"]');
     for (let i = 0; i < 15; i += 1) {
-      document.querySelector('[data-a11y-action="increase-font"]').click();
+      incBtn.click();
     }
     const finalSize = Number.parseFloat(document.querySelector('p').style.fontSize);
     expect(finalSize).toBeGreaterThan(16);
     expect(finalSize).toBeLessThanOrEqual(16 * 1.6 + 0.1);
+    expect(incBtn.disabled).toBe(true);
+    expect(document.querySelector('[data-a11y-zoom-badge]').classList.contains('hidden')).toBe(false);
+
+    const mobileToggle = document.querySelector('[data-a11y-mobile-toggle]');
+    mobileToggle.click();
+    expect(document.querySelector('[data-a11y-bar]').classList.contains('is-open')).toBe(true);
+    expect(mobileToggle.getAttribute('aria-expanded')).toBe('true');
+  });
+
+  it('retorna exatamente a 100% (sem ficar preso em 99%) ao clicar A+ e depois A-', () => {
+    document.body.innerHTML = `
+      <div data-a11y-bar>
+        <button data-a11y-action="increase-font"></button>
+        <span data-a11y-zoom-badge class="hidden">100%</span>
+        <button data-a11y-action="decrease-font"></button>
+      </div>
+      <p style="font-size: 16px">Texto</p>
+    `;
+
+    const storage = createStorageAdapter(null);
+    storage.setItem('abcode:fontRatio', '0.99');
+    initAccessibility({ doc: document, win: window, storage });
+
+    const badge = document.querySelector('[data-a11y-zoom-badge]');
+    expect(badge.textContent).toBe('100%');
+    expect(badge.classList.contains('hidden')).toBe(true);
+
+    document.querySelector('[data-a11y-action="increase-font"]').click();
+    expect(badge.textContent).toBe('110%');
+
+    document.querySelector('[data-a11y-action="decrease-font"]').click();
+    expect(badge.textContent).toBe('100%');
+    expect(badge.classList.contains('hidden')).toBe(true);
   });
 });
 

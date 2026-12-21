@@ -1,6 +1,15 @@
 import { initAccessibility } from '../features/accessibility.js';
 import { initFooter } from '../features/footer.js';
 import { initHeaderAuth } from '../features/header-auth.js';
+import {
+  animateRowRemoval,
+  formatInstructorLabel,
+  initMotion,
+  replayAnimation,
+  revealWithin,
+  setButtonLoading,
+  showFloatingToast,
+} from '../features/motion.js';
 import { api } from '../services/api.js';
 
 const ALLOWED_THEMES = new Set([
@@ -35,16 +44,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAccessibility();
   initFooter();
   initHeaderAuth();
+  initMotion();
 
+  const skeletonEl = document.getElementById('admin-skeleton');
   const deniedEl = document.getElementById('admin-denied');
   const errorEl = document.getElementById('admin-error');
   const errorMsgEl = document.getElementById('admin-error-msg');
   const retryAdminBtn = document.getElementById('btn-retry-admin');
   const panelEl = document.getElementById('admin-panel');
-  const toastEl = document.getElementById('admin-toast');
 
   function showView(target) {
-    [deniedEl, errorEl, panelEl].forEach((el) => {
+    [skeletonEl, deniedEl, errorEl, panelEl].forEach((el) => {
       if (!el) return;
       const isTarget = el === target;
       el.hidden = !isTarget;
@@ -52,8 +62,14 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
     if (target === panelEl) {
       panelEl.classList.add('flex');
+      revealWithin(panelEl);
     } else {
       panelEl?.classList.remove('flex');
+    }
+    if (target === skeletonEl) {
+      skeletonEl.classList.add('flex');
+    } else {
+      skeletonEl?.classList.remove('flex');
     }
   }
 
@@ -92,11 +108,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   let lessons = [];
   let allUsers = [];
   let activeRoleFilter = '';
+  let lastToggledCourseId = null;
 
   function showToast(message, isError = false) {
-    toastEl.textContent = message;
-    toastEl.classList.remove('hidden', 'bg-aura-mint', 'text-[#166534]', 'bg-aura-rose', 'text-[#9f1239]');
-    toastEl.classList.add(isError ? 'bg-aura-rose' : 'bg-aura-mint', isError ? 'text-[#9f1239]' : 'text-[#166534]');
+    showFloatingToast(message, { type: isError ? 'error' : 'success' });
   }
 
   function switchTab(name) {
@@ -104,8 +119,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       const isSelected = btn.getAttribute('data-tab-btn') === name;
       btn.setAttribute('aria-selected', String(isSelected));
       btn.className = isSelected
-        ? 'cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white transition-colors contrast:bg-hc-ink contrast:text-hc-canvas'
-        : 'cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub contrast:hover:text-hc-ink';
+        ? 'btn-tactile cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white shadow-[0_2px_8px_rgba(17,17,17,0.1)] contrast:bg-hc-ink contrast:text-hc-canvas contrast:shadow-none'
+        : 'btn-tactile cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink';
     });
 
     tabPanels.forEach((panel) => {
@@ -115,6 +130,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       panel.classList.remove('flex', 'grid');
       if (match) {
         panel.classList.add(name === 'users' ? 'flex' : 'grid');
+        replayAnimation(panel, 'ab-tab-enter');
+        revealWithin(panel);
       }
     });
   }
@@ -124,9 +141,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   // --- Construtor dinâmico de links da aula ---
-  function addResourceRow(initial = { title: '', url: '', type: 'docs' }) {
+  function addResourceRow(initial = { title: '', url: '', type: 'docs' }, { animate = true } = {}) {
     const row = document.createElement('div');
-    row.className = 'flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 contrast:border-hc-line contrast:bg-hc-surface';
+    row.className = `flex flex-col gap-2 rounded-xl border border-line bg-surface p-3 contrast:border-hc-line contrast:bg-hc-surface${animate ? ' ab-row-enter' : ''}`;
     row.setAttribute('data-resource-row', '');
 
     const topRow = document.createElement('div');
@@ -166,9 +183,9 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     const removeBtn = document.createElement('button');
     removeBtn.type = 'button';
-    removeBtn.className = 'cursor-pointer rounded-full bg-aura-rose/90 px-3 py-1.5 text-[11.5px] font-semibold text-[#9f1239]';
+    removeBtn.className = 'btn-tactile cursor-pointer rounded-full bg-aura-rose/90 px-3 py-1.5 text-[11.5px] font-semibold text-[#9f1239]';
     removeBtn.textContent = 'Remover';
-    removeBtn.addEventListener('click', () => row.remove());
+    removeBtn.addEventListener('click', () => animateRowRemoval(row));
 
     bottomRow.append(urlInput, removeBtn);
     row.append(topRow, bottomRow);
@@ -303,7 +320,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
     for (const c of courses) {
       const row = document.createElement('div');
-      row.className = 'flex flex-wrap items-center justify-between gap-4 py-4';
+      row.className = `flex flex-wrap items-center justify-between gap-4 py-4 ${c.is_published ? 'ab-row-active' : 'ab-row-muted'}`;
 
       const left = document.createElement('div');
       left.className = 'flex items-center gap-3.5';
@@ -320,16 +337,19 @@ document.addEventListener('DOMContentLoaded', async () => {
       title.textContent = c.title;
 
       const statusBadge = document.createElement('span');
-      statusBadge.className = c.is_published
-        ? 'rounded-full bg-aura-mint px-2.5 py-0.5 text-[11px] font-semibold text-[#166534]'
-        : 'rounded-full bg-aura-peach px-2.5 py-0.5 text-[11px] font-semibold text-[#9a3412]';
+      const justToggled = lastToggledCourseId === c.id;
+      statusBadge.className = `${
+        c.is_published
+          ? 'rounded-full bg-aura-mint px-2.5 py-0.5 text-[11px] font-semibold text-[#166534]'
+          : 'rounded-full bg-aura-peach px-2.5 py-0.5 text-[11px] font-semibold text-[#9a3412]'
+      } transition-colors duration-200${justToggled ? ' ab-pop' : ''}`;
       statusBadge.textContent = c.is_published ? 'Publicado' : 'Oculto';
 
       titleLine.append(title, statusBadge);
 
       const meta = document.createElement('p');
       meta.className = 'mt-0.5 text-[12.5px] text-sub contrast:text-hc-sub';
-      const profName = c.instructor_name ? `Prof. ${c.instructor_name}` : 'Sem professor';
+      const profName = c.instructor_name ? formatInstructorLabel(c.instructor_name) : 'Sem professor';
       meta.textContent = `${c.level} · ${c.lessons_count ?? 0} aulas · ${profName}`;
 
       info.append(titleLine, meta);
@@ -341,22 +361,26 @@ document.addEventListener('DOMContentLoaded', async () => {
       const toggleVisBtn = document.createElement('button');
       toggleVisBtn.type = 'button';
       toggleVisBtn.className = c.is_published
-        ? 'cursor-pointer rounded-full bg-aura-peach/90 px-3 py-1 text-[12px] font-semibold text-[#9a3412]'
-        : 'cursor-pointer rounded-full bg-aura-mint/95 px-3 py-1 text-[12px] font-semibold text-[#166534]';
+        ? 'btn-tactile cursor-pointer rounded-full bg-aura-peach/90 px-3 py-1 text-[12px] font-semibold text-[#9a3412]'
+        : 'btn-tactile cursor-pointer rounded-full bg-aura-mint/95 px-3 py-1 text-[12px] font-semibold text-[#166534]';
       toggleVisBtn.textContent = c.is_published ? 'Ocultar' : 'Publicar';
       toggleVisBtn.addEventListener('click', async () => {
+        setButtonLoading(toggleVisBtn, true, c.is_published ? 'Ocultando...' : 'Publicando...');
         try {
           await api.courses.toggleVisibility(c.id, !c.is_published);
+          lastToggledCourseId = c.id;
           showToast(c.is_published ? `Curso "${c.title}" ocultado da Home.` : `Curso "${c.title}" publicado!`);
           await refreshAll();
+          lastToggledCourseId = null;
         } catch (err) {
+          setButtonLoading(toggleVisBtn, false);
           showToast(err.message, true);
         }
       });
 
       const editBtn = document.createElement('button');
       editBtn.type = 'button';
-      editBtn.className = 'cursor-pointer rounded-full bg-aura-sky/85 px-3 py-1 text-[12px] font-semibold text-ink';
+      editBtn.className = 'btn-tactile cursor-pointer rounded-full bg-aura-sky/85 px-3 py-1 text-[12px] font-semibold text-ink';
       editBtn.textContent = 'Editar';
       editBtn.addEventListener('click', () => {
         courseForm.elements.id.value = String(c.id);
@@ -459,7 +483,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         resourcesBuilder.textContent = '';
         if (Array.isArray(l.resources)) {
-          l.resources.forEach((resItem) => addResourceRow(resItem));
+          l.resources.forEach((resItem) => addResourceRow(resItem, { animate: false }));
         }
 
         lessonFormTitle.textContent = `Editando aula #${l.id}`;
@@ -648,6 +672,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const roleSelect = document.createElement('select');
       roleSelect.className = 'editorial-input w-auto py-1.5 text-[12.5px]';
+      roleSelect.setAttribute('aria-label', `Perfil de ${u.name}`);
       roleSelect.disabled = u.id === currentUser.id;
       for (const [val, label] of Object.entries(ROLE_LABELS)) {
         const o = document.createElement('option');
@@ -748,6 +773,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   // --- Inicialização e verificação de acesso (mutuamente exclusivo) ---
   async function bootAdmin() {
+    showView(skeletonEl);
     let user;
     try {
       const res = await api.auth.me();
@@ -770,7 +796,6 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     currentUser = user;
-    showView(panelEl);
 
     if (currentUser.role !== 'admin') {
       document.getElementById('panel-role-pill').textContent = 'Painel do Professor';
@@ -788,10 +813,19 @@ document.addEventListener('DOMContentLoaded', async () => {
     } catch (err) {
       showToast(err?.message || 'Erro ao carregar os dados do painel. Tente recarregar a página.', true);
     }
+
+    showView(panelEl);
     return true;
   }
 
-  retryAdminBtn?.addEventListener('click', bootAdmin);
+  retryAdminBtn?.addEventListener('click', async () => {
+    setButtonLoading(retryAdminBtn, true, 'Reconectando...');
+    try {
+      await bootAdmin();
+    } finally {
+      setButtonLoading(retryAdminBtn, false);
+    }
+  });
   const authorized = await bootAdmin();
   if (!authorized) {
     return;
@@ -819,6 +853,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   courseForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submitBtn = courseForm.querySelector('button[type="submit"]');
     const id = courseForm.elements.id.value;
     const payload = {
       title: courseForm.elements.title.value,
@@ -833,6 +868,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       payload.instructor_id = courseInstructorSelect.value ? Number.parseInt(courseInstructorSelect.value, 10) : null;
     }
 
+    setButtonLoading(submitBtn, true, 'Salvando...');
     try {
       if (id) {
         await api.courses.update(id, payload);
@@ -845,11 +881,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       await refreshAll();
     } catch (err) {
       showToast(err.message, true);
+    } finally {
+      setButtonLoading(submitBtn, false);
     }
   });
 
   lessonForm.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submitBtn = lessonForm.querySelector('button[type="submit"]');
     const id = lessonForm.elements.id.value;
     const payload = {
       course_id: Number.parseInt(lessonForm.elements.course_id.value, 10),
@@ -864,6 +903,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       resources: collectResourcesFromBuilder(),
     };
 
+    setButtonLoading(submitBtn, true, 'Salvando...');
     try {
       if (id) {
         await api.lessons.update(id, payload);
@@ -876,11 +916,14 @@ document.addEventListener('DOMContentLoaded', async () => {
       await refreshAll();
     } catch (err) {
       showToast(err.message, true);
+    } finally {
+      setButtonLoading(submitBtn, false);
     }
   });
 
   instructorForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submitBtn = instructorForm.querySelector('button[type="submit"]');
     const id = instructorForm.elements.id.value;
     const payload = {
       name: instructorForm.elements.name.value,
@@ -894,6 +937,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       payload.password = instructorForm.elements.password.value;
     }
 
+    setButtonLoading(submitBtn, true, 'Salvando...');
     try {
       if (id) {
         await api.users.update(id, payload);
@@ -906,17 +950,21 @@ document.addEventListener('DOMContentLoaded', async () => {
       await refreshAll();
     } catch (err) {
       showToast(err.message, true);
+    } finally {
+      setButtonLoading(submitBtn, false);
     }
   });
 
   userForm?.addEventListener('submit', async (event) => {
     event.preventDefault();
+    const submitBtn = userForm.querySelector('button[type="submit"]');
     const payload = {
       name: userForm.elements.name.value,
       email: userForm.elements.email.value,
       password: userForm.elements.password.value,
       role: userForm.elements.role.value,
     };
+    setButtonLoading(submitBtn, true, 'Criando...');
     try {
       await api.users.create(payload);
       showToast('Usuário criado com sucesso.');
@@ -924,6 +972,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       await refreshAll();
     } catch (err) {
       showToast(err.message, true);
+    } finally {
+      setButtonLoading(submitBtn, false);
     }
   });
 });

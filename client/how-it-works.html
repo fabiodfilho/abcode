@@ -4,9 +4,10 @@
     <!-- @include head.html title="ABCode | Como Funciona" -->
   </head>
   <body data-audio-src="/audio/como-funciona.mp3">
-    <main>
+    <main id="main-content" tabindex="-1">
       <!-- @include accessibility-bar.html -->
 
+      <!-- 1. Hero Editorial -->
       <section class="dot-grid-bg border-b border-line pb-20 text-center contrast:border-hc-line">
         <!-- @include header.html -->
 
@@ -18,54 +19,239 @@
             <span class="block text-mute contrast:text-hc-sub">Bem-vindo à ABCode.</span>
             Programação aberta a todos.
           </h1>
-          <p class="mx-auto mt-5 max-w-xl text-[clamp(14px,1.1vw,16px)] leading-[1.55] text-sub contrast:text-hc-sub">
+          <p class="mx-auto mt-5 max-w-xl text-[clamp(14px,1.1vw,16px)] leading-[1.58] text-sub contrast:text-hc-sub">
             Uma plataforma dedicada a tornar o aprendizado de tecnologia acessível, gratuito e humano — sem barreiras financeiras, visuais ou auditivas.
           </p>
-        </div>
-      </section>
 
-      <section class="px-6 py-20">
-        <div class="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-3">
-          <article class="editorial-card p-7">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aura-sky text-[12px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">01</span>
-            <h2 class="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Recursos gratuitos e acessíveis</h2>
-            <p class="mt-2.5 text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
-              Todas as trilhas são 100% gratuitas e contam com barra de acessibilidade nativa: ajuste de fonte, alto contraste e leitura em voz alta.
-            </p>
-          </article>
-
-          <article class="editorial-card p-7">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aura-yellow text-[12px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">02</span>
-            <h2 class="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Estude de qualquer lugar</h2>
-            <p class="mt-2.5 text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
-              Avance no seu ritmo com módulos organizados, aulas em vídeo e marcação de progresso salva diretamente no navegador.
-            </p>
-          </article>
-
-          <article class="editorial-card p-7">
-            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aura-lilac text-[12px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">03</span>
-            <h2 class="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Aprendizado colaborativo</h2>
-            <p class="mt-2.5 text-[14px] leading-[1.55] text-sub contrast:text-hc-sub">
-              Conecte-se com a comunidade ABCode no Discord, GitHub e Instagram para tirar dúvidas, trocar projetos e crescer em conjunto.
-            </p>
-          </article>
-        </div>
-
-        <div class="mx-auto mt-14 max-w-2xl text-center">
-          <h2 class="text-[clamp(24px,2.6vw,34px)] leading-[1.15] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">
-            Pronto para começar sua jornada de programação?
-          </h2>
-          <div class="cta-glow mt-7">
+          <div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+            <div class="cta-glow">
+              <a
+                href="/cadastrar.html"
+                class="inline-flex items-center rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+              >
+                Começar agora
+              </a>
+            </div>
             <a
-              href="/cadastrar.html"
-              class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+              href="/home.html#trilhas"
+              class="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-ink/20 bg-surface/90 px-5 py-3 text-[13.5px] font-medium text-ink hover:border-ink/45 contrast:border-hc-ink/60 contrast:bg-hc-surface contrast:text-hc-ink"
             >
-              Criar minha conta gratuita
+              Ver trilhas <span class="motion-arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
       </section>
 
+      <!-- Pilares principais -->
+      <section class="bg-canvas px-6 py-20 contrast:bg-hc-canvas">
+        <div class="mx-auto grid max-w-5xl grid-cols-1 gap-5 md:grid-cols-3">
+          <article data-reveal data-reveal-index="0" class="editorial-card editorial-card-lift pillar-card-sky overflow-hidden p-7">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aura-sky text-[12px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">01</span>
+            <h2 class="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Recursos gratuitos e acessíveis</h2>
+            <p class="mt-2.5 text-[14px] leading-[1.58] text-sub contrast:text-hc-sub">
+              Todas as trilhas são 100% gratuitas e contam com barra de acessibilidade nativa: ajuste de fonte, alto contraste, dislexia e leitura em voz alta.
+            </p>
+          </article>
+
+          <article data-reveal data-reveal-index="1" class="editorial-card editorial-card-lift pillar-card-yellow overflow-hidden p-7">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aura-yellow text-[12px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">02</span>
+            <h2 class="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Estude de qualquer lugar</h2>
+            <p class="mt-2.5 text-[14px] leading-[1.58] text-sub contrast:text-hc-sub">
+              Avance no seu ritmo com módulos organizados, aulas em vídeo, exemplos copiáveis e progresso salvo automaticamente na sua conta.
+            </p>
+          </article>
+
+          <article data-reveal data-reveal-index="2" class="editorial-card editorial-card-lift pillar-card-lilac overflow-hidden p-7">
+            <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-aura-lilac text-[12px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">03</span>
+            <h2 class="mt-4 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Aprendizado colaborativo</h2>
+            <p class="mt-2.5 text-[14px] leading-[1.58] text-sub contrast:text-hc-sub">
+              Conecte-se com a comunidade ABCode no Discord, GitHub e Instagram para tirar dúvidas, compartilhar projetos e crescer em conjunto.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. Faixa Colorida Vibrante: Recursos de Acessibilidade na Prática -->
+      <section class="section-vibrant-mesh border-t border-line px-6 py-24 contrast:border-hc-line">
+        <div class="mx-auto max-w-6xl">
+          <div class="flex flex-col justify-between gap-6 sm:flex-row sm:items-end" data-reveal>
+            <div>
+              <span class="inline-flex items-center rounded-full border border-ink/12 bg-surface/90 px-3 py-1 text-[11.5px] font-semibold tracking-[0.05em] text-ink uppercase contrast:border-hc-line contrast:bg-hc-surface contrast:text-hc-ink">
+                Inclusão real
+              </span>
+              <h2 class="mt-4 text-[clamp(30px,3.4vw,46px)] leading-[1.06] font-medium tracking-[-0.032em] text-ink contrast:text-hc-ink">
+                Recursos de acessibilidade
+                <span class="block text-[#3f3f46] contrast:text-hc-sub">na prática.</span>
+              </h2>
+            </div>
+
+            <button
+              type="button"
+              data-highlight-a11y-dock="toggle-contrast"
+              class="btn-pill-primary inline-flex shrink-0 cursor-pointer items-center gap-2 self-start rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white sm:self-end contrast:bg-hc-ink contrast:text-hc-canvas"
+            >
+              Testar barra de acessibilidade <span class="motion-arrow" aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <div class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <article data-reveal data-reveal-index="0" class="editorial-card editorial-card-lift p-6">
+              <span class="inline-flex rounded-full bg-aura-lilac px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">VLibras</span>
+              <h3 class="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-ink contrast:text-hc-ink">VLibras integrado</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-sub contrast:text-hc-sub">
+                Intérprete oficial em Língua Brasileira de Sinais carregado sob demanda na barra lateral e na sala de aula, sem cobrir o código.
+              </p>
+            </article>
+
+            <article data-reveal data-reveal-index="1" class="editorial-card editorial-card-lift p-6">
+              <span class="inline-flex rounded-full bg-aura-sky px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Áudio</span>
+              <h3 class="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-ink contrast:text-hc-ink">Leitura em voz alta &amp; MP3</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-sub contrast:text-hc-sub">
+                Ouça páginas inteiras via síntese de voz em português ou reproduza faixas de audiodescrição dedicadas em cada trilha.
+              </p>
+            </article>
+
+            <article data-reveal data-reveal-index="2" class="editorial-card editorial-card-lift p-6">
+              <span class="inline-flex rounded-full bg-aura-yellow px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Visão &amp; Leitura</span>
+              <h3 class="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-ink contrast:text-hc-ink">Alto contraste &amp; Dislexia (Aa)</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-sub contrast:text-hc-sub">
+                Alternância instantânea para contraste 21:1, espaçamento confortável para dislexia e zoom tipográfico de 70% até 160%.
+              </p>
+            </article>
+
+            <article data-reveal data-reveal-index="3" class="editorial-card editorial-card-lift p-6">
+              <span class="inline-flex rounded-full bg-aura-mint px-2.5 py-0.5 text-[11px] font-semibold text-[#14532d] uppercase">Texto</span>
+              <h3 class="mt-4 text-[17px] font-semibold tracking-[-0.015em] text-ink contrast:text-hc-ink">Transcrições completas</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-sub contrast:text-hc-sub">
+                Todas as aulas contam com transcrição completa expansível, ideal para revisão rápida, pessoas surdas e leitores de tela.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Faixa Escura #111111: Sua jornada na ABCode (4 etapas) -->
+      <section class="section-dark-editorial relative overflow-hidden border-t border-white/10 px-6 py-24 text-white">
+        <div class="dark-rainbow-glow" aria-hidden="true"></div>
+        <div class="relative z-[1] mx-auto max-w-6xl">
+          <div class="max-w-2xl" data-reveal>
+            <span class="inline-flex items-center rounded-full border border-white/15 bg-white/10 px-3 py-1 text-[11px] font-semibold tracking-[0.06em] text-white/90 uppercase">
+              Jornada do estudante
+            </span>
+            <h2 class="mt-4 text-[clamp(30px,3.5vw,48px)] leading-[1.06] font-medium tracking-[-0.032em] text-white">
+              Sua jornada na ABCode
+              <span class="block text-[#b8b8b8]">em 4 etapas simples.</span>
+            </h2>
+          </div>
+
+          <ol class="mt-12 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+            <li data-reveal data-reveal-index="0" class="dark-editorial-card rounded-[22px] p-6">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-aura-sky text-[12.5px] font-bold text-[#111111]">01</span>
+              <h3 class="mt-5 text-[18px] font-medium tracking-[-0.015em] text-white">Crie sua conta grátis</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-[#c7c7c7]">
+                Cadastro rápido em menos de um minuto, sem cartão de crédito e sem taxas escondidas.
+              </p>
+            </li>
+
+            <li data-reveal data-reveal-index="1" class="dark-editorial-card rounded-[22px] p-6">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-aura-yellow text-[12.5px] font-bold text-[#111111]">02</span>
+              <h3 class="mt-5 text-[18px] font-medium tracking-[-0.015em] text-white">Escolha uma trilha</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-[#c7c7c7]">
+                Explore formações organizadas por nível, linguagem e objetivo de carreira.
+              </p>
+            </li>
+
+            <li data-reveal data-reveal-index="2" class="dark-editorial-card rounded-[22px] p-6">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-aura-lilac text-[12.5px] font-bold text-[#111111]">03</span>
+              <h3 class="mt-5 text-[18px] font-medium tracking-[-0.015em] text-white">Estude no seu ritmo</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-[#c7c7c7]">
+                Assista às aulas, copie exemplos práticos, leia a transcrição e use o VLibras quando precisar.
+              </p>
+            </li>
+
+            <li data-reveal data-reveal-index="3" class="dark-editorial-card rounded-[22px] p-6">
+              <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-aura-mint text-[12.5px] font-bold text-[#111111]">04</span>
+              <h3 class="mt-5 text-[18px] font-medium tracking-[-0.015em] text-white">Conquiste XP e avance</h3>
+              <p class="mt-2 text-[13.5px] leading-[1.58] text-[#c7c7c7]">
+                Marque aulas concluídas, acumule +50 XP por aula e acompanhe tudo no Dashboard do Aluno.
+              </p>
+            </li>
+          </ol>
+
+          <div class="mt-10 flex flex-wrap items-center gap-3" data-reveal>
+            <a
+              href="/cadastrar.html"
+              class="btn-pill-light inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-[13.5px] font-semibold text-[#111111]"
+            >
+              Criar minha conta gratuita <span class="motion-arrow" aria-hidden="true">→</span>
+            </a>
+            <a
+              href="/aula"
+              class="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/8 px-6 py-3 text-[13.5px] font-medium text-white hover:border-white/50 hover:bg-white/14"
+            >
+              Ir para a Sala de Aula <span class="motion-arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. FAQ Rápido e Acessível -->
+      <section class="border-t border-line bg-surface px-6 py-24 contrast:border-hc-line contrast:bg-hc-canvas">
+        <div class="mx-auto max-w-3xl">
+          <div class="text-center" data-reveal>
+            <span class="inline-flex items-center rounded-full bg-aura-sky/90 px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">
+              Dúvidas frequentes
+            </span>
+            <h2 class="mt-3 text-[clamp(28px,3.2vw,42px)] leading-[1.08] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">
+              Perguntas rápidas sobre a ABCode
+            </h2>
+          </div>
+
+          <div class="mt-10 flex flex-col gap-3">
+            <details data-reveal data-reveal-index="0" class="ab-faq-item editorial-card group p-5 sm:p-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold tracking-[-0.015em] text-ink select-none contrast:text-hc-ink">
+                <span>A ABCode é realmente 100% gratuita?</span>
+                <span class="ab-faq-icon inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-canvas text-[14px] text-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink" aria-hidden="true">+</span>
+              </summary>
+              <div class="ab-faq-body mt-3 border-t border-line pt-3.5 text-[14.5px] leading-[1.65] text-sub contrast:border-hc-line contrast:text-hc-sub">
+                Sim. Todas as trilhas, videoaulas, transcrições, materiais complementares e recursos de acessibilidade são abertos e gratuitos, sem mensalidade nem paywall.
+              </div>
+            </details>
+
+            <details data-reveal data-reveal-index="1" class="ab-faq-item editorial-card group p-5 sm:p-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold tracking-[-0.015em] text-ink select-none contrast:text-hc-ink">
+                <span>Preciso saber inglês ou já ter programado antes?</span>
+                <span class="ab-faq-icon inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-canvas text-[14px] text-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink" aria-hidden="true">+</span>
+              </summary>
+              <div class="ab-faq-body mt-3 border-t border-line pt-3.5 text-[14.5px] leading-[1.65] text-sub contrast:border-hc-line contrast:text-hc-sub">
+                Não! As trilhas começam pelos fundamentos em português do Brasil, explicando cada conceito e termo técnico passo a passo com exemplos práticos.
+              </div>
+            </details>
+
+            <details data-reveal data-reveal-index="2" class="ab-faq-item editorial-card group p-5 sm:p-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold tracking-[-0.015em] text-ink select-none contrast:text-hc-ink">
+                <span>Funciona no celular, por teclado e com leitor de tela?</span>
+                <span class="ab-faq-icon inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-canvas text-[14px] text-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink" aria-hidden="true">+</span>
+              </summary>
+              <div class="ab-faq-body mt-3 border-t border-line pt-3.5 text-[14.5px] leading-[1.65] text-sub contrast:border-hc-line contrast:text-hc-sub">
+                Sim. O layout é totalmente responsivo, conta com link para pular ao conteúdo principal, anel de foco visível (WCAG AAA), landmarks semânticos e suporte a leitores de tela como NVDA e VoiceOver.
+              </div>
+            </details>
+
+            <details data-reveal data-reveal-index="3" class="ab-faq-item editorial-card group p-5 sm:p-6">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 text-[16px] font-semibold tracking-[-0.015em] text-ink select-none contrast:text-hc-ink">
+                <span>Como funcionam os cursos com Libras e audiodescrição?</span>
+                <span class="ab-faq-icon inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-line bg-canvas text-[14px] text-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink" aria-hidden="true">+</span>
+              </summary>
+              <div class="ab-faq-body mt-3 border-t border-line pt-3.5 text-[14.5px] leading-[1.65] text-sub contrast:border-hc-line contrast:text-hc-sub">
+                Dentro da Sala de Aula, você pode ativar o tradutor oficial VLibras com um clique para traduzir teoria e transcrições para Libras, além de reproduzir o player de audiodescrição em MP3 ou a leitura em voz alta pela barra lateral.
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. Fale conosco -->
       <section id="fale-conosco" class="aura-backdrop border-t border-line px-6 py-20 contrast:border-hc-line">
         <div class="mx-auto mb-10 max-w-5xl text-center">
           <span class="inline-flex items-center rounded-full bg-aura-peach px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-surface contrast:text-hc-ink">Atendimento</span>

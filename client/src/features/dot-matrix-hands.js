@@ -172,7 +172,11 @@ export function initDotMatrixHands({ canvasId = 'dots', doc = document, win = wi
     const dataB = ctxB.getImageData(0, 0, cols, rows).data;
 
     ctx.clearRect(0, 0, W, H);
-    const isDarkContrast = doc.body.classList.contains('high-contrast') || doc.body.classList.contains('light-theme');
+    const isDarkContrast =
+      doc.documentElement.classList.contains('high-contrast') ||
+      doc.documentElement.classList.contains('light-theme') ||
+      doc.body.classList.contains('high-contrast') ||
+      doc.body.classList.contains('light-theme');
     ctx.fillStyle = isDarkContrast ? '#f2f2ef' : '#0d0d0d';
 
     const mL = mixAt(t, 6.2, 14.6, 1.6);

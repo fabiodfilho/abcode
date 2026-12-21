@@ -1,9 +1,10 @@
 import { feedbackService as defaultFeedbackService } from '../services/feedback.js';
+import { showFloatingToast } from './motion.js';
 
 export function initFeedbackModal({
   doc = document,
   feedback = defaultFeedbackService,
-  notify = (message) => window.alert(message),
+  notify = (message, type = 'success') => showFloatingToast(message, { type, doc }),
 } = {}) {
   const container = doc.querySelector('[data-feedback-container]');
   const form = doc.querySelector('[data-feedback-form]');
@@ -33,11 +34,11 @@ export function initFeedbackModal({
     });
 
     if (!result.ok) {
-      notify(result.error);
+      notify(result.error, 'error');
       return;
     }
 
-    notify('Obrigado pelo seu feedback!');
+    notify('Obrigado pelo seu feedback!', 'success');
     form.reset();
     close();
   });

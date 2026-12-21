@@ -1,4 +1,5 @@
 import { api } from '../services/api.js';
+import { setButtonLoading } from './motion.js';
 
 /**
  * Controla os formulários de Login (`data-auth-form="login"`) e
@@ -54,7 +55,7 @@ export function initAuthForm({
     };
 
     if (submitBtn) {
-      submitBtn.disabled = true;
+      setButtonLoading(submitBtn, true, mode === 'register' ? 'Cadastrando...' : 'Entrando...');
     }
 
     try {
@@ -84,7 +85,7 @@ export function initAuthForm({
     } catch (err) {
       showStatus(err?.message || 'Não foi possível concluir a autenticação.', 'error');
       if (submitBtn) {
-        submitBtn.disabled = false;
+        setButtonLoading(submitBtn, false);
       }
     }
   });

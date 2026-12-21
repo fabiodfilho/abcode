@@ -62,6 +62,7 @@ export function createApp(
   if (staticDir && existsSync(staticDir)) {
     const cleanRoutes = {
       '/': 'home.html',
+      '/como-funciona': 'how-it-works.html',
       '/aula': 'aula.html',
       '/dashboard': 'dashboard.html',
       '/admin': 'admin.html',

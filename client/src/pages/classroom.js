@@ -1,6 +1,15 @@
 import { initAccessibility } from '../features/accessibility.js';
 import { initFooter } from '../features/footer.js';
 import { initHeaderAuth } from '../features/header-auth.js';
+import {
+  formatInstructorLabel,
+  initMotion,
+  prefersReducedMotion,
+  replayAnimation,
+  setButtonLoading,
+  showFloatingToast,
+  spawnXpFloat,
+} from '../features/motion.js';
 import { loadVLibras } from '../features/vlibras.js';
 import { api } from '../services/api.js';
 
@@ -83,7 +92,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAccessibility();
   initFooter();
   initHeaderAuth();
+  initMotion();
 
+  const skeletonEl = document.getElementById('classroom-skeleton');
   const authGateEl = document.getElementById('classroom-auth-gate');
   const unavailableEl = document.getElementById('classroom-unavailable');
   const unavailableMsgEl = document.getElementById('classroom-unavailable-msg');
@@ -93,12 +104,15 @@ document.addEventListener('DOMContentLoaded', async () => {
   const draftPill = document.getElementById('course-draft-pill');
 
   function showClassroomView(target) {
-    [authGateEl, unavailableEl, contentEl].forEach((el) => {
+    [skeletonEl, authGateEl, unavailableEl, contentEl].forEach((el) => {
       if (!el) return;
       const isTarget = el === target;
       el.hidden = !isTarget;
       el.classList.toggle('hidden', !isTarget);
     });
+    if (target === contentEl) {
+      replayAnimation(contentEl, 'ab-lesson-enter');
+    }
   }
 
   const nextTarget = `${window.location.pathname}${window.location.search}`;
@@ -118,8 +132,8 @@ document.addEventListener('DOMContentLoaded', async () => {
   const progressBar = document.getElementById('course-progress-bar');
   const audioWrap = document.getElementById('course-audio-wrap');
   const audioPlayer = document.getElementById('course-audio-player');
-  const toastEl = document.getElementById('classroom-toast');
 
+  const lessonStageCol = document.getElementById('lesson-stage-column');
   const lessonOrderBadge = document.getElementById('lesson-order-badge');
   const lessonTitleEl = document.getElementById('lesson-title');
   const lessonStatusBadge = document.getElementById('lesson-status-badge');
@@ -129,8 +143,10 @@ document.addEventListener('DOMContentLoaded', async () => {
   const lessonCodeEl = document.getElementById('lesson-code');
   const resourcesCard = document.getElementById('lesson-resources-card');
   const resourcesList = document.getElementById('lesson-resources-list');
+  const transcriptAccordion = document.getElementById('lesson-transcript-accordion');
   const transcriptBody = document.getElementById('lesson-transcript-body');
   const toggleTranscriptBtn = document.getElementById('btn-toggle-transcript');
+  const transcriptToggleLabel = document.getElementById('transcript-toggle-label');
   const copyCodeBtn = document.getElementById('btn-copy-code');
   const prevBtn = document.getElementById('btn-prev-lesson');
   const nextBtn = document.getElementById('btn-next-lesson');
@@ -142,24 +158,27 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   let lessons = [];
   let currentIndex = 0;
+  let hasSelectedOnce = false;
+  let copyResetTimer = 0;
 
   function showToast(message, kind = 'success') {
-    toastEl.textContent = message;
-    toastEl.classList.remove('hidden', 'bg-aura-mint', 'text-[#166534]', 'bg-aura-rose', 'text-[#9f1239]', 'bg-aura-yellow', 'text-ink');
-    if (kind === 'error') {
-      toastEl.classList.add('bg-aura-rose', 'text-[#9f1239]');
-    } else if (kind === 'info') {
-      toastEl.classList.add('bg-aura-yellow', 'text-ink');
-    } else {
-      toastEl.classList.add('bg-aura-mint', 'text-[#166534]');
-    }
+    showFloatingToast(message, { type: kind });
   }
 
-  function updateProgressUI() {
+  function updateProgressUI({ animateFromZero = false } = {}) {
     const done = lessons.filter((l) => l.completed).length;
     const pct = lessons.length > 0 ? Math.round((done / lessons.length) * 100) : 0;
     progressPill.textContent = `${pct}% concluído (${done}/${lessons.length})`;
-    progressBar.style.width = `${pct}%`;
+    if (animateFromZero && !prefersReducedMotion()) {
+      progressBar.style.width = '0%';
+      window.requestAnimationFrame(() => {
+        window.requestAnimationFrame(() => {
+          progressBar.style.width = `${pct}%`;
+        });
+      });
+    } else {
+      progressBar.style.width = `${pct}%`;
+    }
   }
 
   function renderVideo(lesson) {
@@ -190,7 +209,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     videoStage.append(empty);
   }
 
-  function renderLessonsSidebar() {
+  function renderLessonsSidebar({ pulseActiveCheck = false } = {}) {
     lessonsList.textContent = '';
     lessonsCountBadge.textContent = `${lessons.length} ${lessons.length === 1 ? 'aula' : 'aulas'}`;
 
@@ -199,10 +218,11 @@ document.addEventListener('DOMContentLoaded', async () => {
       const btn = document.createElement('button');
       btn.type = 'button';
       const isActive = idx === currentIndex;
-      btn.className = `flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left text-[13.5px] transition-all ${
+      btn.setAttribute('aria-current', isActive ? 'true' : 'false');
+      btn.className = `btn-tactile flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border px-3.5 py-3 text-left text-[13.5px] ${
         isActive
-          ? 'border-ink bg-canvas font-semibold text-ink contrast:border-hc-ink contrast:bg-hc-canvas contrast:text-hc-ink'
-          : 'border-transparent bg-transparent text-sub hover:border-line hover:bg-canvas/70 contrast:text-hc-sub'
+          ? 'border-ink bg-canvas font-semibold text-ink shadow-[0_2px_10px_rgba(17,17,17,0.05)] contrast:border-hc-ink contrast:bg-hc-canvas contrast:text-hc-ink contrast:shadow-none'
+          : 'border-transparent bg-transparent text-sub hover:border-line hover:bg-canvas/70 contrast:text-hc-sub contrast:hover:border-hc-line contrast:hover:bg-hc-canvas/70'
       }`;
 
       const left = document.createElement('span');
@@ -211,8 +231,8 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       const status = document.createElement('span');
       status.className = lesson.completed
-        ? 'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-aura-mint text-[12px] font-bold text-[#166534]'
-        : 'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-[11px] text-mute';
+        ? `inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-aura-mint text-[12px] font-bold text-[#166534] contrast:border contrast:border-hc-line contrast:bg-hc-ink contrast:text-hc-canvas${pulseActiveCheck && isActive ? ' ab-pop' : ''}`
+        : 'inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-line text-[11px] text-mute contrast:border-hc-line contrast:text-hc-sub';
       status.textContent = lesson.completed ? '✓' : String(idx + 1);
 
       btn.append(left, status);
@@ -222,16 +242,24 @@ document.addEventListener('DOMContentLoaded', async () => {
     });
   }
 
-  function selectLesson(index) {
+  function selectLesson(index, { animateSwitch = hasSelectedOnce, pulseCheck = false } = {}) {
     if (index < 0 || index >= lessons.length) {
       return;
     }
     currentIndex = index;
+    hasSelectedOnce = true;
     const lesson = lessons[currentIndex];
+
+    if (animateSwitch && lessonStageCol) {
+      replayAnimation(lessonStageCol, 'ab-lesson-enter');
+    }
 
     lessonOrderBadge.textContent = `Aula ${lesson.lesson_order}`;
     lessonTitleEl.textContent = lesson.title;
     lessonStatusBadge.classList.toggle('hidden', !lesson.completed);
+    if (pulseCheck && lesson.completed) {
+      replayAnimation(lessonStatusBadge, 'ab-pop');
+    }
     lessonContentEl.textContent = lesson.content;
     transcriptBody.textContent = lesson.transcript;
 
@@ -270,7 +298,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
         const arrow = document.createElement('span');
         arrow.setAttribute('aria-hidden', 'true');
-        arrow.className = 'text-[14px] text-sub transition-transform group-hover:translate-x-0.5 contrast:text-hc-sub';
+        arrow.className = 'motion-arrow-diag text-[14px] text-sub contrast:text-hc-sub';
         arrow.textContent = '↗';
 
         link.append(left, arrow);
@@ -286,7 +314,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     renderVideo(lesson);
-    renderLessonsSidebar();
+    renderLessonsSidebar({ pulseActiveCheck: pulseCheck });
 
     prevBtn.disabled = currentIndex === 0;
     nextBtn.disabled = currentIndex >= lessons.length - 1;
@@ -299,17 +327,30 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   toggleTranscriptBtn?.addEventListener('click', () => {
-    const isHidden = transcriptBody.classList.toggle('hidden');
-    toggleTranscriptBtn.textContent = isHidden ? 'Expandir' : 'Recolher';
-    toggleTranscriptBtn.setAttribute('aria-expanded', String(!isHidden));
+    const isCurrentlyOpen = transcriptAccordion?.getAttribute('data-open') === 'true';
+    const nextOpen = !isCurrentlyOpen;
+    transcriptAccordion?.setAttribute('data-open', String(nextOpen));
+    transcriptAccordion?.setAttribute('aria-hidden', String(!nextOpen));
+    toggleTranscriptBtn.setAttribute('aria-expanded', String(nextOpen));
+    if (transcriptToggleLabel) {
+      transcriptToggleLabel.textContent = nextOpen ? 'Recolher' : 'Expandir';
+    }
   });
 
   copyCodeBtn?.addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(lessonCodeEl.textContent || '');
+      if (copyResetTimer) {
+        window.clearTimeout(copyResetTimer);
+      }
       copyCodeBtn.textContent = 'Copiado ✓';
-      window.setTimeout(() => {
+      copyCodeBtn.classList.remove('dafi-pill-aura');
+      copyCodeBtn.classList.add('bg-aura-mint', 'text-[#166534]');
+      replayAnimation(copyCodeBtn, 'ab-pop');
+      copyResetTimer = window.setTimeout(() => {
         copyCodeBtn.textContent = 'Copiar código';
+        copyCodeBtn.classList.remove('bg-aura-mint', 'text-[#166534]');
+        copyCodeBtn.classList.add('dafi-pill-aura');
       }, 1800);
     } catch {
       showToast('Não foi possível copiar o código automaticamente.', 'error');
@@ -330,26 +371,27 @@ document.addEventListener('DOMContentLoaded', async () => {
     if (!lesson) {
       return;
     }
-    completeBtn.disabled = true;
+    setButtonLoading(completeBtn, true, 'Registrando...');
     try {
       const res = await api.progress.complete(lesson.id);
       lesson.completed = true;
+      setButtonLoading(completeBtn, false);
       updateProgressUI();
-      selectLesson(currentIndex);
+      selectLesson(currentIndex, { animateSwitch: false, pulseCheck: true });
       initHeaderAuth();
       if (res.already_completed) {
         showToast('Esta aula já estava marcada como concluída.', 'info');
       } else {
+        spawnXpFloat(completeBtn, `+${res.xp_earned || 50} XP`);
         showToast(`Parabéns! Você ganhou +${res.xp_earned} XP (Total: ${res.total_xp} XP).`, 'success');
       }
     } catch (err) {
+      setButtonLoading(completeBtn, false);
       if (err.status === 401) {
         showToast('Faça login para registrar seu progresso e ganhar +50 XP por aula.', 'info');
       } else {
         showToast(err.message || 'Erro ao registrar conclusão.', 'error');
       }
-    } finally {
-      completeBtn.disabled = false;
     }
   });
 
@@ -369,7 +411,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     levelEl.textContent = `${course.level} · Trilha ABCode`;
 
     if (course.instructor_name && instructorPill) {
-      instructorPill.textContent = `Responsável: ${course.instructor_name}`;
+      instructorPill.textContent = `Responsável: ${formatInstructorLabel(course.instructor_name)}`;
       instructorPill.hidden = false;
       instructorPill.classList.remove('hidden');
     }
@@ -386,11 +428,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
 
     lessons = loadedLessons;
-    updateProgressUI();
+    updateProgressUI({ animateFromZero: true });
 
     if (lessons.length > 0) {
       const foundIdx = initialLessonId ? lessons.findIndex((l) => l.id === initialLessonId) : 0;
-      selectLesson(foundIdx >= 0 ? foundIdx : 0);
+      selectLesson(foundIdx >= 0 ? foundIdx : 0, { animateSwitch: false });
     } else {
       lessonTitleEl.textContent = 'Nenhuma aula cadastrada ainda neste curso.';
       lessonContentEl.textContent = 'Um administrador pode adicionar aulas pelo Painel Admin.';
@@ -400,7 +442,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     for (const item of allCourses) {
       const link = document.createElement('a');
       link.href = `/aula?curso=${encodeURIComponent(item.slug)}`;
-      link.className = `rounded-full px-3.5 py-1.5 text-[12.5px] font-medium transition-colors ${
+      link.className = `btn-tactile rounded-full px-3.5 py-1.5 text-[12.5px] font-medium ${
         item.slug === course.slug
           ? 'bg-ink text-white contrast:bg-hc-ink contrast:text-hc-canvas'
           : 'border border-line bg-canvas text-ink hover:border-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink'

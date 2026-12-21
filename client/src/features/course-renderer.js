@@ -1,5 +1,6 @@
 import { getCourse } from '../data/courses.js';
 import { courseProgressService as defaultProgressService } from '../services/course-progress.js';
+import { revealWithin, showFloatingToast } from './motion.js';
 
 function renderDescription(container, lines) {
   container.textContent = '';
@@ -28,9 +29,11 @@ function renderStats(container, course) {
     { value: course.dados.desafios, label: 'Desafios de código', chip: 'Exercícios', tint: 'bg-aura-lilac/80' },
   ];
 
-  for (const item of items) {
+  items.forEach((item, idx) => {
     const card = document.createElement('div');
-    card.className = 'editorial-card flex flex-col justify-between p-6 hover:-translate-y-0.5';
+    card.setAttribute('data-reveal', '');
+    card.setAttribute('data-reveal-index', String(idx));
+    card.className = 'editorial-card editorial-card-lift flex flex-col justify-between p-6';
 
     const top = document.createElement('div');
     top.className = 'flex items-center justify-between gap-2';
@@ -51,9 +54,10 @@ function renderStats(container, course) {
 
     card.append(top, labelEl);
     grid.append(card);
-  }
+  });
 
   container.append(grid);
+  revealWithin(grid);
 }
 
 function renderModules(container, course, { progress, notify, delayMs }) {
@@ -80,7 +84,7 @@ function renderModules(container, course, { progress, notify, delayMs }) {
   track.className = 'mt-2.5 h-2 w-full overflow-hidden rounded-full bg-line contrast:bg-hc-line';
 
   const bar = document.createElement('div');
-  bar.className = 'h-full rounded-full bg-linear-to-r from-[#22c55e] via-[#84cc16] to-[#38bdf8] transition-all duration-300';
+  bar.className = 'ab-progress-bar h-full rounded-full bg-linear-to-r from-[#22c55e] via-[#84cc16] to-[#38bdf8]';
   track.append(bar);
 
   progressBox.append(progressRow, track);
@@ -170,8 +174,8 @@ export function initCoursePage({
   doc = document,
   search = window.location.search,
   progress = defaultProgressService,
-  notify = (message) => window.alert(message),
-  delayMs = 1500,
+  notify = (message) => showFloatingToast(message, { type: 'success', doc }),
+  delayMs = 400,
 } = {}) {
   const root = doc.querySelector('[data-course]');
   if (!root) {

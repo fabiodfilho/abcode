@@ -4,11 +4,54 @@
     <!-- @include head.html title="ABCode | Sala de Aula" -->
   </head>
   <body class="aura-backdrop">
-    <main>
+    <main id="main-content" tabindex="-1">
       <!-- @include header.html -->
       <!-- @include accessibility-bar.html -->
 
       <section class="mx-auto max-w-6xl px-6 pt-8 pb-20">
+        <!-- Skeleton Loader enquanto a API da Sala de Aula carrega -->
+        <div id="classroom-skeleton" aria-busy="true" aria-label="Carregando sala de aula" class="flex flex-col gap-8">
+          <div class="editorial-card p-7 sm:p-9">
+            <div class="flex flex-wrap gap-2">
+              <div class="ab-skeleton h-6 w-28 rounded-full"></div>
+              <div class="ab-skeleton h-6 w-32 rounded-full"></div>
+            </div>
+            <div class="ab-skeleton mt-4 h-10 w-64 sm:w-80"></div>
+            <div class="ab-skeleton mt-3 h-4 w-full max-w-xl"></div>
+            <div class="ab-skeleton mt-6 h-2 w-full rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
+            <div class="flex flex-col gap-6 lg:col-span-8">
+              <div class="editorial-card p-4 sm:p-6">
+                <div class="ab-skeleton h-5 w-16 rounded-full"></div>
+                <div class="ab-skeleton mt-2 h-7 w-72"></div>
+                <div class="ab-skeleton mt-4 aspect-video w-full rounded-2xl"></div>
+                <div class="mt-5 flex items-center justify-between gap-3">
+                  <div class="ab-skeleton h-9 w-32 rounded-full"></div>
+                  <div class="ab-skeleton h-10 w-44 rounded-full"></div>
+                  <div class="ab-skeleton h-9 w-32 rounded-full"></div>
+                </div>
+              </div>
+              <div class="editorial-card p-6">
+                <div class="ab-skeleton h-5 w-28 rounded-full"></div>
+                <div class="ab-skeleton mt-3 h-4 w-full"></div>
+                <div class="ab-skeleton mt-2 h-4 w-5/6"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-6 lg:col-span-4">
+              <div class="editorial-card flex flex-col gap-3 p-6">
+                <div class="ab-skeleton h-5 w-36"></div>
+                <div class="ab-skeleton h-12 w-full rounded-xl"></div>
+                <div class="ab-skeleton h-12 w-full rounded-xl"></div>
+                <div class="ab-skeleton h-12 w-full rounded-xl"></div>
+                <div class="ab-skeleton h-12 w-full rounded-xl"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <!-- Gate de autenticação (exibido quando não logado) -->
         <div id="classroom-auth-gate" hidden class="editorial-card mx-auto my-8 hidden max-w-lg p-10 text-center">
           <span class="inline-flex rounded-full bg-aura-yellow px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-ink uppercase">Acesso exclusivo para alunos</span>
@@ -20,7 +63,7 @@
             <span class="cta-glow">
               <a id="classroom-login-link" href="/login.html" class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Entrar na conta</a>
             </span>
-            <a id="classroom-register-link" href="/cadastrar.html" class="dafi-pill-aura inline-block rounded-full px-6 py-3 text-[13.5px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink">
+            <a id="classroom-register-link" href="/cadastrar.html" class="dafi-pill-aura btn-tactile inline-block rounded-full px-6 py-3 text-[13.5px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink">
               Criar conta gratuita
             </a>
           </div>
@@ -34,7 +77,7 @@
             Esta trilha está oculta ou em preparação pela equipe docente. Explore os cursos publicados na página inicial.
           </p>
           <div class="cta-glow mt-7">
-            <a href="/home.html#table-cursos" class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Ver cursos publicados</a>
+            <a href="/home.html#trilhas" class="inline-block rounded-full bg-ink px-6 py-3 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Ver cursos publicados</a>
           </div>
         </div>
 
@@ -61,23 +104,23 @@
           </div>
 
           <div class="mt-6 h-2 w-full overflow-hidden rounded-full bg-white/25">
-            <div id="course-progress-bar" class="h-full rounded-full bg-white transition-all duration-300" style="width: 0%"></div>
+            <div id="course-progress-bar" class="ab-progress-bar h-full rounded-full bg-white" style="width: 0%"></div>
           </div>
         </div>
 
-        <!-- Feedback de ação -->
-        <div id="classroom-toast" role="status" class="mb-6 hidden rounded-2xl px-5 py-3 text-[13.5px] font-medium"></div>
+        <!-- Feedback de ação legado (mantido oculto; feedbacks usam Toast flutuante animado) -->
+        <div id="classroom-toast" role="status" aria-live="polite" class="mb-6 hidden rounded-2xl px-5 py-3 text-[13.5px] font-medium"></div>
 
         <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
           <!-- Coluna principal: Player + Controles + Conteúdo + Código + Transcrição -->
-          <div class="flex flex-col gap-6 lg:col-span-8">
+          <div id="lesson-stage-column" class="flex flex-col gap-6 lg:col-span-8">
             <div class="editorial-card overflow-hidden p-4 sm:p-6">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span id="lesson-order-badge" class="inline-flex rounded-full bg-aura-sky/85 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-canvas contrast:text-hc-ink">Aula 1</span>
                   <h2 id="lesson-title" class="mt-1.5 text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Selecione uma aula</h2>
                 </div>
-                <span id="lesson-status-badge" class="hidden rounded-full bg-aura-mint px-3 py-1 text-[12px] font-semibold text-[#166534]">✓ Concluída</span>
+                <span id="lesson-status-badge" class="hidden rounded-full bg-aura-mint px-3 py-1 text-[12px] font-semibold text-[#166534] contrast:border contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink">✓ Concluída</span>
               </div>
 
               <div id="video-stage" class="aspect-video w-full overflow-hidden rounded-2xl border border-line bg-black contrast:border-hc-line"></div>
@@ -87,9 +130,9 @@
                 <button
                   id="btn-prev-lesson"
                   type="button"
-                  class="cursor-pointer rounded-full border border-line bg-canvas px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-40 contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+                  class="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-2 text-[13px] font-medium text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40 contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
                 >
-                  ← Aula Anterior
+                  <span class="motion-arrow-left" aria-hidden="true">←</span> Aula Anterior
                 </button>
 
                 <span class="cta-glow">
@@ -105,14 +148,14 @@
                 <button
                   id="btn-next-lesson"
                   type="button"
-                  class="cursor-pointer rounded-full border border-line bg-canvas px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink disabled:cursor-not-allowed disabled:opacity-40 contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+                  class="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-2 text-[13px] font-medium text-ink hover:border-ink disabled:cursor-not-allowed disabled:opacity-40 contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
                 >
-                  Próxima Aula →
+                  Próxima Aula <span class="motion-arrow" aria-hidden="true">→</span>
                 </button>
               </div>
             </div>
 
-            <!-- Transcrição completa expansível -->
+            <!-- Transcrição completa expansível com animação fluida de altura -->
             <div class="editorial-card p-6">
               <div class="flex items-center justify-between gap-3">
                 <div>
@@ -123,12 +166,18 @@
                   id="btn-toggle-transcript"
                   type="button"
                   aria-expanded="false"
-                  class="cursor-pointer rounded-full border border-line bg-canvas px-4 py-1.5 text-[13px] font-medium text-ink transition-colors hover:border-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+                  aria-controls="lesson-transcript-accordion"
+                  class="btn-tactile inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-line bg-canvas px-4 py-1.5 text-[13px] font-medium text-ink hover:border-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
                 >
-                  Expandir
+                  <span id="transcript-toggle-label">Expandir</span>
+                  <span class="ab-chevron text-[11px]" aria-hidden="true">▾</span>
                 </button>
               </div>
-              <div id="lesson-transcript-body" class="mt-4 hidden border-t border-line pt-4 text-[14.5px] leading-[1.7] text-sub contrast:border-hc-line contrast:text-hc-sub"></div>
+              <div id="lesson-transcript-accordion" class="ab-accordion" data-open="false" aria-hidden="true">
+                <div class="ab-accordion-inner">
+                  <div id="lesson-transcript-body" class="border-t border-line pt-4 text-[14.5px] leading-[1.7] text-sub contrast:border-hc-line contrast:text-hc-sub"></div>
+                </div>
+              </div>
             </div>
 
             <!-- Conteúdo teórico e código -->
@@ -143,7 +192,7 @@
                   <button
                     id="btn-copy-code"
                     type="button"
-                    class="dafi-pill-aura cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-semibold text-ink transition-transform hover:-translate-y-px contrast:border contrast:border-hc-line contrast:text-hc-ink"
+                    class="dafi-pill-aura btn-tactile cursor-pointer rounded-full px-3.5 py-1 text-[12px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink"
                   >
                     Copiar código
                   </button>
@@ -179,7 +228,7 @@
               <button
                 id="btn-open-vlibras"
                 type="button"
-                class="mt-4 w-full cursor-pointer rounded-full bg-ink px-4 py-2.5 text-[13px] font-medium text-white transition-transform hover:-translate-y-px contrast:bg-hc-ink contrast:text-hc-canvas"
+                class="btn-pill-primary mt-4 w-full cursor-pointer rounded-full bg-ink px-4 py-2.5 text-[13px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas"
               >
                 Ativar intérprete VLibras
               </button>

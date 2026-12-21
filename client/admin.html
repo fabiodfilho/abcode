@@ -4,11 +4,53 @@
     <!-- @include head.html title="ABCode | Painel de Gestão" -->
   </head>
   <body class="aura-backdrop">
-    <main>
+    <main id="main-content" tabindex="-1">
       <!-- @include header.html -->
       <!-- @include accessibility-bar.html -->
 
       <section class="mx-auto max-w-6xl px-6 pt-10 pb-24">
+        <!-- Skeleton inicial durante verificação de sessão e carga da API -->
+        <div id="admin-skeleton" aria-busy="true" aria-label="Carregando painel de gestão" class="flex flex-col gap-8">
+          <div class="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+            <div class="flex flex-col gap-3">
+              <div class="ab-skeleton h-6 w-32 rounded-full"></div>
+              <div class="ab-skeleton h-10 w-72 sm:w-96"></div>
+              <div class="ab-skeleton h-4 w-64 sm:w-80"></div>
+            </div>
+            <div class="ab-skeleton h-9 w-48 rounded-full"></div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-20 rounded-full"></div><div class="ab-skeleton mt-4 h-9 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-36"></div></div>
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-20 rounded-full"></div><div class="ab-skeleton mt-4 h-9 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-32"></div></div>
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-24 rounded-full"></div><div class="ab-skeleton mt-4 h-9 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-32"></div></div>
+            <div class="editorial-card p-6"><div class="ab-skeleton h-5 w-20 rounded-full"></div><div class="ab-skeleton mt-4 h-9 w-16"></div><div class="ab-skeleton mt-3 h-3.5 w-36"></div></div>
+          </div>
+
+          <div class="editorial-card flex flex-wrap gap-2 p-2">
+            <div class="ab-skeleton h-9 w-36 rounded-xl"></div>
+            <div class="ab-skeleton h-9 w-44 rounded-xl"></div>
+            <div class="ab-skeleton h-9 w-28 rounded-xl"></div>
+            <div class="ab-skeleton h-9 w-40 rounded-xl"></div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-6 lg:grid-cols-12">
+            <div class="editorial-card flex flex-col gap-3.5 p-7 lg:col-span-5">
+              <div class="ab-skeleton h-6 w-32"></div>
+              <div class="ab-skeleton mt-2 h-11 w-full"></div>
+              <div class="ab-skeleton h-11 w-full"></div>
+              <div class="ab-skeleton h-24 w-full"></div>
+              <div class="ab-skeleton h-10 w-32 rounded-full"></div>
+            </div>
+            <div class="editorial-card flex flex-col gap-4 p-7 lg:col-span-7">
+              <div class="ab-skeleton h-6 w-44"></div>
+              <div class="ab-skeleton h-16 w-full"></div>
+              <div class="ab-skeleton h-16 w-full"></div>
+              <div class="ab-skeleton h-16 w-full"></div>
+            </div>
+          </div>
+        </div>
+
         <!-- Aviso de acesso restrito -->
         <div id="admin-denied" hidden class="editorial-card mx-auto hidden max-w-lg p-10 text-center">
           <span class="inline-flex rounded-full bg-aura-rose px-3 py-1 text-[11.5px] font-semibold tracking-[0.04em] text-[#9f1239] uppercase">Acesso restrito</span>
@@ -25,7 +67,7 @@
           <h1 class="mt-4 text-[24px] font-medium tracking-[-0.03em] text-ink contrast:text-hc-ink">Não foi possível conectar ao servidor</h1>
           <p id="admin-error-msg" class="mt-2.5 text-[14.5px] text-sub contrast:text-hc-sub">Ocorreu um erro técnico ao verificar suas permissões.</p>
           <div class="mt-7">
-            <button id="btn-retry-admin" type="button" class="cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Tentar novamente</button>
+            <button id="btn-retry-admin" type="button" class="btn-pill-primary cursor-pointer rounded-full bg-ink px-6 py-2.5 text-[13.5px] font-medium text-white contrast:bg-hc-ink contrast:text-hc-canvas">Tentar novamente</button>
           </div>
         </div>
 
@@ -37,50 +79,50 @@
               <h1 class="mt-3 text-[clamp(30px,3.6vw,46px)] leading-[1.06] font-medium tracking-[-0.035em] text-ink contrast:text-hc-ink">Gestão Acadêmica ABCode</h1>
               <p id="panel-subtitle" class="mt-1.5 text-[15px] text-sub contrast:text-hc-sub">Gerencie trilhas, aulas, materiais complementares, professores e permissões da plataforma.</p>
             </div>
-            <a href="/dashboard" class="inline-flex items-center rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-medium text-ink transition-colors hover:border-ink contrast:border-hc-line contrast:bg-hc-surface contrast:text-hc-ink">
-              Ver Dashboard do Aluno →
+            <a href="/dashboard" class="btn-tactile inline-flex items-center gap-1.5 rounded-full border border-line bg-surface px-4 py-2 text-[13px] font-medium text-ink hover:border-ink contrast:border-hc-line contrast:bg-hc-surface contrast:text-hc-ink">
+              Ver Dashboard do Aluno <span class="motion-arrow" aria-hidden="true">→</span>
             </a>
           </div>
 
           <!-- KPIs de Resumo -->
           <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            <div class="editorial-card p-6">
+            <div data-reveal data-reveal-index="0" class="editorial-card editorial-card-lift p-6">
               <span class="rounded-full bg-aura-sky/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Cursos</span>
               <div id="kpi-courses-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
               <p id="kpi-courses-detail" class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">0 publicados · 0 ocultos</p>
             </div>
-            <div class="editorial-card p-6">
+            <div data-reveal data-reveal-index="1" class="editorial-card editorial-card-lift p-6">
               <span class="rounded-full bg-aura-yellow/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Aulas</span>
               <div id="kpi-lessons-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
               <p id="kpi-lessons-detail" class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">Aulas cadastradas</p>
             </div>
-            <div data-admin-only class="editorial-card p-6">
+            <div data-admin-only data-reveal data-reveal-index="2" class="editorial-card editorial-card-lift p-6">
               <span class="rounded-full bg-aura-lilac/90 px-2.5 py-0.5 text-[11px] font-semibold text-ink uppercase">Professores</span>
               <div id="kpi-instructors-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
               <p class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">Professores ativos</p>
             </div>
-            <div data-admin-only class="editorial-card p-6">
+            <div data-admin-only data-reveal data-reveal-index="3" class="editorial-card editorial-card-lift p-6">
               <span class="rounded-full bg-aura-mint/90 px-2.5 py-0.5 text-[11px] font-semibold text-[#166534] uppercase">Alunos</span>
               <div id="kpi-students-total" class="mt-3 text-[36px] leading-none font-semibold tracking-[-0.04em] text-ink contrast:text-hc-ink">0</div>
               <p class="mt-2 text-[12.5px] text-sub contrast:text-hc-sub">Alunos matriculados</p>
             </div>
           </div>
 
-          <!-- Toast de status -->
-          <div id="admin-toast" role="status" class="hidden rounded-2xl px-5 py-3 text-[13.5px] font-medium"></div>
+          <!-- Toast de status legado mantido apenas oculto; feedbacks usam Toast flutuante animado -->
+          <div id="admin-toast" role="status" aria-live="polite" class="hidden rounded-2xl px-5 py-3 text-[13.5px] font-medium"></div>
 
           <!-- Barra de Abas -->
           <div role="tablist" aria-label="Seções do painel de gestão" class="flex flex-wrap items-center gap-2 rounded-2xl border border-line bg-surface p-2 contrast:border-hc-line contrast:bg-hc-surface">
-            <button type="button" role="tab" data-tab-btn="courses" aria-selected="true" class="cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white transition-colors contrast:bg-hc-ink contrast:text-hc-canvas">
+            <button type="button" role="tab" data-tab-btn="courses" aria-selected="true" class="btn-tactile cursor-pointer rounded-xl bg-ink px-4 py-2 text-[13.5px] font-medium text-white shadow-[0_2px_8px_rgba(17,17,17,0.1)] contrast:bg-hc-ink contrast:text-hc-canvas contrast:shadow-none">
               1. Gestão de Cursos
             </button>
-            <button type="button" role="tab" data-tab-btn="lessons" aria-selected="false" class="cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub">
+            <button type="button" role="tab" data-tab-btn="lessons" aria-selected="false" class="btn-tactile cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink">
               2. Conteúdos, Aulas e Links
             </button>
-            <button type="button" role="tab" data-tab-btn="instructors" data-admin-only aria-selected="false" class="cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub">
+            <button type="button" role="tab" data-tab-btn="instructors" data-admin-only aria-selected="false" class="btn-tactile cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink">
               3. Professores
             </button>
-            <button type="button" role="tab" data-tab-btn="users" data-admin-only aria-selected="false" class="cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub transition-colors hover:text-ink contrast:text-hc-sub">
+            <button type="button" role="tab" data-tab-btn="users" data-admin-only aria-selected="false" class="btn-tactile cursor-pointer rounded-xl px-4 py-2 text-[13.5px] font-medium text-sub hover:bg-ink/5 hover:text-ink contrast:text-hc-sub contrast:hover:bg-hc-ink/10 contrast:hover:text-hc-ink">
               4. Usuários e Permissões
             </button>
           </div>
@@ -162,7 +204,7 @@
                 <div class="rounded-2xl border border-line bg-canvas p-4 contrast:border-hc-line contrast:bg-hc-canvas">
                   <div class="flex items-center justify-between gap-2">
                     <span class="text-[13px] font-semibold text-ink contrast:text-hc-ink">Links e materiais complementares</span>
-                    <button id="btn-add-resource" type="button" class="dafi-pill-aura cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink">
+                    <button id="btn-add-resource" type="button" class="dafi-pill-aura btn-tactile cursor-pointer rounded-full px-3 py-1 text-[12px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:text-hc-ink">
                       + Adicionar Link
                     </button>
                   </div>
@@ -236,7 +278,7 @@
                   <option value="instructor">Professor</option>
                   <option value="admin">Administrador</option>
                 </select>
-                <button type="submit" class="cursor-pointer rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-white md:col-span-1 contrast:bg-hc-ink contrast:text-hc-canvas">
+                <button type="submit" class="btn-pill-primary cursor-pointer rounded-full bg-ink px-5 py-2.5 text-[13.5px] font-medium text-white md:col-span-1 contrast:bg-hc-ink contrast:text-hc-canvas">
                   Criar
                 </button>
               </form>

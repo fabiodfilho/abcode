@@ -1,6 +1,7 @@
 import { initAccessibility } from '../features/accessibility.js';
 import { initFooter } from '../features/footer.js';
 import { initHeaderAuth } from '../features/header-auth.js';
+import { initMotion, prefersReducedMotion, revealWithin, setButtonLoading } from '../features/motion.js';
 import { api } from '../services/api.js';
 
 const ALLOWED_THEMES = new Set([
@@ -20,7 +21,9 @@ document.addEventListener('DOMContentLoaded', async () => {
   initAccessibility();
   initFooter();
   initHeaderAuth();
+  initMotion();
 
+  const skeletonEl = document.getElementById('dashboard-skeleton');
   const guestEl = document.getElementById('dashboard-guest');
   const errorEl = document.getElementById('dashboard-error');
   const errorMsgEl = document.getElementById('dashboard-error-msg');
@@ -28,7 +31,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const retryBtn = document.getElementById('btn-retry-dashboard');
 
   function showOnly(target) {
-    [guestEl, errorEl, contentEl].forEach((el) => {
+    [skeletonEl, guestEl, errorEl, contentEl].forEach((el) => {
       if (!el) return;
       const isTarget = el === target;
       el.hidden = !isTarget;
@@ -39,12 +42,17 @@ document.addEventListener('DOMContentLoaded', async () => {
     } else {
       contentEl?.classList.remove('flex');
     }
+    if (target === skeletonEl) {
+      skeletonEl.classList.add('flex');
+    } else {
+      skeletonEl?.classList.remove('flex');
+    }
   }
 
   async function loadDashboard() {
+    showOnly(skeletonEl);
     try {
       const data = await api.progress.get();
-      showOnly(contentEl);
 
       document.getElementById('dash-greeting').textContent = `Olá, ${data.user.name}!`;
       document.getElementById('kpi-xp').textContent = `${data.summary.xp} XP`;
@@ -54,7 +62,10 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       if (data.user.role === 'admin' || data.user.role === 'instructor') {
         const adminLink = document.getElementById('dash-admin-link');
-        adminLink.textContent = data.user.role === 'admin' ? 'Abrir Painel Admin →' : 'Abrir Painel do Professor →';
+        const adminLabel = document.getElementById('dash-admin-label');
+        if (adminLabel) {
+          adminLabel.textContent = data.user.role === 'admin' ? 'Abrir Painel Admin' : 'Abrir Painel do Professor';
+        }
         adminLink.hidden = false;
         adminLink.classList.remove('hidden');
         adminLink.classList.add('inline-flex');
@@ -79,18 +90,27 @@ document.addEventListener('DOMContentLoaded', async () => {
       const grid = document.getElementById('dash-courses-grid');
       grid.textContent = '';
 
-      for (const course of data.courses) {
+      const reduced = prefersReducedMotion();
+      const pendingBars = [];
+
+      data.courses.forEach((course, idx) => {
         const card = document.createElement('a');
         card.href = course.next_lesson_id
           ? `/aula?curso=${encodeURIComponent(course.slug)}&aula=${course.next_lesson_id}`
           : `/aula?curso=${encodeURIComponent(course.slug)}`;
-        card.className = 'editorial-card group flex flex-col overflow-hidden p-3 hover:-translate-y-1';
+        card.setAttribute('data-reveal', '');
+        card.setAttribute('data-reveal-index', String(idx));
+        card.className = 'editorial-card editorial-card-lift group flex flex-col overflow-hidden p-3';
 
         const cover = document.createElement('div');
-        cover.className = `${safeThemeClass(course.theme_color)} flex h-32 flex-col justify-between rounded-[15px] p-4 text-white`;
+        cover.className = 'mesh-cover-wrap flex h-32 flex-col justify-between rounded-[15px] p-4 text-white';
+
+        const coverBg = document.createElement('div');
+        coverBg.className = `mesh-cover-bg ${safeThemeClass(course.theme_color)}`;
+        coverBg.setAttribute('aria-hidden', 'true');
 
         const topRow = document.createElement('div');
-        topRow.className = 'flex items-center justify-between text-[11px] font-semibold';
+        topRow.className = 'mesh-cover-content flex items-center justify-between text-[11px] font-semibold';
         const levelPill = document.createElement('span');
         levelPill.className = 'rounded-full bg-white/25 px-2.5 py-0.5 uppercase backdrop-blur-md';
         levelPill.textContent = course.level;
@@ -100,10 +120,10 @@ document.addEventListener('DOMContentLoaded', async () => {
         topRow.append(levelPill, pctPill);
 
         const title = document.createElement('h3');
-        title.className = 'text-[22px] font-semibold tracking-[-0.02em]';
+        title.className = 'mesh-cover-content text-[22px] font-semibold tracking-[-0.02em]';
         title.textContent = course.title;
 
-        cover.append(topRow, title);
+        cover.append(coverBg, topRow, title);
 
         const body = document.createElement('div');
         body.className = 'px-2.5 pt-4 pb-2';
@@ -115,18 +135,37 @@ document.addEventListener('DOMContentLoaded', async () => {
         const barTrack = document.createElement('div');
         barTrack.className = 'mt-2.5 h-2 w-full overflow-hidden rounded-full bg-line contrast:bg-hc-line';
         const barFill = document.createElement('div');
-        barFill.className = 'h-full rounded-full bg-linear-to-r from-[#22c55e] via-[#84cc16] to-[#38bdf8]';
-        barFill.style.width = `${course.percent}%`;
+        barFill.className = 'ab-progress-bar h-full rounded-full bg-linear-to-r from-[#22c55e] via-[#84cc16] to-[#38bdf8]';
+        barFill.style.width = reduced ? `${course.percent}%` : '0%';
+        pendingBars.push({ el: barFill, target: `${course.percent}%` });
         barTrack.append(barFill);
 
         const cta = document.createElement('span');
         cta.className =
-          'mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink transition-transform group-hover:translate-x-1 contrast:text-hc-ink';
-        cta.textContent = course.completed_lessons > 0 ? 'Continuar trilha →' : 'Iniciar trilha →';
+          'mt-4 inline-flex items-center gap-1 text-[13px] font-medium text-ink contrast:text-hc-ink';
+        cta.append(document.createTextNode(course.completed_lessons > 0 ? 'Continuar trilha ' : 'Iniciar trilha '));
+        const arrow = document.createElement('span');
+        arrow.className = 'motion-arrow';
+        arrow.setAttribute('aria-hidden', 'true');
+        arrow.textContent = '→';
+        cta.append(arrow);
 
         body.append(meta, barTrack, cta);
         card.append(cover, body);
         grid.append(card);
+      });
+
+      showOnly(contentEl);
+      revealWithin(contentEl);
+
+      if (!reduced && pendingBars.length > 0) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => {
+            pendingBars.forEach(({ el, target }) => {
+              el.style.width = target;
+            });
+          });
+        });
       }
     } catch (err) {
       if (err?.status === 401 || err?.status === 403) {
@@ -140,6 +179,13 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
-  retryBtn?.addEventListener('click', loadDashboard);
+  retryBtn?.addEventListener('click', async () => {
+    setButtonLoading(retryBtn, true, 'Carregando...');
+    try {
+      await loadDashboard();
+    } finally {
+      setButtonLoading(retryBtn, false);
+    }
+  });
   await loadDashboard();
 });

@@ -7,8 +7,32 @@
   content="default-src 'self'; script-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://vlibras.gov.br; font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br; img-src 'self' data: blob: https://images.higgs.ai https://vlibras.gov.br; media-src 'self' blob: https:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://vlibras.gov.br; connect-src 'self' ws: wss: https://images.higgs.ai https://vlibras.gov.br https://*.vlibras.gov.br; worker-src 'self' blob:; form-action 'self' https://formsubmit.co; base-uri 'self'; object-src 'none'"
 />
 <title>{{title}}</title>
-<link rel="icon" type="image/svg+xml" href="/images/logo-main.svg" />
+<link rel="icon" href="/images/abc-favicon.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" />
+<script>
+  (function () {
+    try {
+      var root = document.documentElement;
+      if (localStorage.getItem('isLightTheme') === 'true') {
+        root.classList.add('light-theme', 'high-contrast');
+        root.style.backgroundColor = '#0d0d0d';
+        root.style.colorScheme = 'dark';
+      }
+      if (localStorage.getItem('abcode:dyslexia') === 'true') {
+        root.classList.add('dyslexia-font');
+      }
+      var ratio = parseFloat(localStorage.getItem('abcode:fontRatio') || '1');
+      if (isFinite(ratio) && ratio >= 0.7 && ratio <= 1.6 && ratio !== 1) {
+        root.dataset.fontScale = String(ratio);
+      }
+      if (sessionStorage.getItem('abcode:nav-transition') === '1') {
+        root.classList.add('ab-nav-arriving');
+      }
+    } catch (_e) {
+      /* storage indisponível */
+    }
+  })();
+</script>
 <link rel="stylesheet" href="/src/styles/main.css" />

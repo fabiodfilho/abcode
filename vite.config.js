@@ -7,25 +7,30 @@ import { collectPages } from './tools/vite/pages.js';
 const rootDir = fileURLToPath(new URL('.', import.meta.url));
 const clientDir = fileURLToPath(new URL('./client', import.meta.url));
 
-/** Permite acessar /aula, /dashboard e /admin sem .html também no vite dev. */
+/** Permite acessar /como-funciona, /aula, /dashboard e /admin sem .html também no vite dev/preview. */
 function cleanRoutesPlugin() {
   const routes = new Map([
+    ['/como-funciona', '/how-it-works.html'],
     ['/aula', '/aula.html'],
     ['/dashboard', '/dashboard.html'],
     ['/admin', '/admin.html'],
   ]);
+  const rewrite = (req, _res, next) => {
+    if (req.url) {
+      const [pathname, query = ''] = req.url.split('?');
+      if (routes.has(pathname)) {
+        req.url = `${routes.get(pathname)}${query ? `?${query}` : ''}`;
+      }
+    }
+    next();
+  };
   return {
     name: 'abcode:clean-routes',
     configureServer(server) {
-      server.middlewares.use((req, _res, next) => {
-        if (req.url) {
-          const [pathname, query = ''] = req.url.split('?');
-          if (routes.has(pathname)) {
-            req.url = `${routes.get(pathname)}${query ? `?${query}` : ''}`;
-          }
-        }
-        next();
-      });
+      server.middlewares.use(rewrite);
+    },
+    configurePreviewServer(server) {
+      server.middlewares.use(rewrite);
     },
   };
 }
