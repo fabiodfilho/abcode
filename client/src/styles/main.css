@@ -6,15 +6,15 @@
 @theme {
   --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
 
-  /* Paleta editorial quente (Kindred × Dafi) */
+  /* Paleta editorial quente (Kindred × Dafi) — contraste auditado >= 4.5:1 AA */
   --color-canvas: #f7f6f2;
   --color-surface: #ffffff;
   --color-ink: #111111;
   --color-ink-dot: #0d0d0d;
   --color-ink-nav: #3a3a3a;
-  --color-mute: #8c8a84;
-  --color-sub: #6b6963;
-  --color-logo: #7d7a74;
+  --color-mute: #5c5a54;
+  --color-sub: #575550;
+  --color-logo: #63605a;
   --color-line: #e7e4dc;
 
   /* Acentos vivos e pastéis luminosos (estilo Dafi) */
@@ -115,12 +115,40 @@
     color: var(--color-hc-ink);
   }
 
-  /* Modo leitura amigável para dislexia (ativado pela barra de acessibilidade). */
+  /* Modo Leitura Estruturada (WCAG 1.4.12): espaçamento ampliado, sem itálicos e largura de leitura controlada. */
+  html.structured-reading body,
   html.dyslexia-font body,
+  body.structured-reading,
   body.dyslexia-font {
-    letter-spacing: 0.045em;
-    word-spacing: 0.14em;
-    line-height: 1.75;
+    letter-spacing: 0.12em;
+    word-spacing: 0.16em;
+    line-height: 1.68;
+  }
+
+  :is(.structured-reading, .dyslexia-font) :where(p, li) {
+    max-width: 70ch;
+  }
+
+  :is(.structured-reading, .dyslexia-font) p {
+    margin-bottom: 1.4em;
+  }
+
+  :is(.structured-reading, .dyslexia-font) :where(em, i, blockquote) {
+    font-style: normal;
+  }
+
+  html.font-opendyslexic body,
+  body.font-opendyslexic {
+    font-family: 'OpenDyslexic', 'Atkinson Hyperlegible', 'Verdana', 'Inter', system-ui, sans-serif;
+  }
+
+  /* Escuro Confortável (tema intermediário entre Claro Editorial e Alto Contraste AAA) */
+  html.comfort-dark,
+  html.comfort-dark body,
+  body.comfort-dark {
+    background-color: #16161a;
+    color: #f4f4f5;
+    color-scheme: dark;
   }
 
   /* Anel de foco nítido e consistente (WCAG AAA) para teclado. */
@@ -1614,9 +1642,477 @@ main.ab-page-entering > :not(#header):not([data-a11y-bar]):not(.skip-link) {
   .a11y-btn:active,
   .ab-back-to-top:hover,
   .ab-back-to-top:active,
+  .ab-s-node-btn:hover,
+  .ab-s-node-btn:active,
+  .ab-quiz-option:hover,
   .editorial-card-lift:hover,
   .group:hover .mesh-cover-bg,
   .group:focus-visible .mesh-cover-bg {
     transform: none !important;
   }
+}
+
+/* ==========================================================================
+   4. Tema Escuro Confortável, Régua de Leitura, VLibras Seguro e Preferências OS
+   ========================================================================== */
+.ab-reading-ruler {
+  position: fixed;
+  left: 0;
+  right: 0;
+  top: 40vh;
+  height: 2.6rem;
+  pointer-events: none;
+  z-index: 35;
+  background-color: rgba(254, 240, 138, 0.24);
+  border-top: 1.5px solid rgba(17, 17, 17, 0.25);
+  border-bottom: 1.5px solid rgba(17, 17, 17, 0.25);
+}
+
+:is(.high-contrast, .light-theme, .comfort-dark) .ab-reading-ruler {
+  background-color: rgba(255, 230, 0, 0.16);
+  border-color: rgba(255, 230, 0, 0.55);
+}
+
+/* VLibras posicionado de forma segura sem cobrir foco de teclado nem o editor CodeMirror (WCAG 2.4.11) */
+[vw].enabled {
+  z-index: 38 !important;
+}
+
+.cm-editor {
+  min-height: 180px;
+  max-width: 100%;
+}
+
+/* Tema Escuro Confortável (paleta auditada >= 7:1 sem agressividade visual) */
+.comfort-dark .aura-backdrop,
+.comfort-dark.aura-backdrop,
+.comfort-dark .hero-aura,
+.comfort-dark.hero-aura {
+  background-color: #16161a;
+  background-image:
+    radial-gradient(55% 50% at 10% 10%, rgba(125, 211, 252, 0.1), transparent 65%),
+    radial-gradient(50% 50% at 90% 15%, rgba(196, 181, 253, 0.1), transparent 65%);
+}
+
+.comfort-dark .editorial-card {
+  background-color: #1f1f25;
+  border-color: #34343f;
+  color: #f4f4f5;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.28);
+}
+
+.comfort-dark .bg-canvas {
+  background-color: #18181d;
+}
+
+.comfort-dark .bg-surface {
+  background-color: #1f1f25;
+}
+
+.comfort-dark .text-ink,
+.comfort-dark .text-ink-nav {
+  color: #f4f4f5;
+}
+
+.comfort-dark .text-sub,
+.comfort-dark .text-mute {
+  color: #c4c4cc;
+}
+
+.comfort-dark .border-line {
+  border-color: #34343f;
+}
+
+.comfort-dark .editorial-input {
+  background-color: #141418;
+  border-color: #3f3f4c;
+  color: #f4f4f5;
+}
+
+.comfort-dark .editorial-input::placeholder {
+  color: #a1a1aa;
+}
+
+.comfort-dark .a11y-dock {
+  background-color: rgba(28, 28, 34, 0.96);
+  border-color: #3f3f4c;
+}
+
+.comfort-dark .a11y-btn {
+  color: #f4f4f5;
+}
+
+.comfort-dark .a11y-btn[aria-pressed='true'],
+.comfort-dark .a11y-btn.is-active {
+  background-color: #e4e4e7;
+  color: #111111;
+}
+
+.comfort-dark .cta-glow > a,
+.comfort-dark .cta-glow > button,
+.comfort-dark .btn-pill-primary {
+  background-color: #f4f4f5;
+  color: #111111;
+}
+
+.comfort-dark [class*='bg-aura-'] {
+  color: #111111;
+}
+
+.comfort-dark :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+  outline: 2.5px solid #93c5fd;
+  outline-offset: 2px;
+}
+
+/* Respeito automático a prefers-contrast: more e forced-colors (Windows High Contrast) */
+@media (prefers-contrast: more) {
+  :where(a, button, input, select, textarea, [tabindex]):focus-visible {
+    outline-width: 3px;
+  }
+
+  .editorial-card {
+    border-width: 1.5px;
+    border-color: currentColor;
+  }
+}
+
+@media (forced-colors: active) {
+  .a11y-btn[aria-pressed='true'],
+  .a11y-btn.is-active,
+  .cta-glow > a,
+  .cta-glow > button,
+  .btn-pill-primary {
+    forced-color-adjust: none;
+    background-color: Highlight;
+    color: HighlightText;
+    border: 2px solid ButtonText;
+  }
+}
+
+/* ==========================================================================
+   5. Mapa Visual de Aprendizagem por Semanas (Trilha em S) e Quiz Visual
+   ========================================================================== */
+.ab-week-stage-sky {
+  background-color: #f4f9fd;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(60% 60% at 10% 15%, rgba(186, 230, 253, 0.55), transparent 70%),
+    radial-gradient(50% 60% at 92% 85%, rgba(233, 213, 255, 0.42), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+.ab-week-stage-yellow {
+  background-color: #fbf8ef;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(58% 60% at 12% 15%, rgba(254, 240, 138, 0.52), transparent 70%),
+    radial-gradient(52% 60% at 90% 88%, rgba(254, 215, 170, 0.45), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+.ab-week-stage-lilac {
+  background-color: #f8f5fd;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(58% 60% at 10% 18%, rgba(233, 213, 255, 0.56), transparent 70%),
+    radial-gradient(52% 60% at 90% 85%, rgba(186, 230, 253, 0.44), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+.ab-week-stage-mint {
+  background-color: #f3faf5;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(58% 60% at 12% 16%, rgba(187, 247, 208, 0.55), transparent 70%),
+    radial-gradient(52% 60% at 88% 85%, rgba(186, 230, 253, 0.45), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+.ab-week-stage-peach {
+  background-color: #fdf6f1;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(58% 60% at 12% 16%, rgba(254, 215, 170, 0.56), transparent 70%),
+    radial-gradient(52% 60% at 88% 85%, rgba(254, 205, 211, 0.42), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+.ab-week-stage-rose {
+  background-color: #fdf4f6;
+  background-image:
+    radial-gradient(rgba(17, 17, 17, 0.05) 1px, transparent 1px),
+    radial-gradient(58% 60% at 12% 16%, rgba(254, 205, 211, 0.55), transparent 70%),
+    radial-gradient(52% 60% at 88% 85%, rgba(233, 213, 255, 0.42), transparent 70%);
+  background-size: 16px 16px, 100% 100%, 100% 100%;
+}
+
+.ab-week-banner.ab-week-accent-sky {
+  background: linear-gradient(125deg, #bae6fd 0%, #e9d5ff 100%);
+}
+.ab-week-banner.ab-week-accent-yellow {
+  background: linear-gradient(125deg, #fef08a 0%, #fed7aa 100%);
+}
+.ab-week-banner.ab-week-accent-lilac {
+  background: linear-gradient(125deg, #e9d5ff 0%, #bae6fd 100%);
+}
+.ab-week-banner.ab-week-accent-mint {
+  background: linear-gradient(125deg, #bbf7d0 0%, #bae6fd 100%);
+}
+.ab-week-banner.ab-week-accent-peach {
+  background: linear-gradient(125deg, #fed7aa 0%, #fecdd3 100%);
+}
+.ab-week-banner.ab-week-accent-rose {
+  background: linear-gradient(125deg, #fecdd3 0%, #e9d5ff 100%);
+}
+
+/* Trilha sinuosa em S com conectores curvos */
+.ab-s-trail-row {
+  position: relative;
+}
+
+.ab-s-trail-line {
+  position: absolute;
+  left: 11%;
+  right: 11%;
+  top: 52px;
+  height: 8px;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 2px 10px rgba(17, 17, 17, 0.08);
+  z-index: 0;
+}
+
+.ab-s-trail-row:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  right: 7%;
+  top: 52px;
+  width: 48px;
+  height: calc(100% + 2.1rem);
+  border-top: 8px solid rgba(255, 255, 255, 0.92);
+  border-right: 8px solid rgba(255, 255, 255, 0.92);
+  border-bottom: 8px solid rgba(255, 255, 255, 0.92);
+  border-radius: 0 42px 42px 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.ab-s-trail-row-rev:not(:last-child)::after {
+  right: auto;
+  left: 7%;
+  border-right: none;
+  border-left: 8px solid rgba(255, 255, 255, 0.92);
+  border-radius: 42px 0 0 42px;
+}
+
+.ab-s-trail-nodes {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-around;
+  gap: 1.5rem 1rem;
+}
+
+.ab-s-node-btn {
+  position: relative;
+  margin-top: 6px;
+  display: inline-flex;
+  height: 76px;
+  width: 76px;
+  cursor: pointer;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background-color: #ffffff;
+  color: #7c3aed;
+  box-shadow: 0 8px 22px rgba(17, 17, 17, 0.11);
+  transition:
+    transform var(--duration-fast) var(--ease-editorial),
+    box-shadow var(--duration-fast) var(--ease-editorial);
+}
+
+.ab-s-node-btn:hover {
+  transform: translateY(-4px) scale(1.05);
+  box-shadow: 0 14px 28px rgba(17, 17, 17, 0.16);
+}
+
+.ab-s-node-btn:active {
+  transform: translateY(0) scale(0.96);
+}
+
+.ab-s-node-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.ab-s-node-disc {
+  display: inline-flex;
+  height: 54px;
+  width: 54px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: linear-gradient(135deg, #111111 0%, #312e81 100%);
+  color: #ffffff;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.ab-s-node-story .ab-s-node-disc {
+  background: linear-gradient(135deg, #7c3aed 0%, #4f46e5 100%);
+}
+
+.ab-s-node-quiz .ab-s-node-disc {
+  background: linear-gradient(135deg, #f59e0b 0%, #eab308 100%);
+  color: #111111;
+}
+
+.ab-s-node-btn.is-done .ab-s-node-disc {
+  background: linear-gradient(135deg, #15803d 0%, #22c55e 100%);
+  color: #ffffff;
+}
+
+.ab-s-node-btn.is-locked .ab-s-node-disc {
+  background: #e7e4dc;
+  color: #575550;
+}
+
+.ab-s-node-btn.is-active {
+  box-shadow:
+    0 0 0 4px rgba(124, 58, 237, 0.28),
+    0 12px 26px rgba(124, 58, 237, 0.22);
+}
+
+.ab-s-node-subbadge {
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background-color: #111111;
+  color: #ffffff;
+  padding: 1px 8px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+@media (max-width: 640px) {
+  .ab-s-trail-line,
+  .ab-s-trail-row::after {
+    display: none;
+  }
+}
+
+/* Opções visuais do Quiz Avaliativo (formas geométricas + cores acessíveis) */
+.ab-quiz-option {
+  border-color: var(--color-line);
+  background-color: var(--color-surface);
+}
+
+.ab-quiz-option:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: #111111;
+  box-shadow: 0 8px 20px rgba(17, 17, 17, 0.08);
+}
+
+.ab-quiz-shape-a {
+  background-color: #be123c;
+}
+.ab-quiz-shape-b {
+  background-color: #4f46e5;
+}
+.ab-quiz-shape-c {
+  background-color: #047857;
+}
+.ab-quiz-shape-d {
+  background-color: #b45309;
+}
+
+.ab-quiz-opt-correct {
+  border-color: #15803d !important;
+  background-color: rgba(187, 247, 208, 0.65) !important;
+  color: #14532d !important;
+}
+
+.ab-quiz-opt-wrong {
+  border-color: #be123c !important;
+  background-color: rgba(254, 205, 211, 0.72) !important;
+  color: #881337 !important;
+}
+
+/* Compatibilidade Escuro Confortável & Alto Contraste AAA para Mapa e Quiz */
+.comfort-dark .ab-week-section {
+  background-color: #1b1b22;
+  background-image: none;
+  border-color: #34343f;
+}
+
+.comfort-dark .ab-s-trail-line,
+.comfort-dark .ab-s-trail-row::after {
+  background-color: #34343f;
+  border-color: #34343f;
+}
+
+.comfort-dark .ab-s-node-btn {
+  background-color: #262630;
+  color: #c4b5fd;
+}
+
+.comfort-dark .ab-quiz-option {
+  background-color: #1f1f25;
+  border-color: #3f3f4c;
+  color: #f4f4f5;
+}
+
+:is(.high-contrast, .light-theme) .ab-week-section {
+  background-color: #0d0d0d;
+  background-image: none;
+  border-color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .ab-week-banner {
+  background: #161616;
+  border-bottom: 1.5px solid #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .ab-week-banner h2,
+:is(.high-contrast, .light-theme) .ab-week-banner p {
+  color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .ab-s-trail-line {
+  background-color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .ab-s-trail-row::after {
+  border-color: #ffffff;
+}
+
+:is(.high-contrast, .light-theme) .ab-s-node-btn {
+  background-color: #000000;
+  border: 2px solid #ffffff;
+  color: var(--color-hc-focus);
+  box-shadow: none;
+}
+
+:is(.high-contrast, .light-theme) .ab-s-node-disc {
+  background: #ffffff;
+  color: #000000;
+}
+
+:is(.high-contrast, .light-theme) .ab-s-node-subbadge {
+  background-color: var(--color-hc-focus);
+  color: #000000;
+}
+
+:is(.high-contrast, .light-theme) .ab-quiz-opt-correct,
+:is(.high-contrast, .light-theme) .ab-quiz-opt-wrong {
+  background-color: #161616 !important;
+  color: #ffffff !important;
+  border: 2px solid var(--color-hc-focus) !important;
 }

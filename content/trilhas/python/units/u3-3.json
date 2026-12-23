@@ -1,0 +1,148 @@
+{
+  "id": "py-m3-u33",
+  "unit_code": "U3.3",
+  "module_id": "m3",
+  "module_title": "Módulo 3 — Repetição Controlada (for e while)",
+  "module_order": 3,
+  "order": 13,
+  "slug": "u3-3-while-sentinelas",
+  "title": "Laço while, sentinelas e prevenção de laços infinitos",
+  "estimated_minutes": 40,
+  "active_ratio_note": "70% prática com condição de parada segura",
+  "competencies": ["logica_fluxo", "depuracao_testes"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai usar while com variável de controle atualizada ou valor sentinela, garantindo que todo laço tenha parada garantida.",
+  "spaced_warmup": [
+    {
+      "id": "w-m3-3",
+      "prompt": "Revisão de U3.2: onde deve ficar `total = 0` em um acumulador?",
+      "options": [
+        { "id": "a", "label": "Antes do laço for", "correct": true },
+        { "id": "b", "label": "Dentro do laço for", "correct": false },
+        { "id": "c", "label": "Depois do return", "correct": false }
+      ],
+      "feedback": "Inicializar antes do laço garante que a soma acumule todas as voltas."
+    }
+  ],
+  "context_pbl": "Um caixa precisa somar itens digitados até que o operador informe o valor sentinela 0 (ou \"sair\"). Não sabemos de antemão quantos itens serão passados.",
+  "narrative_bito": "Se um while esquecer de atualizar a variável de controle, ele vira um laço infinito! Aqui no ABCode o navegador interrompe automaticamente após 3 segundos e avisa em português.",
+  "explanation": "O laço `while` (*enquanto*) repete um bloco **enquanto a condição continuar `True`**.\n\n**Checklist anti-laço-infinito (3 itens obrigatórios):**\n1. A variável da condição precisa existir **antes** do `while`.\n2. A condição precisa poder se tornar `False`.\n3. Dentro do bloco, algo precisa **aproximar o programa da parada** (como `indice += 1` ou ler o próximo item até achar a sentinela).",
+  "notional_machine": "Guarda na Porta: antes de cada nova volta, o `while` testa a condição novamente. Só sai quando o teste der `False` ou encontrar `break`.",
+  "micro_video": {
+    "title": "While seguro e valor sentinela (4 min)",
+    "url": "",
+    "duration_seconds": 250,
+    "status": "Microvídeo em produção — o runtime protege automaticamente contra laços infinitos.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Anatomia de um while seguro." },
+      { "time": "02:15", "text": "Usando valor sentinela para parar no momento certo." }
+    ]
+  },
+  "glossary_terms": ["while", "sentinela", "booleano", "indentacao"],
+  "worked_example": {
+    "title": "Somando valores até encontrar a sentinela 0",
+    "code": "# Submeta 1: Definir lista simulando entradas e iniciar controle\nentradas = [12, 8, 0, 50]\ntotal = 0\nindice = 0\n\n# Submeta 2: Repetir enquanto houver itens e não achar 0\nwhile indice < len(entradas) and entradas[indice] != 0:\n    total += entradas[indice]\n    indice += 1\n\n# Submeta 3: Exibir o total (50 ficou depois do 0 e foi ignorado)\nprint(total)",
+    "trace_table": {
+      "caption": "Rastreamento do laço while com valor sentinela 0",
+      "rows": [
+        { "step": 1, "line": 7, "action": "indice=0 -> entradas[0]=12 != 0", "result": "True: soma 12", "state": "total=12, indice=1", "next": "Linha 7" },
+        { "step": 2, "line": 7, "action": "indice=1 -> entradas[1]=8 != 0", "result": "True: soma 8", "state": "total=20, indice=2", "next": "Linha 7" },
+        { "step": 3, "line": 7, "action": "indice=2 -> entradas[2]=0 != 0", "result": "False (sentinela!)", "state": "total=20, indice=2", "next": "Linha 12 (imprime 20)" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Quantas vezes o laço executa?\npassos = 3\nwhile passos > 0:\n    print(passos)\n    passos -= 1",
+      "options": [
+        { "id": "a", "label": "3 vezes (imprime 3, 2, 1 e para quando passos vira 0)", "correct": true },
+        { "id": "b", "label": "4 vezes (imprime 3, 2, 1, 0)", "correct": false },
+        { "id": "c", "label": "Infinitas vezes", "correct": false }
+      ],
+      "explanation": "Quando passos chega a 0, a condição 0 > 0 é False e o laço encerra."
+    },
+    "run": {
+      "starter_code": "passos = 3\nwhile passos > 0:\n    print(passos)\n    passos -= 1\nprint(\"Parou!\")\n",
+      "note": "Execute e observe a parada exata em passos == 0."
+    },
+    "investigate": {
+      "prompt": "O que aconteceria se removêssemos a linha `passos -= 1`?",
+      "options": [
+        { "id": "a", "label": "passos ficaria sempre igual a 3 e o while viraria um laço infinito", "correct": true },
+        { "id": "b", "label": "O Python diminuiria passos automaticamente", "correct": false },
+        { "id": "c", "label": "O laço rodaria apenas 1 vez", "correct": false }
+      ],
+      "explanation": "Sem alterar a variável de controle, a condição permanece True para sempre."
+    },
+    "modify": {
+      "prompt": "Implemente somar_ate_sentinela(valores) somando os números até encontrar 0 (ou o fim da lista).",
+      "starter_code": "def somar_ate_sentinela(valores):\n    total = 0\n    i = 0\n    while i < len(valores):\n        total += valores[i]\n        i += 1\n    return total\n",
+      "solution_code": "def somar_ate_sentinela(valores):\n    total = 0\n    i = 0\n    while i < len(valores) and valores[i] != 0:\n        total += valores[i]\n        i += 1\n    return total\n",
+      "tests": [
+        { "label": "Para no zero", "call": "somar_ate_sentinela([10, 5, 0, 100])", "expected": 15 },
+        { "label": "Zero logo no início (fronteira)", "call": "somar_ate_sentinela([0, 99])", "expected": 0 },
+        { "label": "Sem zero na lista", "call": "somar_ate_sentinela([4, 6])", "expected": 10 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte um while seguro que dobra o valor até atingir ou ultrapassar 20, contando quantas dobras foram necessárias.",
+    "blocks": [
+      { "id": "b1", "code": "valor = 2", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "dobras = 0", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "while valor < 20:", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "valor = valor * 2", "indent": 4, "correct_order": 3 },
+      { "id": "b5", "code": "dobras += 1", "indent": 4, "correct_order": 4 },
+      { "id": "d1", "code": "while valor > 20:", "indent": 0, "distractor": true, "feedback": "Como valor começa em 2, a condição valor > 20 já começa False e o laço nunca executa!" }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um desafio usando while e parada segura:",
+    "options": [
+      {
+        "id": "dobras_meta",
+        "title": "Opção A — Quantas Dobras até a Meta",
+        "description": "Implemente contar_dobras(inicial, meta) que dobra `inicial` (inicial *= 2) enquanto for menor que `meta` e retorna quantas dobras foram feitas (se inicial <= 0 ou inicial >= meta, retorne 0).",
+        "starter_code": "def contar_dobras(inicial, meta):\n    pass\n",
+        "solution_code": "def contar_dobras(inicial, meta):\n    if inicial <= 0:\n        return 0\n    valor = inicial\n    passos = 0\n    while valor < meta:\n        valor *= 2\n        passos += 1\n    return passos\n",
+        "tests": [
+          { "label": "De 2 até 16 (3 dobras)", "call": "contar_dobras(2, 16)", "expected": 3, "visible": true },
+          { "label": "De 1 até 10 (4 dobras -> 16)", "call": "contar_dobras(1, 10)", "expected": 4, "visible": true },
+          { "label": "Já atingiu a meta (fronteira)", "call": "contar_dobras(20, 20)", "expected": 0, "visible": true },
+          { "label": "Valor zero seguro contra loop infinito", "call": "contar_dobras(0, 10)", "expected": 0, "visible": true },
+          { "label": "Teste adicional", "call": "contar_dobras(5, 40)", "expected": 3, "visible": false }
+        ]
+      },
+      {
+        "id": "comandos_sair",
+        "title": "Opção B — Leitor de Comandos até \"sair\"",
+        "description": "Implemente contar_comandos_validos(comandos) que percorre a lista com while e conta quantos comandos existem antes de encontrar \"sair\".",
+        "starter_code": "def contar_comandos_validos(comandos):\n    pass\n",
+        "solution_code": "def contar_comandos_validos(comandos):\n    i = 0\n    while i < len(comandos) and comandos[i] != \"sair\":\n        i += 1\n    return i\n",
+        "tests": [
+          { "label": "Encontra sair no meio", "call": "contar_comandos_validos(['abrir', 'salvar', 'sair', 'extra'])", "expected": 2, "visible": true },
+          { "label": "Sair logo no início (fronteira)", "call": "contar_comandos_validos(['sair', 'abrir'])", "expected": 0, "visible": true },
+          { "label": "Lista sem sair", "call": "contar_comandos_validos(['a', 'b', 'c'])", "expected": 3, "visible": true },
+          { "label": "Lista vazia (fronteira)", "call": "contar_comandos_validos([])", "expected": 0, "visible": true },
+          { "label": "Teste adicional", "call": "contar_comandos_validos(['ajuda', 'sair'])", "expected": 1, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Na Opção A, proteja inicial <= 0 antes do while para evitar dobrar 0 infinitamente.",
+      "Na Opção B, teste sempre i < len(comandos) ANTES de acessar comandos[i] para evitar IndexError.",
+      "Atualize a variável de controle (valor *= 2 ou i += 1) em toda iteração."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "While com guarda segura",
+      "code": "def contar_dobras(inicial, meta):\n    if inicial <= 0:\n        return 0\n    valor = inicial\n    passos = 0\n    while valor < meta:\n        valor *= 2\n        passos += 1\n    return passos"
+    }
+  ]
+}

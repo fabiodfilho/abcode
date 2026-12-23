@@ -1,0 +1,140 @@
+{
+  "id": "py-m0-u02",
+  "unit_code": "U0.2",
+  "module_id": "m0",
+  "module_title": "Módulo 0 — Primeiros Passos sem Barreiras",
+  "module_order": 0,
+  "order": 2,
+  "slug": "u0-2-primeiro-programa",
+  "title": "Primeiro programa em 5 minutos (Projeto M0)",
+  "estimated_minutes": 25,
+  "active_ratio_note": "75% prática guiada + microprojeto Cartão de Apresentação",
+  "competencies": ["leitura_rastreamento", "arquitetura_projetos"],
+  "mastery_points": 20,
+  "is_published": true,
+  "is_guest_accessible": true,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai executar comandos sequenciais com print() e construir seu Cartão de Apresentação no Terminal.",
+  "spaced_warmup": [],
+  "context_pbl": "Você entrou em um grupo de estudos de programação e quer se apresentar no terminal com nome, cidade e objetivo de forma organizada.",
+  "narrative_bito": "Que tal gerar seu primeiro cartão de apresentação em Python? Em menos de cinco minutos você já terá código real rodando!",
+  "explanation": "Um programa em Python é executado **de cima para baixo**, uma linha de cada vez.\n\nCada chamada de `print()` escreve uma nova linha na saída. Você pode combinar linhas de texto para desenhar cartões, recibos e resumos legíveis em qualquer terminal ou leitor de tela.",
+  "notional_machine": "Leitor de Receita: o Python executa a linha 1, depois a linha 2, depois a linha 3 — sempre nessa ordem sequencial.",
+  "micro_video": {
+    "title": "Escrevendo e rodando seu primeiro script Python",
+    "url": "",
+    "duration_seconds": 210,
+    "status": "Microvídeo em produção — siga o texto interativo e execute no editor abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Como o Python lê instruções linha por linha." },
+      { "time": "01:20", "text": "Usando múltiplos print() para formatar um cartão limpo." }
+    ]
+  },
+  "glossary_terms": ["print", "string", "f-string"],
+  "worked_example": {
+    "title": "Cartão de apresentação sequencial",
+    "code": "# Submeta 1: Guardar dados de apresentação\nnome = \"Camila\"\ncidade = \"Recife\"\n\n# Submeta 2: Montar o cartão em duas linhas\nprint(f\"Nome: {nome}\")\nprint(f\"Cidade: {cidade}\")",
+    "trace_table": {
+      "caption": "Rastreamento sequencial do cartão de apresentação",
+      "rows": [
+        { "step": 1, "line": 2, "action": "nome = \"Camila\"", "result": "Guarda texto", "state": "nome = \"Camila\"", "next": "Linha 3" },
+        { "step": 2, "line": 3, "action": "cidade = \"Recife\"", "result": "Guarda texto", "state": "nome=\"Camila\", cidade=\"Recife\"", "next": "Linha 6" },
+        { "step": 3, "line": 6, "action": "print(f\"Nome: {nome}\")", "result": "Saída: Nome: Camila", "state": "Sem alteração", "next": "Linha 7" },
+        { "step": 4, "line": 7, "action": "print(f\"Cidade: {cidade}\")", "result": "Saída: Cidade: Recife", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "No código abaixo, qual linha aparece PRIMEIRO na saída?\nprint(\"Passo A\")\nprint(\"Passo B\")",
+      "options": [
+        { "id": "a", "label": "Passo A aparece primeiro, seguido de Passo B na linha de baixo", "correct": true },
+        { "id": "b", "label": "Passo B aparece primeiro", "correct": false },
+        { "id": "c", "label": "Os dois aparecem colados sem quebra de linha", "correct": false }
+      ],
+      "explanation": "O Python executa de cima para baixo e cada print() adiciona uma quebra de linha automaticamente."
+    },
+    "run": {
+      "starter_code": "print(\"=== Cartão ABCode ===\")\nprint(\"Passo A\")\nprint(\"Passo B\")\n",
+      "note": "Execute e confira a ordem das linhas na saída."
+    },
+    "investigate": {
+      "prompt": "O que acontece se esquecermos de fechar as aspas em print(\"Olá)?",
+      "options": [
+        { "id": "a", "label": "O Python exibe um SyntaxError avisando que o texto não foi fechado", "correct": true },
+        { "id": "b", "label": "O Python fecha as aspas sozinho sem avisar", "correct": false },
+        { "id": "c", "label": "O computador trava", "correct": false }
+      ],
+      "explanation": "Aspas abertas precisam sempre ser fechadas; caso contrário, o interpretador aponta SyntaxError antes de executar."
+    },
+    "modify": {
+      "prompt": "Modifique a função linha_cartao(rotulo, valor) para retornar \"<rotulo>: <valor>\".",
+      "starter_code": "def linha_cartao(rotulo, valor):\n    return rotulo\n",
+      "solution_code": "def linha_cartao(rotulo, valor):\n    return f\"{rotulo}: {valor}\"\n",
+      "tests": [
+        { "label": "Rótulo Nome", "call": "linha_cartao('Nome', 'Ana')", "expected": "Nome: Ana" },
+        { "label": "Rótulo Meta", "call": "linha_cartao('Meta', 'Aprender Python')", "expected": "Meta: Aprender Python" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos para montar e exibir um cartão com nome e trilha.",
+    "blocks": [
+      { "id": "b1", "code": "nome = \"Rafa\"", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "trilha = \"Python\"", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "print(f\"{nome} | Trilha: {trilha}\")", "indent": 0, "correct_order": 2 },
+      { "id": "d1", "code": "print(\"{nome} | Trilha: {trilha}\")", "indent": 0, "distractor": true, "feedback": "Faltou a letra f antes das aspas! Sem o f, o Python imprime literalmente {nome} em vez do valor." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M0 — Escolha o formato do seu Cartão de Apresentação no Terminal:",
+    "options": [
+      {
+        "id": "cartao_terminal",
+        "title": "Opção A — Cartão de Apresentação Pessoal",
+        "description": "Implemente montar_cartao(nome, cidade, objetivo) retornando uma string com 3 linhas separadas por \\n: \"Nome: <nome>\", \"Cidade: <cidade>\" e \"Objetivo: <objetivo>\".",
+        "starter_code": "def montar_cartao(nome, cidade, objetivo):\n    # Monte as 3 linhas separadas por \\n\n    pass\n",
+        "solution_code": "def montar_cartao(nome, cidade, objetivo):\n    return f\"Nome: {nome}\\nCidade: {cidade}\\nObjetivo: {objetivo}\"\n",
+        "tests": [
+          { "label": "Estudante iniciante", "call": "montar_cartao('Ana', 'Salvador', 'Criar sites')", "expected": "Nome: Ana\nCidade: Salvador\nObjetivo: Criar sites", "visible": true },
+          { "label": "Estudante de dados", "call": "montar_cartao('Léo', 'Curitiba', 'Analisar dados')", "expected": "Nome: Léo\nCidade: Curitiba\nObjetivo: Analisar dados", "visible": true },
+          { "label": "Texto curto", "call": "montar_cartao('Bia', 'SP', 'Python')", "expected": "Nome: Bia\nCidade: SP\nObjetivo: Python", "visible": true },
+          { "label": "Nome composto", "call": "montar_cartao('João Pedro', 'Belo Horizonte', 'Automatizar tarefas')", "expected": "Nome: João Pedro\nCidade: Belo Horizonte\nObjetivo: Automatizar tarefas", "visible": true },
+          { "label": "Teste adicional", "call": "montar_cartao('Clara', 'Manaus', 'Primeira vaga')", "expected": "Nome: Clara\nCidade: Manaus\nObjetivo: Primeira vaga", "visible": false }
+        ]
+      },
+      {
+        "id": "cracha_evento",
+        "title": "Opção B — Crachá de Comunidade",
+        "description": "Implemente montar_cracha(nome, trilha, nivel) retornando 2 linhas separadas por \\n: \"ABCode | <nome>\" e \"<trilha> (<nivel>)\".",
+        "starter_code": "def montar_cracha(nome, trilha, nivel):\n    pass\n",
+        "solution_code": "def montar_cracha(nome, trilha, nivel):\n    return f\"ABCode | {nome}\\n{trilha} ({nivel})\"\n",
+        "tests": [
+          { "label": "Crachá Python", "call": "montar_cracha('Ana', 'Python', 'Iniciante')", "expected": "ABCode | Ana\nPython (Iniciante)", "visible": true },
+          { "label": "Crachá Web", "call": "montar_cracha('Diego', 'HTML', 'Iniciante')", "expected": "ABCode | Diego\nHTML (Iniciante)", "visible": true },
+          { "label": "Crachá SQL", "call": "montar_cracha('Sara', 'SQL', 'Intermediário')", "expected": "ABCode | Sara\nSQL (Intermediário)", "visible": true },
+          { "label": "Crachá Mentor", "call": "montar_cracha('Vitor', 'Python', 'Mentor')", "expected": "ABCode | Vitor\nPython (Mentor)", "visible": true },
+          { "label": "Teste adicional", "call": "montar_cracha('Lia', 'Java', 'Avançado')", "expected": "ABCode | Lia\nJava (Avançado)", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Em Python, \\n dentro de uma string cria uma quebra de linha.",
+      "Você pode montar tudo em uma única f-string usando \\n entre cada parte.",
+      "Modelo: return f\"Nome: {nome}\\nCidade: {cidade}\\nObjetivo: {objetivo}\"."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "f-string direta em uma linha",
+      "code": "def montar_cartao(nome, cidade, objetivo):\n    return f\"Nome: {nome}\\nCidade: {cidade}\\nObjetivo: {objetivo}\""
+    },
+    {
+      "author": "Comunidade ABCode",
+      "title": "Lista de linhas unidas com join",
+      "code": "def montar_cartao(nome, cidade, objetivo):\n    linhas = [f\"Nome: {nome}\", f\"Cidade: {cidade}\", f\"Objetivo: {objetivo}\"]\n    return \"\\n\".join(linhas)"
+    }
+  ]
+}

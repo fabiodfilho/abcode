@@ -1,0 +1,136 @@
+{
+  "id": "py-m1-u11",
+  "unit_code": "U1.1",
+  "module_id": "m1",
+  "module_title": "Módulo 1 — Memória, Dados e Expressões",
+  "module_order": 1,
+  "order": 3,
+  "slug": "u1-1-textos-print-fstrings",
+  "title": "Textos, print e f-strings",
+  "estimated_minutes": 30,
+  "active_ratio_note": "70% leitura ativa + PRIMM + Parsons + Desafio Make",
+  "competencies": ["leitura_rastreamento"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": true,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai criar textos (strings), interpolar valores com f-strings e formatar mensagens dinâmicas sem erros de aspas.",
+  "spaced_warmup": [],
+  "context_pbl": "Um posto de saúde precisa gerar automaticamente mensagens de confirmação de consulta com o nome da pessoa, o dia e o horário sem digitar tudo manualmente.",
+  "narrative_bito": "Esta unidade está liberada mesmo sem cadastro! Se quiser salvar sua evolução na nuvem depois, seus dados locais podem ser migrados com um clique.",
+  "explanation": "Em Python, qualquer texto é uma **string** (`str`) e precisa estar entre aspas simples (`'...'`) ou duplas (`\"...\"`).\n\nQuando queremos misturar texto fixo com valores variáveis, usamos **f-strings**: basta colocar a letra `f` antes das aspas e escrever as variáveis entre chaves `{}`.\n\n**Exemplo:** `f\"Consulta confirmada para {paciente} às {horario}.\"`.",
+  "notional_machine": "Molde de Carimbo: a f-string mantém o texto fixo e preenche cada espaço entre `{ }` com o valor atual daquela variável.",
+  "micro_video": {
+    "title": "Strings e f-strings sem tropeços (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — todo o conteúdo interativo está disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Diferença entre texto literal e nome de variável." },
+      { "time": "01:45", "text": "Como usar f-strings e formatar casas decimais." }
+    ]
+  },
+  "glossary_terms": ["string", "f-string", "print", "variavel"],
+  "worked_example": {
+    "title": "Mensagem de confirmação com submetas",
+    "code": "# Submeta 1: Definir os dados da consulta\npaciente = \"Marcos\"\nhorario = \"14h30\"\n\n# Submeta 2: Montar a frase com f-string\naviso = f\"Olá, {paciente}! Sua consulta é às {horario}.\"\n\n# Submeta 3: Mostrar o aviso\nprint(aviso)",
+    "trace_table": {
+      "caption": "Rastreamento de criação e exibição de f-string",
+      "rows": [
+        { "step": 1, "line": 2, "action": "paciente = \"Marcos\"", "result": "String atribuída", "state": "paciente = \"Marcos\"", "next": "Linha 3" },
+        { "step": 2, "line": 3, "action": "horario = \"14h30\"", "result": "String atribuída", "state": "paciente=\"Marcos\", horario=\"14h30\"", "next": "Linha 6" },
+        { "step": 3, "line": 6, "action": "Monta f-string aviso", "result": "Substitui chaves pelos valores", "state": "aviso = \"Olá, Marcos! Sua consulta é às 14h30.\"", "next": "Linha 9" },
+        { "step": 4, "line": 9, "action": "print(aviso)", "result": "Imprime a mensagem final", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual será a saída exata de:\ncurso = \"Python\"\nprint(\"Curso: {curso}\")\nprint(f\"Curso: {curso}\")",
+      "options": [
+        { "id": "a", "label": "Primeira linha mostra Curso: {curso} e segunda linha mostra Curso: Python", "correct": true },
+        { "id": "b", "label": "As duas linhas mostram Curso: Python", "correct": false },
+        { "id": "c", "label": "Ocorre erro porque a primeira linha não tem f", "correct": false }
+      ],
+      "explanation": "Sem o prefixo f, as chaves são tratadas como texto comum. Apenas com f\"...\" o Python substitui {curso} pelo valor."
+    },
+    "run": {
+      "starter_code": "curso = \"Python\"\nprint(\"Curso: {curso}\")\nprint(f\"Curso: {curso}\")\n",
+      "note": "Execute para comparar a string comum com a f-string."
+    },
+    "investigate": {
+      "prompt": "Se quisermos colocar aspas duplas dentro de um texto, qual alternativa funciona sem erro?",
+      "options": [
+        { "id": "a", "label": "Usar aspas simples por fora: 'Ela disse \"olá\"'", "correct": true },
+        { "id": "b", "label": "Usar apenas aspas duplas sem escape: \"Ela disse \"olá\"\"", "correct": false },
+        { "id": "c", "label": "Remover todas as aspas do texto", "correct": false }
+      ],
+      "explanation": "Alternar aspas simples por fora e duplas por dentro (ou usar \\\" como escape) evita que o Python encerre a string antes da hora."
+    },
+    "modify": {
+      "prompt": "Complete confirmar_consulta(paciente, dia, horario) para retornar \"<paciente>: consulta em <dia> às <horario>\".",
+      "starter_code": "def confirmar_consulta(paciente, dia, horario):\n    return \"Consulta\"\n",
+      "solution_code": "def confirmar_consulta(paciente, dia, horario):\n    return f\"{paciente}: consulta em {dia} às {horario}\"\n",
+      "tests": [
+        { "label": "Consulta pela manhã", "call": "confirmar_consulta('Marcos', '10/05', '09:00')", "expected": "Marcos: consulta em 10/05 às 09:00" },
+        { "label": "Consulta à tarde", "call": "confirmar_consulta('Lúcia', '12/05', '15:30')", "expected": "Lúcia: consulta em 12/05 às 15:30" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Organize os blocos para criar um aviso de entrega formatado com f-string.",
+    "blocks": [
+      { "id": "b1", "code": "cliente = \"Sofia\"", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "codigo = \"BR-42\"", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "texto = f\"Pedido {codigo} pronto para {cliente}.\"", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "print(texto)", "indent": 0, "correct_order": 3 },
+      { "id": "d1", "code": "texto = \"Pedido {codigo} pronto para {cliente}.\"", "indent": 0, "distractor": true, "feedback": "Faltou o f antes das aspas — sem ele, {codigo} e {cliente} não serão substituídos." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um dos cenários abaixo e escreva a função usando f-strings:",
+    "options": [
+      {
+        "id": "recibo",
+        "title": "Opção A — Etiqueta de Biblioteca",
+        "description": "Implemente etiqueta_livro(titulo, autor, ano) retornando \"<titulo> — <autor> (<ano>)\".",
+        "starter_code": "def etiqueta_livro(titulo, autor, ano):\n    pass\n",
+        "solution_code": "def etiqueta_livro(titulo, autor, ano):\n    return f\"{titulo} — {autor} ({ano})\"\n",
+        "tests": [
+          { "label": "Livro clássico", "call": "etiqueta_livro('Quarto de Despejo', 'Carolina Maria de Jesus', 1960)", "expected": "Quarto de Despejo — Carolina Maria de Jesus (1960)", "visible": true },
+          { "label": "Livro técnico", "call": "etiqueta_livro('Python Fluente', 'Luciano Ramalho', 2022)", "expected": "Python Fluente — Luciano Ramalho (2022)", "visible": true },
+          { "label": "Ano como string", "call": "etiqueta_livro('Algoritmos', 'Equipe ABCode', '2025')", "expected": "Algoritmos — Equipe ABCode (2025)", "visible": true },
+          { "label": "Título curto", "call": "etiqueta_livro('Código', 'Ana', 2024)", "expected": "Código — Ana (2024)", "visible": true },
+          { "label": "Teste adicional", "call": "etiqueta_livro('Acessibilidade Web', 'W3C', 2023)", "expected": "Acessibilidade Web — W3C (2023)", "visible": false }
+        ]
+      },
+      {
+        "id": "bilhete",
+        "title": "Opção B — Aviso de Ônibus",
+        "description": "Implemente aviso_linha(numero, destino, minutos) retornando \"Linha <numero> (<destino>) chega em <minutos> min\".",
+        "starter_code": "def aviso_linha(numero, destino, minutos):\n    pass\n",
+        "solution_code": "def aviso_linha(numero, destino, minutos):\n    return f\"Linha {numero} ({destino}) chega em {minutos} min\"\n",
+        "tests": [
+          { "label": "Linha urbana", "call": "aviso_linha('402', 'Centro', 5)", "expected": "Linha 402 (Centro) chega em 5 min", "visible": true },
+          { "label": "Chegada imediata (fronteira 1 min)", "call": "aviso_linha('101', 'Terminal', 1)", "expected": "Linha 101 (Terminal) chega em 1 min", "visible": true },
+          { "label": "Número inteiro", "call": "aviso_linha(205, 'Universidade', 12)", "expected": "Linha 205 (Universidade) chega em 12 min", "visible": true },
+          { "label": "Destino composto", "call": "aviso_linha('88B', 'Parque Central', 8)", "expected": "Linha 88B (Parque Central) chega em 8 min", "visible": true },
+          { "label": "Teste adicional", "call": "aviso_linha('300', 'Estação', 0)", "expected": "Linha 300 (Estação) chega em 0 min", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Confira atentamente espaços, parênteses e pontuação pedidos no enunciado.",
+      "A f-string converte números (como ano ou minutos) para texto automaticamente dentro de {}.",
+      "Para a Opção A: return f\"{titulo} — {autor} ({ano})\". Para a Opção B: return f\"Linha {numero} ({destino}) chega em {minutos} min\"."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "f-string limpa",
+      "code": "def etiqueta_livro(titulo, autor, ano):\n    return f\"{titulo} — {autor} ({ano})\""
+    }
+  ]
+}

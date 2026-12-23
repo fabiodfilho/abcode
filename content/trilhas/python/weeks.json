@@ -1,0 +1,830 @@
+[
+  {
+    "week_number": 1,
+    "module_id": "m0",
+    "title": "Semana 1 · Base de Lançamento",
+    "district_name": "Estação de Boas-Vindas",
+    "level_badge": "N1 · Visitante",
+    "emblem": "Emblema da Estação Acessível",
+    "subtitle": "Configure sua bancada sem barreiras e rode seus primeiros programas em Python no navegador.",
+    "estimated_label": "1h 30m",
+    "theme_accent": "sky",
+    "skills": ["Acessibilidade", "Terminal", "print()"],
+    "unit_codes": ["U0.1", "U0.2"],
+    "storytelling": {
+      "opening_title": "Capítulo 1: A Chegada à Cidade Aberta",
+      "bito_role": "Guia de Estação · Colete Violeta & Ouro",
+      "mission_goal": "Calibrar o terminal inclusivo da Cidade Aberta e emitir o primeiro Cartão de Apresentação no sistema central.",
+      "scenes": [
+        {
+          "title": "Cena 1 — Portas abertas para todo mundo",
+          "text": "Você acaba de desembarcar na Estação de Boas-Vindas da Cidade Aberta. Aqui, cada serviço digital da cidade é construído em Python de forma livre e acessível para qualquer pessoa.",
+          "bito_quote": "Oi! Eu sou o Bito. Antes de escrever código, vamos ajustar contraste, espaçamento e atalhos para que esta estação tenha a sua cara."
+        },
+        {
+          "title": "Cena 2 — Por que praticar dá um friozinho na barriga",
+          "text": "Na Cidade Aberta ninguém aprende só assistindo de longe. Pesquisas mostram que prever e testar código exige mais esforço no começo — e é exatamente esse esforço ativo que fixa o conhecimento.",
+          "bito_quote": "Errar aqui não tira pontos nem zera progresso. Cada mensagem de erro vem traduzida em português claro para apontar seu próximo passo."
+        },
+        {
+          "title": "Cena 3 — Sua primeira missão",
+          "text": "Ative o terminal da estação, domine o escape de teclado (Esc + Tab) e gere seu Cartão de Apresentação oficial em Python.",
+          "bito_quote": "Pronto? Escolha sua meta semanal e vamos ligar o primeiro comando print()!"
+        }
+      ],
+      "closing_celebration": "Estação de Boas-Vindas ativada! Seu terminal acessível está pronto e a ponte para o Distrito dos Cálculos Cidadãos já brilha no mapa."
+    },
+    "quiz": {
+      "id": "quiz-semana-1",
+      "title": "Quiz Avaliativo · Semana 1",
+      "description": "5 questões rápidas com feedback imediato sobre o ambiente acessível, sequência de execução e print(). Sem cronômetro punitivo!",
+      "passing_percent": 60,
+      "mastery_points": 30,
+      "competency": "leitura_rastreamento",
+      "questions": [
+        {
+          "id": "q1-1",
+          "type": "choice",
+          "prompt": "Qual atalho permite sair do editor de código apenas com o teclado, evitando armadilha de foco na tecla Tab (WCAG 2.1.2)?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Esc e depois Tab (ou Ctrl+M)", "correct": true, "explanation": "Correto! Pressionar Esc libera a tecla Tab para mover o foco para fora do editor, garantindo navegação 100% por teclado." },
+            { "id": "b", "shape": "diamond", "label": "Alt+F4 para fechar o navegador", "correct": false, "explanation": "Alt+F4 fecha a janela inteira. Para apenas sair do editor mantendo o foco na página, use Esc e depois Tab (ou Ctrl+M)." },
+            { "id": "c", "shape": "hexagon", "label": "Clicar três vezes com o mouse", "correct": false, "explanation": "Quem navega apenas por teclado não depende de mouse. O escape acessível é Esc + Tab ou Ctrl+M." },
+            { "id": "d", "shape": "star", "label": "Segurar a barra de espaço por 5 segundos", "correct": false, "explanation": "A barra de espaço apenas insere espaços no código. Use Esc + Tab (ou Ctrl+M) para sair do editor." }
+          ]
+        },
+        {
+          "id": "q1-2",
+          "type": "trace",
+          "prompt": "Em que ordem o Python exibe as linhas do programa abaixo?",
+          "code": "print(\"1. Abrir estação\")\nprint(\"2. Testar código\")\nprint(\"3. Celebrar\")",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "De baixo para cima (3, 2, 1)", "correct": false, "explanation": "O Python segue a leitura sequencial de cima para baixo, linha por linha." },
+            { "id": "b", "shape": "diamond", "label": "De cima para baixo, uma em cada linha (1, 2, 3)", "correct": true, "explanation": "Exato! Cada chamada de print() escreve uma linha na ordem em que aparece no arquivo." },
+            { "id": "c", "shape": "hexagon", "label": "Em ordem aleatória", "correct": false, "explanation": "Programas sequenciais são determinísticos: sempre executam da linha 1 até a última." },
+            { "id": "d", "shape": "star", "label": "Tudo colado na mesma linha sem espaços", "correct": false, "explanation": "Por padrão, cada print() adiciona automaticamente uma quebra de linha ao final." }
+          ]
+        },
+        {
+          "id": "q1-3",
+          "type": "choice",
+          "prompt": "Dentro do editor CodeMirror 6 do ABCode, o que o atalho Alt+I anuncia em aria-live?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "O número da linha, o nível de indentação (em espaços) e o bloco pai atual", "correct": true, "explanation": "Perfeito! O atalho Alt+I dá orientação estrutural imediata sem precisar contar espaços manualmente." },
+            { "id": "b", "shape": "diamond", "label": "A previsão do tempo da cidade", "correct": false, "explanation": "Alt+I é um atalho de acessibilidade do editor para anunciar linha, indentação e bloco pai." },
+            { "id": "c", "shape": "hexagon", "label": "Apaga todas as linhas do código", "correct": false, "explanation": "Alt+I é somente de leitura/anúncio e nunca modifica seu código." },
+            { "id": "d", "shape": "star", "label": "Ativa um cronômetro regressivo", "correct": false, "explanation": "O ABCode nunca usa cronômetros punitivos. Alt+I anuncia posição e estrutura do código." }
+          ]
+        },
+        {
+          "id": "q1-4",
+          "type": "bug",
+          "prompt": "Qual linha abaixo causa um SyntaxError ao tentar exibir um texto?",
+          "code": "# Qual opção está quebrada?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "print(\"Olá, Cidade Aberta!\")", "correct": false, "explanation": "Esta linha está correta: aspas duplas abertas e fechadas dentro dos parênteses." },
+            { "id": "b", "shape": "diamond", "label": "print('Tudo pronto!')", "correct": false, "explanation": "Esta linha também está correta: Python aceita aspas simples ou duplas." },
+            { "id": "c", "shape": "hexagon", "label": "print(\"Faltou fechar aspas)", "correct": true, "explanation": "Na mosca! Abrir aspas sem fechá-las gera SyntaxError antes mesmo de executar." },
+            { "id": "d", "shape": "star", "label": "print(f\"Meta: {3} sessões\")", "correct": false, "explanation": "Esta f-string está válida e exibe Meta: 3 sessões." }
+          ]
+        },
+        {
+          "id": "q1-5",
+          "type": "choice",
+          "prompt": "O que o Modo Leitura Estruturada faz para melhorar a legibilidade de textos técnicos?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Amplia espaçamento (entrelinha, letras e palavras — WCAG 1.4.12), remove itálicos e limita a largura do texto", "correct": true, "explanation": "Exatamente! Estudos empíricos mostram que o espaçamento estruturado e a remoção de itálicos geram o maior ganho real de legibilidade." },
+            { "id": "b", "shape": "diamond", "label": "Esconde todos os blocos de código da página", "correct": false, "explanation": "Os blocos de código permanecem acessíveis e legíveis." },
+            { "id": "c", "shape": "hexagon", "label": "Reproduz áudio automaticamente sem pedir permissão", "correct": false, "explanation": "Pela WCAG 1.4.2 e ECA Digital, nenhum áudio inicia automaticamente no ABCode." },
+            { "id": "d", "shape": "star", "label": "Envia dados de saúde do aluno para servidores externos", "correct": false, "explanation": "Suas preferências ficam salvas apenas localmente no navegador (localStorage), respeitando a LGPD." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 2,
+    "module_id": "m1",
+    "title": "Semana 2 · Memória, Dados e Expressões",
+    "district_name": "Distrito dos Cálculos Cidadãos",
+    "level_badge": "N2 · Aprendiz de Lógica",
+    "emblem": "Emblema da Calculadora Cidadã",
+    "subtitle": "Domine variáveis como etiquetas, f-strings, operadores numéricos e conversão de tipos sem tropeçar em TypeError.",
+    "estimated_label": "6h 00m",
+    "theme_accent": "yellow",
+    "skills": ["Variáveis", "Tipos (str/int/float)", "f-strings"],
+    "unit_codes": ["U1.1", "U1.2", "U1.3", "U1.4"],
+    "storytelling": {
+      "opening_title": "Capítulo 2: O Painel do Distrito dos Cálculos",
+      "bito_role": "Engenheiro de Memória · Colete Amarelo Solar",
+      "mission_goal": "Reconstruir a Calculadora Cidadã do distrito para ajudar moradores a estimar conta de energia, transporte mensal e divisão justa de despesas.",
+      "scenes": [
+        {
+          "title": "Cena 1 — O apagão das etiquetas",
+          "text": "No Distrito dos Cálculos Cidadãos, os quiosques públicos estão misturando texto com número na hora de somar tarifas de ônibus e energia.",
+          "bito_quote": "Sem converter texto para número, '10' + '5' vira '105' em vez de 15! Precisamos de alguém que domine etiquetas de memória e tipos."
+        },
+        {
+          "title": "Cena 2 — A regra de ouro da memória",
+          "text": "Em Python, `total = total + 1` não é uma equação impossível da matemática: o computador calcula primeiro o lado direito e depois cola a etiqueta `total` no novo resultado.",
+          "bito_quote": "Com a máquina nocional 'Etiqueta e Valor', você vai rastrear cada variável linha por linha sem adivinhar."
+        },
+        {
+          "title": "Cena 3 — Entregando a Calculadora Cidadã",
+          "text": "Ao concluir as 4 unidades desta semana e o Quiz Avaliativo, o distrito ganha uma Calculadora Cidadã confiável — e seu primeiro projeto vai direto para o Portfólio Vivo!",
+          "bito_quote": "Bora organizar esses dados! A Unidade U1.1 já está aberta para você começar."
+        }
+      ],
+      "closing_celebration": "Os quiosques do Distrito dos Cálculos Cidadãos voltaram a operar com precisão! Você agora domina variáveis, operações e conversões de tipos."
+    },
+    "quiz": {
+      "id": "quiz-semana-2",
+      "title": "Quiz Avaliativo · Semana 2",
+      "description": "5 questões avaliando o domínio de f-strings, atualização de variáveis, divisão e conversão de tipos.",
+      "passing_percent": 60,
+      "mastery_points": 40,
+      "competency": "leitura_rastreamento",
+      "questions": [
+        {
+          "id": "q2-1",
+          "type": "trace",
+          "prompt": "Qual valor final fica guardado na variável `pontos` após as 3 linhas abaixo?",
+          "code": "pontos = 10\npontos = pontos + 5\nprint(\"O valor de pontos é 100\")",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "100", "correct": false, "explanation": "Atenção à armadilha clássica! print() apenas exibe texto na tela e NUNCA altera o valor de uma variável." },
+            { "id": "b", "shape": "diamond", "label": "15", "correct": true, "explanation": "Exato! pontos começou em 10, recebeu 10 + 5 = 15, e o print() seguinte não alterou a variável." },
+            { "id": "c", "shape": "hexagon", "label": "10", "correct": false, "explanation": "A segunda linha atualizou pontos para 15 (10 + 5)." },
+            { "id": "d", "shape": "star", "label": "Gera erro porque pontos = pontos + 5 é impossível", "correct": false, "explanation": "Em Python, = é atribuição (calcula a direita primeiro e guarda na esquerda), não equação algébrica." }
+          ]
+        },
+        {
+          "id": "q2-2",
+          "type": "trace",
+          "prompt": "O que o código abaixo imprime na tela?",
+          "code": "a = \"12\"\nb = \"8\"\nprint(a + b)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "20", "correct": false, "explanation": "Como ambos estão entre aspas, são strings (str). O operador + concatena textos em vez de somar números." },
+            { "id": "b", "shape": "diamond", "label": "128", "correct": true, "explanation": "Correto! Concatenar \"12\" + \"8\" junta os textos formando \"128\". Para somar, use int(a) + int(b)." },
+            { "id": "c", "shape": "hexagon", "label": "12 8", "correct": false, "explanation": "O operador + não adiciona espaço automático entre strings." },
+            { "id": "d", "shape": "star", "label": "TypeError", "correct": false, "explanation": "Dois textos podem ser concatenados com +. TypeError ocorreria ao misturar str com int." }
+          ]
+        },
+        {
+          "id": "q2-3",
+          "type": "choice",
+          "prompt": "Qual tipo de dado a função `input()` SEMPRE devolve em Python?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "int (inteiro)", "correct": false, "explanation": "Mesmo quando o usuário digita 25, input() devolve o texto \"25\"." },
+            { "id": "b", "shape": "diamond", "label": "float (decimal)", "correct": false, "explanation": "Para obter float, você precisa converter explicitamente com float(input())." },
+            { "id": "c", "shape": "hexagon", "label": "str (texto)", "correct": true, "explanation": "Isso mesmo! input() sempre retorna str; por isso convertemos com int() ou float() antes de calcular." },
+            { "id": "d", "shape": "star", "label": "bool (booleano)", "correct": false, "explanation": "input() sempre devolve texto (str)." }
+          ]
+        },
+        {
+          "id": "q2-4",
+          "type": "trace",
+          "prompt": "Qual é o resultado da expressão `17 // 5` e `17 % 5` respectivamente?",
+          "code": "print(17 // 5, 17 % 5)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "3 e 2", "correct": true, "explanation": "Perfeito! 17 dividido por 5 dá quociente inteiro 3 (//) e resto 2 (%)." },
+            { "id": "b", "shape": "diamond", "label": "3.4 e 0", "correct": false, "explanation": "3.4 seria o resultado da divisão comum (/). O operador // descarta a parte decimal." },
+            { "id": "c", "shape": "hexagon", "label": "2 e 3", "correct": false, "explanation": "Os valores estão invertidos: 3 é o quociente inteiro e 2 é o resto." },
+            { "id": "d", "shape": "star", "label": "4 e 1", "correct": false, "explanation": "5 × 3 = 15 (sobram 2 para chegar em 17)." }
+          ]
+        },
+        {
+          "id": "q2-5",
+          "type": "bug",
+          "prompt": "Ao rodar `int(\"12.5\")`, qual exceção o Python dispara e como corrigir?",
+          "code": "preco = int(\"12.5\")",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "ValueError — use float(\"12.5\") para textos com ponto decimal", "correct": true, "explanation": "Excelente! int() não converte diretamente texto decimal com ponto; use float(\"12.5\")." },
+            { "id": "b", "shape": "diamond", "label": "ZeroDivisionError — divida por 1 antes", "correct": false, "explanation": "Não há divisão nesta linha; o problema é o formato decimal passado a int()." },
+            { "id": "c", "shape": "hexagon", "label": "NameError — faltou importar math", "correct": false, "explanation": "int e float são funções nativas do Python, não exigem import." },
+            { "id": "d", "shape": "star", "label": "Nenhum erro — retorna 12 automaticamente", "correct": false, "explanation": "int(12.5) (número) retorna 12, mas int(\"12.5\") (string) lança ValueError." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 3,
+    "module_id": "m2",
+    "title": "Semana 3 · Decisões e Lógica Booleana",
+    "district_name": "Central de Triagem e Alertas",
+    "level_badge": "N2 · Aprendiz de Lógica",
+    "emblem": "Emblema dos Portões Lógicos",
+    "subtitle": "Construa decisões seguras com booleanos, indentação de 4 espaços, if/elif/else na ordem certa e operadores and/or/not.",
+    "estimated_label": "6h 30m",
+    "theme_accent": "lilac",
+    "skills": ["Booleanos", "if/elif/else", "and/or/not"],
+    "unit_codes": ["U2.1", "U2.2", "U2.3", "U2.4"],
+    "storytelling": {
+      "opening_title": "Capítulo 3: Os Portões da Central de Triagem",
+      "bito_role": "Controlador de Fluxo · Colete Lavanda",
+      "mission_goal": "Programar os portões de decisão do Centro Cultural, do classificador de contraste WCAG e do Assistente de Triagem da cidade.",
+      "scenes": [
+        {
+          "title": "Cena 1 — Fila travada no Centro Cultural",
+          "text": "Na Central de Triagem, o sistema de ingressos colocou o portão `idade <= 17` antes de `idade <= 12`. Resultado: crianças de 10 anos estavam recebendo Meia-entrada em vez de Gratuito!",
+          "bito_quote": "Bem-vindo à Central! Aqui você vai aprender a máquina nocional 'Portões em Fila' para nunca deixar uma condição ampla engolir uma específica."
+        },
+        {
+          "title": "Cena 2 — O poder invisível dos 4 espaços",
+          "text": "Em Python, o recuo (indentação) define quem está dentro ou fora de um portão. Se quiser ouvir a profundidade de cada linha, ligue os Tons de Indentação no editor ou aperte Alt+I.",
+          "bito_quote": "E lembre-se da regra de ouro: = atribui valor, == compara igualdade, e else NUNCA carrega condição!"
+        },
+        {
+          "title": "Cena 3 — Seu Assistente de Triagem",
+          "text": "Feche a semana dominando `and`, `or` e `not` e vença o Quiz Avaliativo para liberar a Usina de Repetições.",
+          "bito_quote": "Pronto para abrir os portões na ordem certa?"
+        }
+      ],
+      "closing_celebration": "Todos os portões da Central de Triagem estão calibrados com testes de fronteira! Você conquistou o Emblema dos Portões Lógicos."
+    },
+    "quiz": {
+      "id": "quiz-semana-3",
+      "title": "Quiz Avaliativo · Semana 3",
+      "description": "5 questões sobre comparações, indentação, ordem em if/elif/else e operadores lógicos.",
+      "passing_percent": 60,
+      "mastery_points": 45,
+      "competency": "logica_fluxo",
+      "questions": [
+        {
+          "id": "q3-1",
+          "type": "trace",
+          "prompt": "No código com ordem invertida abaixo, o que será impresso para `idade = 10`?",
+          "code": "idade = 10\nif idade <= 17:\n    print(\"Meia-entrada\")\nelif idade <= 12:\n    print(\"Gratuito\")\nelse:\n    print(\"Inteira\")",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Gratuito", "correct": false, "explanation": "O Python testa de cima para baixo: como 10 <= 17 já é True, ele entra no primeiro bloco e pula o elif." },
+            { "id": "b", "shape": "diamond", "label": "Meia-entrada", "correct": true, "explanation": "Exato! Por causa da ordem invertida, o primeiro portão (<= 17) abre para 10 e ignora o restante da fila." },
+            { "id": "c", "shape": "hexagon", "label": "Meia-entrada e depois Gratuito", "correct": false, "explanation": "Em if/elif/else, no máximo UM bloco executa — nunca dois juntos." },
+            { "id": "d", "shape": "star", "label": "SyntaxError", "correct": false, "explanation": "A sintaxe está válida; trata-se de um bug lógico causado pela ordem das condições." }
+          ]
+        },
+        {
+          "id": "q3-2",
+          "type": "bug",
+          "prompt": "Qual alternativa explica corretamente o erro na linha `else velocidade >= 50:`?",
+          "code": "if velocidade < 10:\n    status = \"Lenta\"\nelse velocidade >= 50:\n    status = \"Rápida\"",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "else cobre 'qualquer outro caso' e nunca recebe uma condição; use elif velocidade >= 50: ou apenas else:", "correct": true, "explanation": "Perfeito! Sempre que houver teste condicional use elif; deixe else: sozinho para o caso restante." },
+            { "id": "b", "shape": "diamond", "label": "Faltou colocar ponto e vírgula no final", "correct": false, "explanation": "Python não usa ponto e vírgula em blocos; o erro é colocar condição após else." },
+            { "id": "c", "shape": "hexagon", "label": "O operador >= não existe em Python", "correct": false, "explanation": "O operador >= existe e significa 'maior ou igual a'." },
+            { "id": "d", "shape": "star", "label": "Não existe nenhum erro nessa linha", "correct": false, "explanation": "Escrever condição após else gera SyntaxError imediato." }
+          ]
+        },
+        {
+          "id": "q3-3",
+          "type": "choice",
+          "prompt": "Qual a diferença entre `=` e `==` em Python?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "São idênticos e podem ser trocados livremente", "correct": false, "explanation": "Misturar = com == dentro de um if gera SyntaxError." },
+            { "id": "b", "shape": "diamond", "label": "= guarda um valor em uma variável; == compara se dois valores são iguais (retornando True ou False)", "correct": true, "explanation": "Isso mesmo! Atribuição (=) vs. Comparação de igualdade (==)." },
+            { "id": "c", "shape": "hexagon", "label": "== só serve para números e = só serve para textos", "correct": false, "explanation": "Ambos funcionam com qualquer tipo de dado." },
+            { "id": "d", "shape": "star", "label": "== atribui duas variáveis ao mesmo tempo", "correct": false, "explanation": "== nunca atribui valores; ele apenas compara." }
+          ]
+        },
+        {
+          "id": "q3-4",
+          "type": "trace",
+          "prompt": "Qual é o resultado booleano de `not (5 > 10) and (4 == 4)`?",
+          "code": "resultado = not (5 > 10) and (4 == 4)\nprint(resultado)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "True", "correct": true, "explanation": "Correto! (5 > 10) é False -> not False vira True; (4 == 4) é True; True and True resulta em True." },
+            { "id": "b", "shape": "diamond", "label": "False", "correct": false, "explanation": "Veja passo a passo: 5 > 10 é False, e `not False` inverte para True!" },
+            { "id": "c", "shape": "hexagon", "label": "4", "correct": false, "explanation": "Operadores lógicos com comparações retornam booleano (True ou False)." },
+            { "id": "d", "shape": "star", "label": "TypeError", "correct": false, "explanation": "Os tipos são todos compatíveis e produzem True." }
+          ]
+        },
+        {
+          "id": "q3-5",
+          "type": "choice",
+          "prompt": "Na classificação de contraste WCAG (`< 3.0` Insuficiente, `3.0–4.4` Texto grande, `4.5–6.9` AA, `>= 7.0` AAA), qual faixa recebe exatamente `4.5`?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Insuficiente", "correct": false, "explanation": "Insuficiente é estritamente menor que 3.0." },
+            { "id": "b", "shape": "diamond", "label": "Texto grande", "correct": false, "explanation": "Texto grande vai até < 4.5 (ex.: 4.49)." },
+            { "id": "c", "shape": "hexagon", "label": "AA", "correct": true, "explanation": "Na mosca! 4.5:1 é o patamar mínimo oficial de contraste AA para texto normal na WCAG 2.2." },
+            { "id": "d", "shape": "star", "label": "AAA", "correct": false, "explanation": "AAA exige razão >= 7.0." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 4,
+    "module_id": "m3",
+    "title": "Semana 4 · Repetição Controlada (for e while)",
+    "district_name": "Usina de Ritmos e Repetições",
+    "level_badge": "N3 · Tecelão de Fluxos",
+    "emblem": "Emblema do Laço Seguro",
+    "subtitle": "Automatize tarefas repetitivas com for, range(), acumuladores, while com sentinelas e o critério CS2023 de escolha.",
+    "estimated_label": "7h 00m",
+    "theme_accent": "mint",
+    "skills": ["for & range()", "Acumuladores", "while seguro"],
+    "unit_codes": ["U3.1", "U3.2", "U3.3", "U3.4"],
+    "storytelling": {
+      "opening_title": "Capítulo 4: A Usina que Nunca Pode Travar",
+      "bito_role": "Guardião de Ciclos · Colete Verde-Menta",
+      "mission_goal": "Automatizar o Gerenciador de Metas da Cidade Aberta usando laços seguros — sem jamais deixar um while rodar para sempre!",
+      "scenes": [
+        {
+          "title": "Cena 1 — Copiar e colar não escala",
+          "text": "Na Usina de Ritmos, os operadores estavam copiando 30 linhas de `total = total + valor` à mão para somar metas mensais.",
+          "bito_quote": "Com `for` e um acumulador bem inicializado ANTES do laço, 30 linhas viram 3 linhas limpas e fáceis de testar!"
+        },
+        {
+          "title": "Cena 2 — Quando usar for vs. while (CS2023)",
+          "text": "Sabe exatamente quantas vezes repetir ou tem uma sequência? Use `for`. Depende de uma condição ou de um valor sentinela como \"sair\"? Use `while` — garantindo que a condição mude a cada volta.",
+          "bito_quote": "E se algum while escapar do controle, nosso Web Worker interrompe com segurança em 3 segundos e explica como corrigir."
+        },
+        {
+          "title": "Cena 3 — Entregando o Gerenciador de Metas",
+          "text": "Complete as 4 unidades e o Quiz da Semana 4 para subir ao nível Tecelão de Fluxos!",
+          "bito_quote": "Inicializar → Iterar → Atualizar → Usar após o laço. Vamos lá!"
+        }
+      ],
+      "closing_celebration": "A Usina de Ritmos gira com precisão! Você dominou acumuladores, sentinelas e a escolha consciente entre for e while."
+    },
+    "quiz": {
+      "id": "quiz-semana-4",
+      "title": "Quiz Avaliativo · Semana 4",
+      "description": "5 questões sobre range(), acumuladores, prevenção de laços infinitos e critério for vs. while.",
+      "passing_percent": 60,
+      "mastery_points": 45,
+      "competency": "logica_fluxo",
+      "questions": [
+        {
+          "id": "q4-1",
+          "type": "trace",
+          "prompt": "Quais números o laço `for n in range(1, 5):` percorre?",
+          "code": "for n in range(1, 5):\n    print(n)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "1, 2, 3, 4", "correct": true, "explanation": "Correto! Em range(inicio, fim), o valor final (5) não é incluído." },
+            { "id": "b", "shape": "diamond", "label": "1, 2, 3, 4, 5", "correct": false, "explanation": "Cuidado clássico: range(1, 5) para ANTES do 5. Para incluir 5, use range(1, 6)." },
+            { "id": "c", "shape": "hexagon", "label": "0, 1, 2, 3, 4", "correct": false, "explanation": "Como o início foi definido como 1, a contagem começa em 1 (não em 0)." },
+            { "id": "d", "shape": "star", "label": "Apenas 1 e 5", "correct": false, "explanation": "range gera todos os inteiros consecutivos do início até fim - 1." }
+          ]
+        },
+        {
+          "id": "q4-2",
+          "type": "bug",
+          "prompt": "Por que o acumulador abaixo NÃO soma corretamente os itens da lista?",
+          "code": "for valor in [10, 20, 30]:\n    total = 0\n    total += valor\nprint(total)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Porque `total = 0` foi colocado DENTRO do laço, zerando a soma a cada volta", "correct": true, "explanation": "Exato! A submeta 1 (Inicializar) deve ficar sempre ANTES do for; senão total termina apenas com 30." },
+            { "id": "b", "shape": "diamond", "label": "Porque `+=` não funciona com números inteiros", "correct": false, "explanation": "total += valor é o padrão acumulador de Python e funciona perfeitamente com int e float." },
+            { "id": "c", "shape": "hexagon", "label": "Porque listas não podem ser usadas no for", "correct": false, "explanation": "Percorrer listas é um dos usos mais comuns do laço for." },
+            { "id": "d", "shape": "star", "label": "Porque print(total) deveria estar antes do for", "correct": false, "explanation": "Imprimir após o laço está correto; o bug é zerar total dentro do laço." }
+          ]
+        },
+        {
+          "id": "q4-3",
+          "type": "bug",
+          "prompt": "O que acontece ao executar o código abaixo?",
+          "code": "energia = 3\nwhile energia > 0:\n    print(\"Ativo\")",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Imprime Ativo 3 vezes e para", "correct": false, "explanation": "A variável energia nunca é diminuída dentro do laço!" },
+            { "id": "b", "shape": "diamond", "label": "Entra em laço infinito porque `energia` nunca muda", "correct": true, "explanation": "Na mosca! Todo while precisa atualizar a variável de controle (ex.: energia -= 1) para conseguir parar." },
+            { "id": "c", "shape": "hexagon", "label": "Não imprime nada", "correct": false, "explanation": "Como 3 > 0 é True, ele entra no laço imediatamente." },
+            { "id": "d", "shape": "star", "label": "Gera NameError", "correct": false, "explanation": "energia foi definida na linha 1; o problema é lógico (laço infinito)." }
+          ]
+        },
+        {
+          "id": "q4-4",
+          "type": "choice",
+          "prompt": "Pelo critério do currículo CS2023, quando devemos preferir `while` em vez de `for`?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Quando não sabemos previamente quantas repetições ocorrerão (ex.: ler comandos até o usuário digitar 'sair')", "correct": true, "explanation": "Perfeito! `while` brilha em repetições baseadas em condição ou sentinela; `for` brilha em contagens e coleções." },
+            { "id": "b", "shape": "diamond", "label": "Sempre que quisermos percorrer cada item de uma lista fixa", "correct": false, "explanation": "Para percorrer coleções ou intervalos conhecidos, `for` é mais claro e evita erros de índice." },
+            { "id": "c", "shape": "hexagon", "label": "Nunca — while foi removido do Python 3", "correct": false, "explanation": "while é parte essencial do Python 3." },
+            { "id": "d", "shape": "star", "label": "Apenas quando o programa não tem variáveis", "correct": false, "explanation": "while justamente depende de uma variável de condição para terminar." }
+          ]
+        },
+        {
+          "id": "q4-5",
+          "type": "trace",
+          "prompt": "Qual valor final é impresso pelo código abaixo?",
+          "code": "soma = 0\nfor i in range(1, 4):\n    soma += i * 2\nprint(soma)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "6", "correct": false, "explanation": "6 seria a soma de 1+2+3, mas cada i é multiplicado por 2." },
+            { "id": "b", "shape": "diamond", "label": "12", "correct": true, "explanation": "Exato! i=1 (+2 -> 2), i=2 (+4 -> 6), i=3 (+6 -> 12)." },
+            { "id": "c", "shape": "hexagon", "label": "20", "correct": false, "explanation": "Lembre-se que range(1, 4) para em 3 (não inclui 4)." },
+            { "id": "d", "shape": "star", "label": "8", "correct": false, "explanation": "2 + 4 + 6 = 12." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 5,
+    "module_id": "m4",
+    "title": "Semana 5 · Funções, Depuração e Testes",
+    "district_name": "Oficina de Reparo de Bugs",
+    "level_badge": "N4 · Detetive de Código",
+    "emblem": "Emblema do Detetive de Bugs",
+    "subtitle": "Separe print de return, escreva funções puras, domine a Depuração em 4 Passos e valide tudo com assert.",
+    "estimated_label": "7h 00m",
+    "theme_accent": "peach",
+    "skills": ["def & return", "Depuração 4 Passos", "Testes assert"],
+    "unit_codes": ["U4.1", "U4.2", "U4.3", "U4.4"],
+    "storytelling": {
+      "opening_title": "Capítulo 5: Clínica de Bugs na Oficina Central",
+      "bito_role": "Detetive de Código · Colete Pêssego",
+      "mission_goal": "Diagnosticar 3 sistemas quebrados usando o método científico de depuração em 4 passos e montar o Kit Modular Testado da cidade.",
+      "scenes": [
+        {
+          "title": "Cena 1 — Código gigante, bug escondido",
+          "text": "A Oficina de Reparo recebeu três scripts cheios de falhas silenciosas. Quem tenta chutar correções no escuro perde horas — mas quem usa o ciclo de 4 passos acha a causa raiz em minutos!",
+          "bito_quote": "1. Compreender o problema → 2. Observar os sintomas → 3. Diagnosticar a causa raiz → 4. Corrigir e verificar com testes!"
+        },
+        {
+          "title": "Cena 2 — print() mostra, return entrega",
+          "text": "Uma função que só dá `print()` devolve `None` para o resto do programa. Com `return`, suas funções puras podem ser combinadas e testadas com `assert` automaticamente.",
+          "bito_quote": "Funções curtas e puras são a base de qualquer projeto profissional de software."
+        },
+        {
+          "title": "Cena 3 — Seu Kit Modular Testado",
+          "text": "Complete a Clínica de Bugs, crie 4 funções puras testadas no Projeto M4 e conquiste o título de Detetive de Código no Quiz da Semana 5!",
+          "bito_quote": "Lupa na mão (e teclado pronto)! Vamos depurar."
+        }
+      ],
+      "closing_celebration": "Oficina 100% restaurada! Você agora constrói funções puras, caça bugs com método e prova que seu código funciona com assert."
+    },
+    "quiz": {
+      "id": "quiz-semana-5",
+      "title": "Quiz Avaliativo · Semana 5",
+      "description": "5 questões sobre def/return, escopo local, método sistemático de depuração em 4 passos e testes assert.",
+      "passing_percent": 60,
+      "mastery_points": 50,
+      "competency": "depuracao_testes",
+      "questions": [
+        {
+          "id": "q5-1",
+          "type": "trace",
+          "prompt": "O que será impresso ao executar o código abaixo?",
+          "code": "def dobrar(x):\n    print(x * 2)\n\nres = dobrar(5)\nprint(\"Resultado:\", res)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "10 e depois Resultado: 10", "correct": false, "explanation": "Sem a palavra-chave return, a função devolve None em vez de 10!" },
+            { "id": "b", "shape": "diamond", "label": "10 e depois Resultado: None", "correct": true, "explanation": "Exato! print() apenas exibe 10; como faltou `return x * 2`, res recebe None." },
+            { "id": "c", "shape": "hexagon", "label": "Apenas Resultado: 10", "correct": false, "explanation": "dobrar(5) executa o print(10) interno e devolve None." },
+            { "id": "d", "shape": "star", "label": "NameError", "correct": false, "explanation": "Todos os nomes existem; o bug é confundir print com return." }
+          ]
+        },
+        {
+          "id": "q5-2",
+          "type": "choice",
+          "prompt": "Qual é a ordem correta do processo sistemático de depuração em 4 etapas (Michaeli & Romeike)?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Compreender o problema → Identificar sintomas → Diagnosticar a causa raiz → Gerar e verificar a correção", "correct": true, "explanation": "Perfeito! Seguir esses 4 passos substitui tentativa e erro aleatória por diagnóstico confiável." },
+            { "id": "b", "shape": "diamond", "label": "Apagar o arquivo inteiro → Reescrever sem ler o erro → Trocar variáveis aleatoriamente", "correct": false, "explanation": "Tentativa e erro sem diagnóstico desperdiça tempo e aumenta a frustração." },
+            { "id": "c", "shape": "hexagon", "label": "Ignorar o traceback → Rodar 10 vezes esperando mudar", "correct": false, "explanation": "O traceback informa o tipo e a linha do erro — é sua melhor pista." },
+            { "id": "d", "shape": "star", "label": "Remover todos os testes assert", "correct": false, "explanation": "Testes assert são aliados para verificar se a correção realmente funcionou." }
+          ]
+        },
+        {
+          "id": "q5-3",
+          "type": "choice",
+          "prompt": "O que caracteriza uma função pura?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Recebe seus dados por parâmetros, não modifica estado externo e retorna sempre a mesma saída para as mesmas entradas", "correct": true, "explanation": "Isso mesmo! Funções puras são fáceis de ler, reaproveitar e testar com assert." },
+            { "id": "b", "shape": "diamond", "label": "Usa apenas variáveis globais sem nenhum parâmetro", "correct": false, "explanation": "Depender de globais dificulta testes e causa efeitos colaterais inesperados." },
+            { "id": "c", "shape": "hexagon", "label": "Nunca pode ter a palavra return", "correct": false, "explanation": "Pelo contrário: funções puras comunicam seu resultado via return." },
+            { "id": "d", "shape": "star", "label": "Precisa ter pelo menos 100 linhas", "correct": false, "explanation": "Boas funções costumam ser curtas e focadas em uma única responsabilidade." }
+          ]
+        },
+        {
+          "id": "q5-4",
+          "type": "trace",
+          "prompt": "O que acontece quando o comando `assert somar(2, 3) == 6` é executado com uma função `somar` que retorna 5?",
+          "code": "def somar(a, b):\n    return a + b\n\nassert somar(2, 3) == 6",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "O Python lança AssertionError avisando que o teste falhou", "correct": true, "explanation": "Correto! Como 5 == 6 é False, assert interrompe imediatamente com AssertionError." },
+            { "id": "b", "shape": "diamond", "label": "O Python corrige a função somar sozinho", "correct": false, "explanation": "assert verifica a condição e avisa quando ela falha, mas cabe a você corrigir o código ou o teste." },
+            { "id": "c", "shape": "hexagon", "label": "O comando é ignorado silenciosamente", "correct": false, "explanation": "Ele só passa silenciosamente quando a condição é True." },
+            { "id": "d", "shape": "star", "label": "Retorna True mesmo sendo falso", "correct": false, "explanation": "assert dispara AssertionError para qualquer condição falsa." }
+          ]
+        },
+        {
+          "id": "q5-5",
+          "type": "bug",
+          "prompt": "Qual erro ocorre ao tentar ler a variável local `taxa` fora da função `calcular()`?",
+          "code": "def calcular():\n    taxa = 0.1\n    return taxa\n\nprint(taxa)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "NameError — `taxa` existe apenas no escopo local de `calcular()`", "correct": true, "explanation": "Na mosca! Variáveis criadas dentro de uma função morrem quando ela termina; use o valor devolvido por `return`." },
+            { "id": "b", "shape": "diamond", "label": "ZeroDivisionError", "correct": false, "explanation": "Não há divisão no código; o problema é escopo local." },
+            { "id": "c", "shape": "hexagon", "label": "Imprime 0.1 normalmente", "correct": false, "explanation": "Fora da função, o nome `taxa` não está definido." },
+            { "id": "d", "shape": "star", "label": "IndentationError", "correct": false, "explanation": "A indentação de 4 espaços está correta." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 6,
+    "module_id": "m5",
+    "title": "Semana 6 · Estruturas de Dados Compostas",
+    "district_name": "Arquivo Vivo da Cidade",
+    "level_badge": "N5 · Arquiteto de Dados",
+    "emblem": "Emblema do Arquivo Vivo",
+    "subtitle": "Modele dados reais com fatiamento de strings, listas filtráveis, tuplas imutáveis e dicionários estruturados.",
+    "estimated_label": "8h 00m",
+    "theme_accent": "sky",
+    "skills": ["Strings & Slices", "Listas & Filtros", "Tuplas & Dicts"],
+    "unit_codes": ["U5.1", "U5.2", "U5.3", "U5.4"],
+    "storytelling": {
+      "opening_title": "Capítulo 6: Organizando o Arquivo Vivo da Cidade",
+      "bito_role": "Arquivista de Dados · Colete Azul Céu",
+      "mission_goal": "Transformar cadastros bagunçados de livros acessíveis e termos de Libras em coleções limpas (listas de dicionários) com busca rápida.",
+      "scenes": [
+        {
+          "title": "Cena 1 — Variáveis soltas não dão conta de mil livros",
+          "text": "O Arquivo Vivo da Cidade recebeu centenas de cadastros de materiais acessíveis. Criar `livro1`, `livro2`, `livro3` é inviável — precisamos de estruturas compostas!",
+          "bito_quote": "Listas guardam sequências ordenadas, tuplas protegem registros fixos e dicionários ligam cada dado a uma chave com nome claro."
+        },
+        {
+          "title": "Cena 2 — Mutabilidade sem surpresas",
+          "text": "Quando duas variáveis apontam para a mesma lista, alterar uma altera a outra. Nesta semana você vai usar `.copy()`, filtros puros e `.get()` para evitar `IndexError` e `KeyError`.",
+          "bito_quote": "Padrão de ouro em coleções: Criar lista resultado → Percorrer → Filtrar → Anexar!"
+        },
+        {
+          "title": "Cena 3 — Sistema de Cadastro e Busca em Memória",
+          "text": "Conclua as 4 unidades e o Quiz da Semana 6 para inaugurar o catálogo buscável do Arquivo Vivo!",
+          "bito_quote": "Hora de virar Arquiteto de Dados!"
+        }
+      ],
+      "closing_celebration": "O Arquivo Vivo da Cidade está catalogado e pesquisável! Você domina strings, listas, tuplas e dicionários sem efeitos colaterais."
+    },
+    "quiz": {
+      "id": "quiz-semana-6",
+      "title": "Quiz Avaliativo · Semana 6",
+      "description": "5 questões sobre indexação base zero, fatiamento, mutabilidade de listas, tuplas e busca segura em dicionários.",
+      "passing_percent": 60,
+      "mastery_points": 50,
+      "competency": "estruturas_dados",
+      "questions": [
+        {
+          "id": "q6-1",
+          "type": "trace",
+          "prompt": "Qual trecho retorna a expressão `palavra[0:3]` e `palavra[-1]`?",
+          "code": "palavra = \"Python\"\nprint(palavra[0:3], palavra[-1])",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Pyt e n", "correct": true, "explanation": "Correto! Índices começam em 0 (0, 1, 2 -> 'Pyt') e -1 sempre aponta para o último caractere ('n')." },
+            { "id": "b", "shape": "diamond", "label": "Pyth e o", "correct": false, "explanation": "Em fatiamento [0:3], o índice final 3 não entra; e -1 é o último caractere." },
+            { "id": "c", "shape": "hexagon", "label": "yth e P", "correct": false, "explanation": "O índice 0 é o primeiro caractere ('P'), não o segundo." },
+            { "id": "d", "shape": "star", "label": "IndexError", "correct": false, "explanation": "Tanto o slice [0:3] quanto o índice negativo -1 são totalmente válidos." }
+          ]
+        },
+        {
+          "id": "q6-2",
+          "type": "choice",
+          "prompt": "Qual é a principal diferença entre uma `list` (lista) e uma `tuple` (tupla) em Python?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Listas são mutáveis (aceitam .append() e alterações); tuplas são imutáveis após criadas", "correct": true, "explanation": "Exato! Use listas para coleções que crescem/mudam e tuplas para registros fixos (como coordenadas ou pares de retorno)." },
+            { "id": "b", "shape": "diamond", "label": "Tuplas só guardam números e listas só guardam textos", "correct": false, "explanation": "Ambas aceitam quaisquer tipos de dados." },
+            { "id": "c", "shape": "hexagon", "label": "Listas não podem ser usadas em laços for", "correct": false, "explanation": "Tanto listas quanto tuplas são iteráveis com for." },
+            { "id": "d", "shape": "star", "label": "Não há diferença além dos parênteses", "correct": false, "explanation": "A imutabilidade da tupla protege dados que não devem ser modificados acidentalmente." }
+          ]
+        },
+        {
+          "id": "q6-3",
+          "type": "choice",
+          "prompt": "Como ler com segurança a chave `\"cidade\"` de um dicionário `aluno` sem disparar `KeyError` caso ela não exista?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "aluno.get(\"cidade\", \"Não informada\")", "correct": true, "explanation": "Perfeito! O método .get(chave, padrao) devolve o valor padrão sem quebrar o programa." },
+            { "id": "b", "shape": "diamond", "label": "aluno[\"cidade\"]", "correct": false, "explanation": "O acesso direto com colchetes dispara KeyError se a chave não existir." },
+            { "id": "c", "shape": "hexagon", "label": "aluno.append(\"cidade\")", "correct": false, "explanation": "Dicionários não possuem método .append() (isso é de listas)." },
+            { "id": "d", "shape": "star", "label": "aluno(0)", "correct": false, "explanation": "Dicionários não são chamados como função nem indexados por posição inteira." }
+          ]
+        },
+        {
+          "id": "q6-4",
+          "type": "trace",
+          "prompt": "O que o código abaixo imprime por causa da referência compartilhada entre listas?",
+          "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "[1, 2]", "correct": false, "explanation": "b = a não cria cópia — ambas as etiquetas apontam para a MESMA lista na memória!" },
+            { "id": "b", "shape": "diamond", "label": "[1, 2, 3]", "correct": true, "explanation": "Na mosca! Para evitar alterar `a`, faça uma cópia independente com `b = a.copy()`." },
+            { "id": "c", "shape": "hexagon", "label": "[3]", "correct": false, "explanation": ".append(3) adiciona ao final da lista existente." },
+            { "id": "d", "shape": "star", "label": "TypeError", "correct": false, "explanation": "O código executa sem erro, mas produz efeito colateral em `a`." }
+          ]
+        },
+        {
+          "id": "q6-5",
+          "type": "trace",
+          "prompt": "Qual valor fica em `nome` e `nota` após o desempacotamento de tupla abaixo?",
+          "code": "registro = (\"Bia\", 9.5)\nnome, nota = registro\nprint(f\"{nome}: {nota}\")",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Bia: 9.5", "correct": true, "explanation": "Exato! O desempacotamento atribui cada elemento da tupla à variável correspondente na mesma ordem." },
+            { "id": "b", "shape": "diamond", "label": "9.5: Bia", "correct": false, "explanation": "A ordem é preservada: primeiro item vai para nome, segundo vai para nota." },
+            { "id": "c", "shape": "hexagon", "label": "ValueError", "correct": false, "explanation": "Como há 2 variáveis para 2 valores, o desempacotamento funciona perfeitamente." },
+            { "id": "d", "shape": "star", "label": "(\"Bia\", 9.5): None", "correct": false, "explanation": "Os itens são separados em nome=\"Bia\" e nota=9.5." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 7,
+    "module_id": "m6",
+    "title": "Semana 7 · Persistência, Exceções e Mundo Real",
+    "district_name": "Cofre de Dados Resiliente",
+    "level_badge": "N5 · Arquiteto de Dados",
+    "emblem": "Emblema do Código Resiliente",
+    "subtitle": "Trate falhas reais com try/except específico, serialize listas em JSON/CSV e escreva código limpo seguindo a PEP 8.",
+    "estimated_label": "5h 30m",
+    "theme_accent": "rose",
+    "skills": ["try/except", "JSON & CSV", "Boas Práticas PEP 8"],
+    "unit_codes": ["U6.1", "U6.2", "U6.3"],
+    "storytelling": {
+      "opening_title": "Capítulo 7: Blindando o Cofre de Dados",
+      "bito_role": "Engenheiro de Confiabilidade · Colete Coral",
+      "mission_goal": "Salvar os registros da cidade em JSON UTF-8, tratar arquivos corrompidos com mensagens claras e refatorar o código no padrão PEP 8.",
+      "scenes": [
+        {
+          "title": "Cena 1 — O que acontece quando a energia cai?",
+          "text": "Dados guardados apenas em memória somem quando o programa fecha. No Cofre de Dados Resiliente, vamos aprender a serializar registros em JSON e CSV sem perder nada.",
+          "bito_quote": "E nunca use um `except:` genérico que engole todo erro sem avisar — capture sempre a exceção específica!"
+        },
+        {
+          "title": "Cena 2 — Código é lido muito mais vezes do que é escrito",
+          "text": "Com PEP 8, nomes semânticos em `snake_case` e funções curtas, qualquer pessoa da comunidade consegue revisar e evoluir seu projeto.",
+          "bito_quote": "Nesta semana você também confere como preparar um ambiente local acessível (Python + VS Code Screen Reader Mode)."
+        },
+        {
+          "title": "Cena 3 — Pronto para o Projeto Integrador",
+          "text": "Vença as 3 unidades e o Quiz Avaliativo da Semana 7 para destravar a grande Praça Open Source!",
+          "bito_quote": "Vamos blindar esse sistema!"
+        }
+      ],
+      "closing_celebration": "O Cofre de Dados está seguro, legível e persistente em JSON! Falta apenas a grande entrega final na Praça Open Source."
+    },
+    "quiz": {
+      "id": "quiz-semana-7",
+      "title": "Quiz Avaliativo · Semana 7",
+      "description": "5 questões sobre tratamento específico com try/except, JSON UTF-8 e boas práticas PEP 8.",
+      "passing_percent": 60,
+      "mastery_points": 50,
+      "competency": "depuracao_testes",
+      "questions": [
+        {
+          "id": "q7-1",
+          "type": "choice",
+          "prompt": "Por que devemos evitar um bloco `except:` genérico sem especificar o tipo de exceção?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Porque ele oculta bugs inesperados (como NameError ou TypeError), dificultando a depuração", "correct": true, "explanation": "Correto! Capture apenas exceções esperadas (ex.: ValueError, ZeroDivisionError, KeyError)." },
+            { "id": "b", "shape": "diamond", "label": "Porque try/except só funciona uma vez por arquivo", "correct": false, "explanation": "Você pode usar quantos try/except forem necessários, sempre com exceções específicas." },
+            { "id": "c", "shape": "hexagon", "label": "Porque except genérico deixa o computador sem memória", "correct": false, "explanation": "O risco principal é mascarar erros reais de programação." },
+            { "id": "d", "shape": "star", "label": "Porque o Python não aceita except sem nome", "correct": false, "explanation": "O Python aceita sintaticamente, mas a PEP 8 desaconselha fortemente." }
+          ]
+        },
+        {
+          "id": "q7-2",
+          "type": "choice",
+          "prompt": "No módulo padrão `json` do Python, qual função transforma uma lista de dicionários em texto JSON (e vice-versa)?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "json.dumps() transforma em texto JSON; json.loads() converte texto JSON de volta para Python", "correct": true, "explanation": "Perfeito! O 's' no final de dumps/loads significa string (texto)." },
+            { "id": "b", "shape": "diamond", "label": "json.print() e json.input()", "correct": false, "explanation": "Essas funções não existem no módulo json; use dumps() e loads()." },
+            { "id": "c", "shape": "hexagon", "label": "json.open() e json.close()", "correct": false, "explanation": "Para serializar/desserializar texto, use json.dumps() e json.loads()." },
+            { "id": "d", "shape": "star", "label": "json.list() e json.dict()", "correct": false, "explanation": "Use json.dumps() para gerar JSON e json.loads() para ler JSON." }
+          ]
+        },
+        {
+          "id": "q7-3",
+          "type": "choice",
+          "prompt": "Pela convenção PEP 8 de Python, qual nome segue o padrão recomendado para funções e variáveis?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "calcular_media_final (snake_case em minúsculas)", "correct": true, "explanation": "Exato! Funções e variáveis em Python usam snake_case descritivo." },
+            { "id": "b", "shape": "diamond", "label": "x1", "correct": false, "explanation": "Nomes crípticos como x1 dificultam a leitura para você mesmo e para colegas." },
+            { "id": "c", "shape": "hexagon", "label": "CALCULAR_MEDIA_FINAL", "correct": false, "explanation": "MAIÚSCULAS_COM_SUBLINHADO são reservadas para constantes globais na PEP 8." },
+            { "id": "d", "shape": "star", "label": "CalcularMediaFinal", "correct": false, "explanation": "PascalCase (CapWords) é reservado para nomes de classes na PEP 8." }
+          ]
+        },
+        {
+          "id": "q7-4",
+          "type": "trace",
+          "prompt": "O que o código abaixo retorna quando chamamos `converter_inteiro(\"abc\")`?",
+          "code": "def converter_inteiro(texto):\n    try:\n        return int(texto)\n    except ValueError:\n        return None",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "None (tratando o ValueError sem derrubar o programa)", "correct": true, "explanation": "Correto! O bloco except ValueError captura a falha de conversão e devolve None de forma previsível." },
+            { "id": "b", "shape": "diamond", "label": "0", "correct": false, "explanation": "O bloco except retorna explicitamente None." },
+            { "id": "c", "shape": "hexagon", "label": "Trava o programa com ValueError", "correct": false, "explanation": "Como ValueError está tratado no except, o programa continua normalmente." },
+            { "id": "d", "shape": "star", "label": "\"abc\"", "correct": false, "explanation": "Ele retorna None quando a conversão falha." }
+          ]
+        },
+        {
+          "id": "q7-5",
+          "type": "choice",
+          "prompt": "Por que usamos `ensure_ascii=False` em `json.dumps(dados, ensure_ascii=False)` ao salvar textos em português?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Para preservar acentos (ç, ã, é) legíveis em UTF-8 em vez de códigos como \\u00e3", "correct": true, "explanation": "Isso mesmo! Garante arquivos legíveis para humanos e leitores de tela em português." },
+            { "id": "b", "shape": "diamond", "label": "Para apagar todos os acentos do texto", "correct": false, "explanation": "Pelo contrário: ensure_ascii=False mantém os caracteres acentuados intactos." },
+            { "id": "c", "shape": "hexagon", "label": "Para criptografar a senha do usuário", "correct": false, "explanation": "JSON não é criptografia; ensure_ascii=False controla apenas a codificação de caracteres." },
+            { "id": "d", "shape": "star", "label": "Para impedir o arquivo de abrir no navegador", "correct": false, "explanation": "UTF-8 é o padrão universal da web." }
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "week_number": 8,
+    "module_id": "m7",
+    "title": "Semana 8 · Projeto Integrador e Comunidade Aberta",
+    "district_name": "Praça Open Source",
+    "level_badge": "N6 · Construtor Aberto",
+    "emblem": "Emblema de Construtor Aberto",
+    "subtitle": "Projete, implemente, documente seu Capstone em 3 checkpoints e prepare sua primeira contribuição à comunidade ABCode.",
+    "estimated_label": "6h 00m",
+    "theme_accent": "yellow",
+    "skills": ["Capstone", "README Acessível", "Open Source (PR)"],
+    "unit_codes": ["U7.1", "U7.2", "U7.3"],
+    "storytelling": {
+      "opening_title": "Capítulo 8: Inauguração da Praça Open Source",
+      "bito_role": "Mentor Comunitário · Colete Arco-Íris ABCode",
+      "mission_goal": "Entregar seu Projeto Integrador testado em 3 checkpoints (Escopo → Protótipo Testado → README + 1ª Contribuição Aberta) e publicar no Portfólio Vivo.",
+      "scenes": [
+        {
+          "title": "Cena 1 — De aprendiz a Construtor Aberto",
+          "text": "Olhe para trás: você chegou na Estação de Boas-Vindas sem precisar saber nada de código. Agora chegou à Praça Open Source, onde cada pessoa constrói e compartilha ferramentas reais!",
+          "bito_quote": "Você escolhe o tema do seu Projeto Integrador (DUA 7.1/7.2): Organizador de Estudos Acessível, Simulador Financeiro, Glossário Bilíngue ou Analisador de Dados."
+        },
+        {
+          "title": "Cena 2 — Três checkpoints sem bloqueio",
+          "text": "Projetos abertos não precisam assustar: dividimos tudo em 3 marcos claros com a mesma rubrica transparente de 5 critérios (testes, legibilidade, decomposição, tratamento de erros e documentação).",
+          "bito_quote": "E o próprio repositório do ABCode está de portas abertas para sua primeira contribuição: melhorar uma tradução de erro, sugerir um teste ou gravar um sinal em Libras!"
+        },
+        {
+          "title": "Cena 3 — O grande encerramento",
+          "text": "Conclua os 3 checkpoints e o Quiz Final da Semana 8 para exportar seu Selo Verificável de Construtor Aberto!",
+          "bito_quote": "And remind this, anybody can code :)"
+        }
+      ],
+      "closing_celebration": "Parabéns, Construtor Aberto! Você completou toda a jornada da Cidade Aberta em Python. Exporte seu Selo Verificável no Dashboard e compartilhe sua conquista!"
+    },
+    "quiz": {
+      "id": "quiz-semana-8",
+      "title": "Quiz Final · Semana 8 (Capstone & Open Source)",
+      "description": "5 questões finais sobre decomposição de projetos, documentação acessível, ética/privacidade (SEP/CS2023) e contribuição open source.",
+      "passing_percent": 60,
+      "mastery_points": 60,
+      "competency": "colaboracao_aberta",
+      "questions": [
+        {
+          "id": "q8-1",
+          "type": "choice",
+          "prompt": "Por que dividir um Projeto Integrador em 3 checkpoints (Proposta → Protótipo Testado → Entrega Documentada) é mais eficaz do que tentar codar tudo de uma vez?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Reduz a sobrecarga cognitiva, valida cedo as funções com testes e evita paralisia diante da tela em branco", "correct": true, "explanation": "Exato! Checkpoints claros são o principal moderador de sucesso na Aprendizagem Baseada em Projetos (Chen & Yang, 2019)." },
+            { "id": "b", "shape": "diamond", "label": "Porque o Python não deixa escrever arquivos com mais de 20 linhas", "correct": false, "explanation": "Checkpoints são uma prática de engenharia e design instrucional, não uma limitação da linguagem." },
+            { "id": "c", "shape": "hexagon", "label": "Para eliminar a necessidade de escrever testes assert", "correct": false, "explanation": "Os testes são o coração do Checkpoint 2!" },
+            { "id": "d", "shape": "star", "label": "Para impedir outras pessoas de lerem seu código", "correct": false, "explanation": "Pelo contrário: entregas organizadas facilitam revisão e colaboração aberta." }
+          ]
+        },
+        {
+          "id": "q8-2",
+          "type": "choice",
+          "prompt": "O que NÃO pode faltar em um README acessível de um projeto Python aberto?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Objetivo em Português Claro, como executar/testar, exemplos de entrada/saída e descrição textual de imagens", "correct": true, "explanation": "Perfeito! Um README claro remove as principais barreiras de entrada em projetos open source (Steinmacher et al., 2015)." },
+            { "id": "b", "shape": "diamond", "label": "Apenas capturas de tela sem texto alternativo", "correct": false, "explanation": "Imagens sem texto alternativo excluem pessoas cegas e dificultam copiar comandos." },
+            { "id": "c", "shape": "hexagon", "label": "Senhas e chaves secretas do servidor", "correct": false, "explanation": "Nunca publique senhas ou segredos em repositórios!" },
+            { "id": "d", "shape": "star", "label": "Jargões em inglês sem explicação", "correct": false, "explanation": "Documentação inclusiva privilegia linguagem clara e direta." }
+          ]
+        },
+        {
+          "id": "q8-3",
+          "type": "choice",
+          "prompt": "Segundo o padrão ético e de privacidade (LGPD + W3C TAG § 2.7), como uma plataforma inclusiva deve lidar com preferências de acessibilidade?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Nunca detectar leitores de tela via scripts e manter preferências no localStorage por padrão, sem coletar dados sensíveis sem consentimento destacado", "correct": true, "explanation": "Exatamente! Privacidade assistiva é um direito fundamental e protege a autonomia da pessoa usuária." },
+            { "id": "b", "shape": "diamond", "label": "Rastrear silenciosamente qual tecnologia assistiva cada aluno usa", "correct": false, "explanation": "Isso viola o W3C TAG § 2.7 e a LGPD (dados sensíveis de saúde)." },
+            { "id": "c", "shape": "hexagon", "label": "Exigir laudo médico para ativar alto contraste", "correct": false, "explanation": "No DUA 3.0, recursos de acessibilidade são universais e abertos a qualquer pessoa." },
+            { "id": "d", "shape": "star", "label": "Criar um site separado e simplificado só para pessoas com deficiência", "correct": false, "explanation": "A diretriz do DUA 3.0 é paridade em ambiente unificado, nunca segregação." }
+          ]
+        },
+        {
+          "id": "q8-4",
+          "type": "choice",
+          "prompt": "Qual destas é uma forma legítima de fazer sua primeira contribuição open source no ABCode?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Melhorar uma tradução de erro em pt-BR, propor um novo caso de teste, gravar um sinal-termo em Libras ou reportar uma barreira de acessibilidade", "correct": true, "explanation": "Exato! Na Participação Periférica Legítima (Lave & Wenger), toda microcontribuição útil constrói a comunidade." },
+            { "id": "b", "shape": "diamond", "label": "Só é possível contribuir depois de 10 anos de experiência", "correct": false, "explanation": "Iniciantes enxergam barreiras e dúvidas que veteranos muitas vezes não percebem!" },
+            { "id": "c", "shape": "hexagon", "label": "Apenas modificando o banco de dados de produção diretamente", "correct": false, "explanation": "Contribuições abertas passam por issues e Pull Requests revisados com testes." },
+            { "id": "d", "shape": "star", "label": "Apagando testes que falharam para o build ficar verde", "correct": false, "explanation": "Testes que falham protegem o software — corrigimos o código, nunca escondemos o teste." }
+          ]
+        },
+        {
+          "id": "q8-5",
+          "type": "choice",
+          "prompt": "Na rubrica transparente de 5 critérios do Projeto Integrador (M7), quais dimensões são avaliadas?",
+          "options": [
+            { "id": "a", "shape": "triangle", "label": "Funcionalidade/testes, legibilidade, decomposição em funções, tratamento de erros e documentação acessível", "correct": true, "explanation": "Parabéns! Você domina todos os pilares de qualidade de software da trilha Python do ABCode." },
+            { "id": "b", "shape": "diamond", "label": "Velocidade de digitação e número de horas conectado", "correct": false, "explanation": "Avaliamos domínio real por evidência, nunca tempo de tela ou pressa." },
+            { "id": "c", "shape": "hexagon", "label": "Posição em um ranking competitivo global", "correct": false, "explanation": "O ABCode não usa rankings individuais punitivos." },
+            { "id": "d", "shape": "star", "label": "Quantidade de efeitos visuais piscantes na tela", "correct": false, "explanation": "Flashes rápidos (> 3/s) violam a acessibilidade e são proibidos." }
+          ]
+        }
+      ]
+    }
+  }
+]

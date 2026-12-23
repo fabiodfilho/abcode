@@ -1,0 +1,147 @@
+{
+  "id": "py-m6-u62",
+  "unit_code": "U6.2",
+  "module_id": "m6",
+  "module_title": "Módulo 6 — Persistência, Exceções e Mundo Real",
+  "module_order": 6,
+  "order": 24,
+  "slug": "u6-2-json-csv-persistencia",
+  "title": "Arquivos texto, CSV e JSON UTF-8",
+  "estimated_minutes": 40,
+  "active_ratio_note": "70% prática ativa — Semana 7 (Cofre de Dados Resiliente)",
+  "competencies": ["estruturas_dados", "arquitetura_projetos"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai serializar e ler listas de dicionários em JSON UTF-8 (`ensure_ascii=False`) e gerar relatórios acessíveis em Markdown.",
+  "spaced_warmup": [
+    {
+      "id": "w-m6-2",
+      "prompt": "Revisão da U6.1: por que capturar `except ValueError:` é melhor do que `except:`?",
+      "options": [
+        { "id": "a", "label": "Para tratar apenas o erro esperado sem silenciar bugs inesperados", "correct": true },
+        { "id": "b", "label": "Porque except vazio dá erro de sintaxe", "correct": false },
+        { "id": "c", "label": "Para acelerar a internet", "correct": false }
+      ],
+      "feedback": "Exceções específicas mantêm seu código previsível e fácil de depurar."
+    }
+  ],
+  "context_pbl": "O Cofre de Dados precisa salvar a lista de registros da cidade em formato JSON aberto (mantendo os acentos em português) e ler de volta com segurança mesmo se o JSON estiver corrompido.",
+  "narrative_bito": "JSON é a língua universal para trocar dados na web! Com `import json`, você converte dicionários Python em texto e de volta em duas linhas.",
+  "explanation": "O módulo padrão `json` oferece:\n\n- `json.dumps(dados, ensure_ascii=False)` — converte listas/dicionários Python em texto JSON legível em português.\n- `json.loads(texto_json)` — lê um texto JSON de volta para Python (disparando `json.JSONDecodeError` se estiver corrompido).",
+  "notional_machine": "Empacotador UTF-8: `dumps` embala objetos Python em texto padronizado; `loads` desembala de volta na memória.",
+  "micro_video": {
+    "title": "Serialização JSON em UTF-8 no Python (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "json.dumps com ensure_ascii=False." },
+      { "time": "02:00", "text": "Tratando JSON corrompido com json.JSONDecodeError." }
+    ]
+  },
+  "glossary_terms": ["dicionario", "lista", "valueerror"],
+  "worked_example": {
+    "title": "Salvando e lendo registros em JSON UTF-8",
+    "code": "import json\n\n# Submeta 1: Serializar lista preservando acentos\nregistros = [{\"nome\": \"João\", \"nivel\": 6}]\ntexto = json.dumps(registros, ensure_ascii=False)\n\n# Submeta 2: Ler de volta com segurança\nlido = json.loads(texto)\nprint(lido[0][\"nome\"])",
+    "trace_table": {
+      "caption": "Rastreamento de ida e volta com JSON",
+      "rows": [
+        { "step": 1, "line": 5, "action": "json.dumps(..., ensure_ascii=False)", "result": "Texto JSON UTF-8", "state": "texto = '[{\"nome\": \"João\", \"nivel\": 6}]'", "next": "Linha 8" },
+        { "step": 2, "line": 8, "action": "json.loads(texto)", "result": "Lista Python restaurada", "state": "lido[0]['nome'] == 'João'", "next": "Linha 9" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual o tipo de dado retornado por `json.dumps({\"a\": 1})`?",
+      "options": [
+        { "id": "a", "label": "str (texto em formato JSON)", "correct": true },
+        { "id": "b", "label": "dict", "correct": false },
+        { "id": "c", "label": "int", "correct": false }
+      ],
+      "explanation": "dumps significa dump to string — sempre retorna uma string JSON."
+    },
+    "run": {
+      "starter_code": "import json\ndados = {\"cidade\": \"São Paulo\", \"aberta\": True}\ntexto = json.dumps(dados, ensure_ascii=False)\nprint(type(texto), texto)\n",
+      "note": "Execute e note como True vira true no padrão JSON."
+    },
+    "investigate": {
+      "prompt": "Por que usamos `ensure_ascii=False` ao gerar JSON em português?",
+      "options": [
+        { "id": "a", "label": "Para manter acentos como ç e ã legíveis em UTF-8", "correct": true },
+        { "id": "b", "label": "Para apagar espaços", "correct": false },
+        { "id": "c", "label": "Porque sem isso json.dumps falha", "correct": false }
+      ],
+      "explanation": "Sem ensure_ascii=False, acentos viram códigos como \\u00e3."
+    },
+    "modify": {
+      "prompt": "Implemente `carregar_json_seguro(texto)` retornando o objeto lido ou `[]` se o texto estiver corrompido (`json.JSONDecodeError`).",
+      "starter_code": "import json\n\ndef carregar_json_seguro(texto):\n    return json.loads(texto)\n",
+      "solution_code": "import json\n\ndef carregar_json_seguro(texto):\n    try:\n        return json.loads(texto)\n    except json.JSONDecodeError:\n        return []\n",
+      "tests": [
+        { "label": "JSON válido", "call": "carregar_json_seguro('[1, 2]')", "expected": [1, 2] },
+        { "label": "JSON corrompido", "call": "carregar_json_seguro('{quebrado')", "expected": [] }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos para ler um JSON de registros com proteção contra arquivo corrompido.",
+    "blocks": [
+      { "id": "b1", "code": "import json", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "def ler_dados(texto):", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "try:", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "return json.loads(texto)", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "except json.JSONDecodeError:", "indent": 4, "correct_order": 4 },
+      { "id": "b6", "code": "return []", "indent": 8, "correct_order": 5 },
+      { "id": "d1", "code": "return json.dumps(texto)", "indent": 8, "distractor": true, "feedback": "json.dumps converte PARA texto; para LER texto JSON de volta para Python use json.loads()." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um gerador de relatório aberto a partir de JSON:",
+    "options": [
+      {
+        "id": "relatorio_md",
+        "title": "Opção A — Gerador de Lista Markdown a partir de JSON",
+        "description": "Implemente `json_para_markdown(texto_json)` que lê uma lista de dicionários `[{\"nome\": ...}]` e retorna linhas `\"- <nome>\"` separadas por `\\n` (ou `\"Dados inválidos\"` se JSON quebrar).",
+        "starter_code": "import json\n\ndef json_para_markdown(texto_json):\n    pass\n",
+        "solution_code": "import json\n\ndef json_para_markdown(texto_json):\n    try:\n        itens = json.loads(texto_json)\n    except json.JSONDecodeError:\n        return \"Dados inválidos\"\n    return \"\\n\".join(f\"- {item.get('nome', 'Sem nome')}\" for item in itens)\n",
+        "tests": [
+          { "label": "Dois registros", "call": "json_para_markdown('[{\"nome\": \"Ana\"}, {\"nome\": \"Léo\"}]')", "expected": "- Ana\n- Léo", "visible": true },
+          { "label": "JSON inválido", "call": "json_para_markdown('{invalido')", "expected": "Dados inválidos", "visible": true },
+          { "label": "Lista vazia", "call": "json_para_markdown('[]')", "expected": "", "visible": true },
+          { "label": "Sem chave nome", "call": "json_para_markdown('[{}]')", "expected": "- Sem nome", "visible": true },
+          { "label": "Teste adicional", "call": "json_para_markdown('[{\"nome\": \"João\"}]')", "expected": "- João", "visible": false }
+        ]
+      },
+      {
+        "id": "csv_simples",
+        "title": "Opção B — Leitor Simples de Linhas CSV",
+        "description": "Implemente `somar_coluna_csv(texto_csv)` onde cada linha é `\"item,valor\"` (sem cabeçalho) e retorne a soma float da segunda coluna (ignorando linhas vazias).",
+        "starter_code": "def somar_coluna_csv(texto_csv):\n    pass\n",
+        "solution_code": "def somar_coluna_csv(texto_csv):\n    total = 0.0\n    for linha in texto_csv.strip().splitlines():\n        if not linha.strip():\n            continue\n        partes = linha.split(\",\")\n        total += float(partes[1])\n    return total\n",
+        "tests": [
+          { "label": "Duas linhas", "call": "somar_coluna_csv('luz,120.5\\nagua,79.5')", "expected": 200.0, "visible": true },
+          { "label": "Uma linha", "call": "somar_coluna_csv('internet,90')", "expected": 90.0, "visible": true },
+          { "label": "Vazio", "call": "somar_coluna_csv('')", "expected": 0.0, "visible": true },
+          { "label": "Três linhas", "call": "somar_coluna_csv('a,10\\nb,20\\nc,5')", "expected": 35.0, "visible": true },
+          { "label": "Teste adicional", "call": "somar_coluna_csv('x,1.5\\ny,2.5')", "expected": 4.0, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Importe `json` no topo e envolva `json.loads(texto_json)` em `try/except json.JSONDecodeError:`.",
+      "Use `item.get('nome', 'Sem nome')` para evitar KeyError.",
+      "Junte as linhas com `\"\\n\".join(...)`."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Leitura JSON segura + Markdown",
+      "code": "import json\n\ndef json_para_markdown(texto_json):\n    try:\n        itens = json.loads(texto_json)\n    except json.JSONDecodeError:\n        return \"Dados inválidos\"\n    return \"\\n\".join(f\"- {i.get('nome', 'Sem nome')}\" for i in itens)"
+    }
+  ]
+}

@@ -4,9 +4,34 @@ import { setVLibrasVisible } from './vlibras.js';
 
 const EXTRA_KEYS = Object.freeze({
   FONT_RATIO: 'abcode:fontRatio',
+  THEME_MODE: 'abcode:theme',
   DYSLEXIA: 'abcode:dyslexia',
+  OPEN_DYSLEXIC: 'abcode:openDyslexic',
+  READING_RULER: 'abcode:readingRuler',
   VLIBRAS: 'abcode:vlibras',
+  SPEECH_RATE: 'abcode:speechRate',
 });
+
+const SPEECH_RATES = [0.85, 1, 1.25];
+
+/**
+ * Pré-processador de símbolos Python para leitura em voz alta (pt-BR),
+ * evitando que operadores como != ou <= sejam ignorados pelo sintetizador.
+ */
+export function preprocessPythonForSpeech(text) {
+  return String(text || '')
+    .replace(/!=/g, ' diferente de ')
+    .replace(/==/g, ' igual a ')
+    .replace(/<=/g, ' menor ou igual a ')
+    .replace(/>=/g, ' maior ou igual a ')
+    .replace(/\+=/g, ' soma e atribui ')
+    .replace(/-=/g, ' subtrai e atribui ')
+    .replace(/\/\//g, ' divisão inteira ')
+    .replace(/\*\*/g, ' elevado a ')
+    .replace(/->/g, ' retorna ')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
 
 export function initAccessibility({ doc = document, win = window, storage = localStore } = {}) {
   const bar = doc.querySelector('[data-a11y-bar]');
@@ -17,13 +42,19 @@ export function initAccessibility({ doc = document, win = window, storage = loca
   const increaseBtn = bar.querySelector('[data-a11y-action="increase-font"]');
   const decreaseBtn = bar.querySelector('[data-a11y-action="decrease-font"]');
   const zoomBadge = bar.querySelector('[data-a11y-zoom-badge]');
+  const comfortDarkBtn = bar.querySelector('[data-a11y-action="toggle-comfort-dark"]');
   const contrastBtn = bar.querySelector('[data-a11y-action="toggle-contrast"]');
   const dyslexiaBtn = bar.querySelector('[data-a11y-action="toggle-dyslexia"]');
   const vlibrasBtn = bar.querySelector('[data-a11y-action="toggle-vlibras"]');
   const readBtn = bar.querySelector('[data-a11y-action="read"]');
   const pauseBtn = bar.querySelector('[data-a11y-action="pause"]');
   const resumeBtn = bar.querySelector('[data-a11y-action="resume"]');
+  const speechRateBtn = bar.querySelector('[data-a11y-action="speech-rate"]');
   const mobileToggleBtn = bar.querySelector('[data-a11y-mobile-toggle]');
+  const readingPanel = bar.querySelector('[data-a11y-reading-panel]');
+  const closeReadingPanelBtn = bar.querySelector('[data-a11y-close-reading-panel]');
+  const rulerToggle = bar.querySelector('[data-a11y-ruler-toggle]');
+  const openDyslexicToggle = bar.querySelector('[data-a11y-opendyslexic-toggle]');
 
   let currentScale = 1;
 
@@ -64,7 +95,7 @@ export function initAccessibility({ doc = document, win = window, storage = loca
 
     const elements = doc.querySelectorAll('body *');
     elements.forEach((el) => {
-      if (el.closest?.('[data-a11y-bar]')) {
+      if (el.closest?.('[data-a11y-bar]') || el.classList?.contains('ab-reading-ruler')) {
         return;
       }
       const computed = win.getComputedStyle(el).fontSize;
@@ -101,25 +132,129 @@ export function initAccessibility({ doc = document, win = window, storage = loca
     updateZoomUI();
   }
 
-  function applyTheme(isLight) {
-    doc.documentElement.classList.toggle('light-theme', isLight);
-    doc.documentElement.classList.toggle('high-contrast', isLight);
-    doc.body.classList.toggle('light-theme', isLight);
-    doc.body.classList.toggle('high-contrast', isLight);
-    doc.documentElement.style.backgroundColor = isLight ? '#0d0d0d' : '';
-    doc.documentElement.style.colorScheme = isLight ? 'dark' : '';
+  // 3 Temas Auditados: 'editorial-light' | 'comfort-dark' | 'high-contrast'
+  function resolveInitialTheme() {
+    const saved = storage.getItem(EXTRA_KEYS.THEME_MODE);
+    if (saved === 'high-contrast' || saved === 'comfort-dark' || saved === 'editorial-light') {
+      return saved;
+    }
+    if (storage.getItem(STORAGE_KEYS.THEME_LIGHT) === 'true') {
+      return 'high-contrast';
+    }
+    return 'editorial-light';
+  }
+
+  let themeMode = resolveInitialTheme();
+
+  function applyThemeMode(nextMode, { persist = true } = {}) {
+    themeMode = nextMode;
+    const isHighContrast = nextMode === 'high-contrast';
+    const isComfortDark = nextMode === 'comfort-dark';
+
+    doc.documentElement.classList.toggle('light-theme', isHighContrast);
+    doc.documentElement.classList.toggle('high-contrast', isHighContrast);
+    doc.documentElement.classList.toggle('comfort-dark', isComfortDark);
+    doc.body.classList.toggle('light-theme', isHighContrast);
+    doc.body.classList.toggle('high-contrast', isHighContrast);
+    doc.body.classList.toggle('comfort-dark', isComfortDark);
+
+    doc.documentElement.style.backgroundColor = isHighContrast ? '#000000' : isComfortDark ? '#16161a' : '';
+    doc.documentElement.style.colorScheme = isHighContrast || isComfortDark ? 'dark' : '';
+
     if (contrastBtn) {
-      contrastBtn.setAttribute('aria-pressed', String(isLight));
-      contrastBtn.classList.toggle('is-active', isLight);
+      contrastBtn.setAttribute('aria-pressed', String(isHighContrast));
+      contrastBtn.classList.toggle('is-active', isHighContrast);
+    }
+    if (comfortDarkBtn) {
+      comfortDarkBtn.setAttribute('aria-pressed', String(isComfortDark));
+      comfortDarkBtn.classList.toggle('is-active', isComfortDark);
+    }
+
+    if (persist) {
+      storage.setItem(EXTRA_KEYS.THEME_MODE, nextMode);
+      storage.setItem(STORAGE_KEYS.THEME_LIGHT, String(isHighContrast));
+    }
+
+    try {
+      win.dispatchEvent?.(new CustomEvent('abcode:themechange', { detail: { mode: nextMode } }));
+    } catch {
+      /* ambiente sem CustomEvent */
     }
   }
 
-  function applyDyslexia(enabled) {
+  // Modo Leitura Estruturada (WCAG 1.4.12) + régua opcional + OpenDyslexic opcional
+  let readingRulerEl = null;
+  let rulerActive = storage.getItem(EXTRA_KEYS.READING_RULER) === 'true';
+  let openDyslexicActive = storage.getItem(EXTRA_KEYS.OPEN_DYSLEXIC) === 'true';
+
+  function updateRulerPosition(y) {
+    if (readingRulerEl) {
+      readingRulerEl.style.top = `${Math.max(0, y - 20)}px`;
+    }
+  }
+
+  function handlePointerMove(event) {
+    updateRulerPosition(event.clientY);
+  }
+
+  function handleFocusIn(event) {
+    const rect = event.target?.getBoundingClientRect?.();
+    if (rect && Number.isFinite(rect.top)) {
+      updateRulerPosition(rect.top + rect.height / 2);
+    }
+  }
+
+  function applyReadingRuler(enabled) {
+    rulerActive = Boolean(enabled);
+    if (rulerToggle) {
+      rulerToggle.checked = rulerActive;
+    }
+    if (rulerActive) {
+      if (!readingRulerEl) {
+        readingRulerEl = doc.createElement('div');
+        readingRulerEl.className = 'ab-reading-ruler';
+        readingRulerEl.setAttribute('aria-hidden', 'true');
+        doc.body.append(readingRulerEl);
+      }
+      readingRulerEl.hidden = false;
+      doc.addEventListener('mousemove', handlePointerMove, { passive: true });
+      doc.addEventListener('focusin', handleFocusIn, { passive: true });
+    } else {
+      if (readingRulerEl) {
+        readingRulerEl.hidden = true;
+      }
+      doc.removeEventListener('mousemove', handlePointerMove);
+      doc.removeEventListener('focusin', handleFocusIn);
+    }
+  }
+
+  function applyOpenDyslexic(enabled) {
+    openDyslexicActive = Boolean(enabled);
+    doc.documentElement.classList.toggle('font-opendyslexic', openDyslexicActive);
+    doc.body.classList.toggle('font-opendyslexic', openDyslexicActive);
+    if (openDyslexicToggle) {
+      openDyslexicToggle.checked = openDyslexicActive;
+    }
+  }
+
+  function applyStructuredReading(enabled, { showPanel = false } = {}) {
     doc.documentElement.classList.toggle('dyslexia-font', enabled);
+    doc.documentElement.classList.toggle('structured-reading', enabled);
     doc.body.classList.toggle('dyslexia-font', enabled);
+    doc.body.classList.toggle('structured-reading', enabled);
     if (dyslexiaBtn) {
       dyslexiaBtn.setAttribute('aria-pressed', String(enabled));
       dyslexiaBtn.classList.toggle('is-active', enabled);
+    }
+    if (readingPanel) {
+      const open = Boolean(enabled && showPanel);
+      readingPanel.hidden = !open;
+      readingPanel.classList.toggle('hidden', !open);
+    }
+    if (!enabled) {
+      applyReadingRuler(false);
+    } else if (rulerActive) {
+      applyReadingRuler(true);
     }
   }
 
@@ -130,11 +265,11 @@ export function initAccessibility({ doc = document, win = window, storage = loca
     }
   }
 
-  let isLightTheme = storage.getItem(STORAGE_KEYS.THEME_LIGHT) === 'true';
-  applyTheme(isLightTheme);
+  applyThemeMode(themeMode, { persist: false });
 
-  let isDyslexia = storage.getItem(EXTRA_KEYS.DYSLEXIA) === 'true';
-  applyDyslexia(isDyslexia);
+  let isStructuredReading = storage.getItem(EXTRA_KEYS.DYSLEXIA) === 'true';
+  applyOpenDyslexic(openDyslexicActive);
+  applyStructuredReading(isStructuredReading, { showPanel: false });
 
   let isVLibras = storage.getItem(EXTRA_KEYS.VLIBRAS) === 'true';
   applyVLibrasState(isVLibras);
@@ -144,16 +279,38 @@ export function initAccessibility({ doc = document, win = window, storage = loca
 
   increaseBtn?.addEventListener('click', () => adjustFontSize(FONT_SCALE.STEP_UP));
   decreaseBtn?.addEventListener('click', () => adjustFontSize(FONT_SCALE.STEP_DOWN));
+
   contrastBtn?.addEventListener('click', () => {
-    isLightTheme = !isLightTheme;
-    applyTheme(isLightTheme);
-    storage.setItem(STORAGE_KEYS.THEME_LIGHT, String(isLightTheme));
+    applyThemeMode(themeMode === 'high-contrast' ? 'editorial-light' : 'high-contrast');
   });
+
+  comfortDarkBtn?.addEventListener('click', () => {
+    applyThemeMode(themeMode === 'comfort-dark' ? 'editorial-light' : 'comfort-dark');
+  });
+
   dyslexiaBtn?.addEventListener('click', () => {
-    isDyslexia = !isDyslexia;
-    applyDyslexia(isDyslexia);
-    storage.setItem(EXTRA_KEYS.DYSLEXIA, String(isDyslexia));
+    isStructuredReading = !isStructuredReading;
+    applyStructuredReading(isStructuredReading, { showPanel: isStructuredReading });
+    storage.setItem(EXTRA_KEYS.DYSLEXIA, String(isStructuredReading));
   });
+
+  closeReadingPanelBtn?.addEventListener('click', () => {
+    if (readingPanel) {
+      readingPanel.hidden = true;
+      readingPanel.classList.add('hidden');
+    }
+  });
+
+  rulerToggle?.addEventListener('change', () => {
+    applyReadingRuler(rulerToggle.checked);
+    storage.setItem(EXTRA_KEYS.READING_RULER, String(rulerToggle.checked));
+  });
+
+  openDyslexicToggle?.addEventListener('change', () => {
+    applyOpenDyslexic(openDyslexicToggle.checked);
+    storage.setItem(EXTRA_KEYS.OPEN_DYSLEXIC, String(openDyslexicToggle.checked));
+  });
+
   vlibrasBtn?.addEventListener('click', () => {
     isVLibras = !isVLibras;
     applyVLibrasState(isVLibras);
@@ -192,10 +349,32 @@ export function initAccessibility({ doc = document, win = window, storage = loca
     });
   }
 
-  // Leitura em voz alta (Web Speech API pt-BR + suporte a audiodescrição .mp3 da página)
+  // Leitura em voz alta (Web Speech API pt-BR + pré-processador Python + velocidade; nunca autoplay)
   let isReading = false;
   let isPaused = false;
   let activeAudio = null;
+  let speechRate = Number.parseFloat(storage.getItem(EXTRA_KEYS.SPEECH_RATE) || '1');
+  if (!SPEECH_RATES.includes(speechRate)) {
+    speechRate = 1;
+  }
+
+  function updateSpeechRateUI() {
+    if (speechRateBtn) {
+      speechRateBtn.textContent = `${speechRate}x`;
+      speechRateBtn.setAttribute('data-tooltip', `Velocidade da voz: ${speechRate}x`);
+    }
+  }
+  updateSpeechRateUI();
+
+  speechRateBtn?.addEventListener('click', () => {
+    const idx = SPEECH_RATES.indexOf(speechRate);
+    speechRate = SPEECH_RATES[(idx + 1) % SPEECH_RATES.length];
+    storage.setItem(EXTRA_KEYS.SPEECH_RATE, String(speechRate));
+    updateSpeechRateUI();
+    if (activeAudio) {
+      activeAudio.playbackRate = speechRate;
+    }
+  });
 
   function setReaderState(state) {
     readBtn?.classList.toggle('hidden', state !== 'play');
@@ -212,14 +391,15 @@ export function initAccessibility({ doc = document, win = window, storage = loca
   }
 
   function collectReadableText() {
-    let text = doc.body?.innerText ?? doc.body?.textContent ?? '';
+    const main = doc.querySelector('#main-content') || doc.body;
+    let text = main?.innerText ?? main?.textContent ?? '';
     const images = doc.getElementsByTagName('img');
     for (const img of images) {
       if (img.alt) {
         text += ` ${img.alt}`;
       }
     }
-    return text.trim();
+    return preprocessPythonForSpeech(text);
   }
 
   function startReading() {
@@ -232,6 +412,7 @@ export function initAccessibility({ doc = document, win = window, storage = loca
     if (audioSrc && typeof win.Audio === 'function') {
       try {
         activeAudio = new win.Audio(audioSrc);
+        activeAudio.playbackRate = speechRate;
         activeAudio.onplay = () => {
           isReading = true;
           isPaused = false;
@@ -271,6 +452,7 @@ export function initAccessibility({ doc = document, win = window, storage = loca
 
     const utterance = new win.SpeechSynthesisUtterance(textContent);
     utterance.lang = 'pt-BR';
+    utterance.rate = speechRate;
     utterance.onstart = () => {
       isReading = true;
       isPaused = false;
@@ -333,6 +515,8 @@ export function initAccessibility({ doc = document, win = window, storage = loca
 
   return Object.freeze({
     adjustFontSize,
-    getTheme: () => (isLightTheme ? 'light' : 'dark'),
+    getTheme: () => (themeMode === 'high-contrast' ? 'light' : 'dark'),
+    getThemeMode: () => themeMode,
+    setThemeMode: (mode) => applyThemeMode(mode),
   });
 }

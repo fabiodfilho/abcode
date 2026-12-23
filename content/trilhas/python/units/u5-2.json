@@ -1,0 +1,149 @@
+{
+  "id": "py-m5-u52",
+  "unit_code": "U5.2",
+  "module_id": "m5",
+  "module_title": "Módulo 5 — Estruturas de Dados Compostas",
+  "module_order": 5,
+  "order": 20,
+  "slug": "u5-2-listas-filtros",
+  "title": "Listas, filtros puros e mutabilidade",
+  "estimated_minutes": 40,
+  "active_ratio_note": "75% prática ativa — Semana 6 (Arquivo Vivo da Cidade)",
+  "competencies": ["estruturas_dados", "logica_fluxo"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai filtrar e transformar listas sem modificar a lista original por acidente, aplicando o padrão Criar resultado -> Percorrer -> Filtrar -> Anexar.",
+  "spaced_warmup": [
+    {
+      "id": "w-m5-2",
+      "prompt": "Revisão da U5.1: qual índice retorna o último item de qualquer lista não vazia?",
+      "options": [
+        { "id": "a", "label": "lista[-1]", "correct": true },
+        { "id": "b", "label": "lista[len(lista)]", "correct": false },
+        { "id": "c", "label": "lista[0]", "correct": false }
+      ],
+      "feedback": "lista[-1] sempre retorna o último item; lista[len(lista)] gera IndexError!"
+    }
+  ],
+  "context_pbl": "O catálogo da biblioteca pública precisa filtrar apenas as notas acima da média ou livros disponíveis sem destruir a lista original recebida.",
+  "narrative_bito": "Listas são mutáveis! Se você fizer `copia = original`, as duas apontam para o mesmo lugar. Crie sempre uma nova lista vazia `resultado = []` ao filtrar!",
+  "explanation": "Listas (`[...]`) guardam coleções ordenadas e mutáveis. Para filtrar itens com segurança:\n\n1. **Criar lista resultado vazia** (`resultado = []`)\n2. **Percorrer** cada elemento com `for item in lista:`\n3. **Filtrar** com `if`\n4. **Anexar** com `resultado.append(item)`",
+  "notional_machine": "Etiquetas na Mesma Caixa: `b = a` cola duas etiquetas na mesma caixa; `b = a.copy()` cria uma segunda caixa independente.",
+  "micro_video": {
+    "title": "Padrão de filtragem de listas e mutabilidade (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo acessível em produção — conteúdo interativo completo abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Por que b = a compartilha a mesma lista na memória." },
+      { "time": "02:00", "text": "Padrão Criar -> Percorrer -> Filtrar -> Anexar." }
+    ]
+  },
+  "glossary_terms": ["lista", "for", "escopo"],
+  "worked_example": {
+    "title": "Filtrando valores positivos em lista nova (4 submetas)",
+    "code": "# Submeta 1: Criar lista resultado vazia\nvalores = [12, -3, 0, 25]\npositivos = []\n\n# Submeta 2 e 3: Percorrer e filtrar\nfor v in valores:\n    if v > 0:\n        # Submeta 4: Anexar ao resultado\n        positivos.append(v)\n\nprint(positivos)",
+    "trace_table": {
+      "caption": "Rastreamento do filtro de lista",
+      "rows": [
+        { "step": 1, "line": 3, "action": "positivos = []", "result": "Lista vazia", "state": "positivos = []", "next": "Linha 6" },
+        { "step": 2, "line": 6, "action": "v = 12 -> 12 > 0 (True)", "result": "Anexa 12", "state": "positivos = [12]", "next": "Próximo v" },
+        { "step": 3, "line": 6, "action": "v = -3 -> -3 > 0 (False)", "result": "Ignora", "state": "positivos = [12]", "next": "Próximo v" },
+        { "step": 4, "line": 6, "action": "v = 25 -> 25 > 0 (True)", "result": "Anexa 25", "state": "positivos = [12, 25]", "next": "Linha 11" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Após `a = [1, 2]; b = a; b.append(9)`, qual é o valor de `a`?",
+      "options": [
+        { "id": "a", "label": "[1, 2, 9] porque a e b apontam para a mesma lista", "correct": true },
+        { "id": "b", "label": "[1, 2] porque b é uma cópia automática", "correct": false },
+        { "id": "c", "label": "Gera TypeError", "correct": false }
+      ],
+      "explanation": "Atribuir uma lista a outra variável copia apenas a referência. Use .copy() quando precisar de independência."
+    },
+    "run": {
+      "starter_code": "a = [1, 2]\nb = a\nb.append(9)\nprint(\"Lista a:\", a)\nc = a.copy()\nc.append(99)\nprint(\"Lista a após copy:\", a)\n",
+      "note": "Execute e observe a diferença entre atribuição direta e .copy()."
+    },
+    "investigate": {
+      "prompt": "Qual vantagem tem criar `resultado = []` em uma função de filtro em vez de remover itens da lista recebida?",
+      "options": [
+        { "id": "a", "label": "Mantém a lista original intacta (função pura) e evita bugs ao alterar uma lista durante o for", "correct": true },
+        { "id": "b", "label": "É obrigatório usar append apenas com strings", "correct": false },
+        { "id": "c", "label": "Python proíbe remover itens de listas", "correct": false }
+      ],
+      "explanation": "Retornar uma nova lista evita efeitos colaterais invisíveis no resto do programa."
+    },
+    "modify": {
+      "prompt": "Modifique `filtrar_aprovados(notas)` para retornar uma nova lista apenas com notas maiores ou iguais a `7.0`.",
+      "starter_code": "def filtrar_aprovados(notas):\n    resultado = []\n    for n in notas:\n        resultado.append(n)\n    return resultado\n",
+      "solution_code": "def filtrar_aprovados(notas):\n    resultado = []\n    for n in notas:\n        if n >= 7.0:\n            resultado.append(n)\n    return resultado\n",
+      "tests": [
+        { "label": "Lista mista", "call": "filtrar_aprovados([5.0, 7.0, 8.5, 6.9])", "expected": [7.0, 8.5] },
+        { "label": "Lista vazia", "call": "filtrar_aprovados([])", "expected": [] }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte a função que filtra apenas números pares de uma lista.",
+    "blocks": [
+      { "id": "b1", "code": "def filtrar_pares(numeros):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "pares = []", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "for n in numeros:", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "if n % 2 == 0:", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "pares.append(n)", "indent": 12, "correct_order": 4 },
+      { "id": "b6", "code": "return pares", "indent": 4, "correct_order": 5 },
+      { "id": "d1", "code": "pares = []", "indent": 8, "distractor": true, "feedback": "Inicializar pares = [] dentro do laço apaga os números encontrados nas voltas anteriores!" }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um dos 2 filtros reais para construir:",
+    "options": [
+      {
+        "id": "palavras_longas",
+        "title": "Opção A — Filtro de Palavras-Chave",
+        "description": "Implemente `filtrar_palavras(palavras, minimo)` retornando uma nova lista com as palavras cujo tamanho (`len(p)`) é >= `minimo`.",
+        "starter_code": "def filtrar_palavras(palavras, minimo):\n    pass\n",
+        "solution_code": "def filtrar_palavras(palavras, minimo):\n    resultado = []\n    for p in palavras:\n        if len(p) >= minimo:\n            resultado.append(p)\n    return resultado\n",
+        "tests": [
+          { "label": "Mínimo 5 letras", "call": "filtrar_palavras(['py', 'python', 'code', 'libras'], 5)", "expected": ["python", "libras"], "visible": true },
+          { "label": "Fronteira exata", "call": "filtrar_palavras(['abc', 'abcd'], 4)", "expected": ["abcd"], "visible": true },
+          { "label": "Lista vazia", "call": "filtrar_palavras([], 3)", "expected": [], "visible": true },
+          { "label": "Nenhuma passa", "call": "filtrar_palavras(['a', 'b'], 3)", "expected": [], "visible": true },
+          { "label": "Teste adicional", "call": "filtrar_palavras(['dados', 'ok', 'teste'], 5)", "expected": ["dados", "teste"], "visible": false }
+        ]
+      },
+      {
+        "id": "temperaturas_alerta",
+        "title": "Opção B — Dias em Alerta Térmico",
+        "description": "Implemente `dias_quentes(temps, limite)` retornando nova lista apenas com temperaturas estritamente maiores (`>`) que `limite`.",
+        "starter_code": "def dias_quentes(temps, limite):\n    pass\n",
+        "solution_code": "def dias_quentes(temps, limite):\n    resultado = []\n    for t in temps:\n        if t > limite:\n            resultado.append(t)\n    return resultado\n",
+        "tests": [
+          { "label": "Acima de 30", "call": "dias_quentes([28, 30, 32, 35], 30)", "expected": [32, 35], "visible": true },
+          { "label": "Nenhum acima", "call": "dias_quentes([20, 25], 30)", "expected": [], "visible": true },
+          { "label": "Lista vazia", "call": "dias_quentes([], 25)", "expected": [], "visible": true },
+          { "label": "Decimais", "call": "dias_quentes([29.9, 30.1], 30.0)", "expected": [30.1], "visible": true },
+          { "label": "Teste adicional", "call": "dias_quentes([31, 29, 40], 30)", "expected": [31, 40], "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Comece criando `resultado = []` antes do laço `for`.",
+      "Dentro do `for`, teste a condição com `if` e use `resultado.append(...)`.",
+      "Não esqueça de dar `return resultado` no nível 1 de indentação (fora do for)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Loop explícito (fácil de depurar)",
+      "code": "def filtrar_palavras(palavras, minimo):\n    resultado = []\n    for p in palavras:\n        if len(p) >= minimo:\n            resultado.append(p)\n    return resultado"
+    }
+  ]
+}

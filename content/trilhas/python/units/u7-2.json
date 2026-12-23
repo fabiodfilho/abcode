@@ -1,0 +1,146 @@
+{
+  "id": "py-m7-u72",
+  "unit_code": "U7.2",
+  "module_id": "m7",
+  "module_title": "Módulo 7 — Projeto Integrador e Comunidade Aberta",
+  "module_order": 7,
+  "order": 27,
+  "slug": "u7-2-capstone-prototipo",
+  "title": "Checkpoint 2: Protótipo testado e autoavaliação",
+  "estimated_minutes": 50,
+  "active_ratio_note": "75% prática ativa — Semana 8 (Praça Open Source)",
+  "competencies": ["arquitetura_projetos", "depuracao_testes"],
+  "mastery_points": 45,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai implementar o motor funcional do seu Projeto Integrador combinando funções puras, listas de dicionários, tratamento de erros e testes assert.",
+  "spaced_warmup": [
+    {
+      "id": "w-m7-2",
+      "prompt": "Revisão da U7.1: qual é a sequência dos 3 checkpoints do Projeto Integrador?",
+      "options": [
+        { "id": "a", "label": "Proposta/escopo -> Protótipo testado -> Entrega documentada e 1ª contribuição", "correct": true },
+        { "id": "b", "label": "Publicar sem testar -> Escrever testes depois", "correct": false },
+        { "id": "c", "label": "Pular o escopo e copiar um script gigante", "correct": false }
+      ],
+      "feedback": "Construir em checkpoints garante qualidade e confiança a cada etapa."
+    }
+  ],
+  "context_pbl": "Com o escopo pronto no Checkpoint 1, agora vamos construir e testar o motor completo do seu projeto — garantindo que entradas vazias e casos-limite nunca quebrem a aplicação.",
+  "narrative_bito": "Seus testes são a prova concreta de que seu software funciona! Rode casos normais, listas vazias e valores de fronteira.",
+  "explanation": "No Checkpoint 2 unimos tudo o que você aprendeu nas Semanas 1 a 7:\n\n- **Funções puras** pequenas e legíveis\n- **Coleções** (`list` + `dict`)\n- **Decisões e laços seguros**\n- **Verificação automatizada** com `assert` e casos de borda",
+  "notional_machine": "Motor Modular: cada função faz uma parte do trabalho e conversa com a próxima através de dados limpos (dicionários e listas).",
+  "micro_video": {
+    "title": "Checkpoint 2: Integrando funções e testes assert (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Conectando funções de resumo e filtragem." },
+      { "time": "02:00", "text": "Testando fronteiras com assert." }
+    ]
+  },
+  "glossary_terms": ["assert", "dicionario", "def"],
+  "worked_example": {
+    "title": "Motor de resumo de sessões de estudo",
+    "code": "# Submeta 1: Calcular total e média com proteção para lista vazia\ndef resumir_estudos(sessoes):\n    if not sessoes:\n        return {\"total_min\": 0, \"qtd\": 0, \"media_min\": 0.0}\n    total = sum(s.get(\"minutos\", 0) for s in sessoes)\n    return {\"total_min\": total, \"qtd\": len(sessoes), \"media_min\": round(total / len(sessoes), 1)}\n\n# Submeta 2: Testar fronteira e caso comum\nassert resumir_estudos([])[\"total_min\"] == 0\nprint(resumir_estudos([{\"minutos\": 20}, {\"minutos\": 40}]))",
+    "trace_table": {
+      "caption": "Rastreamento do resumo do protótipo",
+      "rows": [
+        { "step": 1, "line": 3, "action": "sessoes = [] -> if not sessoes", "result": "True (protege divisão por zero)", "state": "total_min=0, media=0.0", "next": "Retorna" },
+        { "step": 2, "line": 5, "action": "sum([20, 40])", "result": "60 / 2 = 30.0", "state": "total_min=60, qtd=2, media_min=30.0", "next": "Imprime" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "No exemplo acima, o que aconteceria se removêssemos o `if not sessoes:` e chamássemos `resumir_estudos([])`?",
+      "options": [
+        { "id": "a", "label": "ZeroDivisionError na divisão `total / len(sessoes)`", "correct": true },
+        { "id": "b", "label": "Retornaria 0.0 normalmente", "correct": false },
+        { "id": "c", "label": "KeyError", "correct": false }
+      ],
+      "explanation": "len([]) é 0, e dividir por zero lança ZeroDivisionError!"
+    },
+    "run": {
+      "starter_code": "def resumir_estudos(sessoes):\n    if not sessoes:\n        return {\"total_min\": 0, \"qtd\": 0, \"media_min\": 0.0}\n    total = sum(s.get(\"minutos\", 0) for s in sessoes)\n    return {\"total_min\": total, \"qtd\": len(sessoes), \"media_min\": round(total / len(sessoes), 1)}\n\nprint(resumir_estudos([]))\nprint(resumir_estudos([{\"minutos\": 25}, {\"minutos\": 35}]))\n",
+      "note": "Execute e veja os dois cenários (vazio e preenchido)."
+    },
+    "investigate": {
+      "prompt": "Por que a rubrica do Capstone exige testar listas vazias e valores inválidos?",
+      "options": [
+        { "id": "a", "label": "Porque usuários reais frequentemente começam com cadastros vazios ou digitam dados inesperados", "correct": true },
+        { "id": "b", "label": "Apenas para deixar o código mais comprido", "correct": false },
+        { "id": "c", "label": "Porque Python não aceita listas vazias", "correct": false }
+      ],
+      "explanation": "Software acessível e confiável nunca quebra diante do primeiro estado vazio."
+    },
+    "modify": {
+      "prompt": "Altere `avaliar_rubrica(criterios_ok)` para retornar `\"Aprovado\"` se pelo menos 4 dos 5 critérios forem True, ou `\"Em revisão\"` caso contrário.",
+      "starter_code": "def avaliar_rubrica(criterios_ok):\n    return \"Em revisão\"\n",
+      "solution_code": "def avaliar_rubrica(criterios_ok):\n    aprovados = sum(1 for c in criterios_ok if c)\n    return \"Aprovado\" if aprovados >= 4 else \"Em revisão\"\n",
+      "tests": [
+        { "label": "4 de 5 aprovados", "call": "avaliar_rubrica([True, True, True, True, False])", "expected": "Aprovado" },
+        { "label": "3 de 5 aprovados", "call": "avaliar_rubrica([True, True, True, False, False])", "expected": "Em revisão" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene a função de saldo seguro do Simulador Financeiro.",
+    "blocks": [
+      { "id": "b1", "code": "def calcular_saldo(lancamentos):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "saldo = 0.0", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "for item in lancamentos:", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "saldo += float(item.get(\"valor\", 0))", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "return round(saldo, 2)", "indent": 4, "correct_order": 4 },
+      { "id": "d1", "code": "saldo = 0.0", "indent": 8, "distractor": true, "feedback": "Zerar saldo dentro do laço apaga todos os lançamentos anteriores!" }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Checkpoint 2 — Implemente o motor principal testado do seu Capstone:",
+    "options": [
+      {
+        "id": "motor_estudos",
+        "title": "Tema 1 — Motor de Relatório de Estudos",
+        "description": "Implemente `relatorio_semana(sessoes, meta_min)` que soma `minutos` de cada sessão, calcula `atingiu_meta` (`total >= meta_min`) e retorna `{\"total\": total, \"atingiu_meta\": total >= meta_min}`.",
+        "starter_code": "def relatorio_semana(sessoes, meta_min):\n    pass\n",
+        "solution_code": "def relatorio_semana(sessoes, meta_min):\n    total = sum(s.get(\"minutos\", 0) for s in sessoes)\n    return {\"total\": total, \"atingiu_meta\": total >= meta_min}\n",
+        "tests": [
+          { "label": "Meta atingida", "call": "relatorio_semana([{'minutos': 30}, {'minutos': 35}], 60)", "expected": { "total": 65, "atingiu_meta": true }, "visible": true },
+          { "label": "Meta exata", "call": "relatorio_semana([{'minutos': 60}], 60)", "expected": { "total": 60, "atingiu_meta": true }, "visible": true },
+          { "label": "Abaixo da meta", "call": "relatorio_semana([{'minutos': 20}], 60)", "expected": { "total": 20, "atingiu_meta": false }, "visible": true },
+          { "label": "Lista vazia", "call": "relatorio_semana([], 30)", "expected": { "total": 0, "atingiu_meta": false }, "visible": true },
+          { "label": "Teste adicional", "call": "relatorio_semana([{'minutos': 15}, {'minutos': 15}], 30)", "expected": { "total": 30, "atingiu_meta": true }, "visible": false }
+        ]
+      },
+      {
+        "id": "motor_quiz",
+        "title": "Tema 2 — Corretor do Glossário/Quiz Bilíngue",
+        "description": "Implemente `corrigir_quiz(respostas, gabarito)` comparando duas listas do mesmo tamanho e retornando `{\"acertos\": acertos, \"percentual\": round((acertos / len(gabarito)) * 100)}` (ou `0` se vazio).",
+        "starter_code": "def corrigir_quiz(respostas, gabarito):\n    pass\n",
+        "solution_code": "def corrigir_quiz(respostas, gabarito):\n    if not gabarito:\n        return {\"acertos\": 0, \"percentual\": 0}\n    acertos = sum(1 for r, g in zip(respostas, gabarito) if r == g)\n    return {\"acertos\": acertos, \"percentual\": round((acertos / len(gabarito)) * 100)}\n",
+        "tests": [
+          { "label": "4 de 5 acertos", "call": "corrigir_quiz(['a','b','c','d','a'], ['a','b','c','d','b'])", "expected": { "acertos": 4, "percentual": 80 }, "visible": true },
+          { "label": "100%", "call": "corrigir_quiz(['a','b'], ['a','b'])", "expected": { "acertos": 2, "percentual": 100 }, "visible": true },
+          { "label": "Vazio", "call": "corrigir_quiz([], [])", "expected": { "acertos": 0, "percentual": 0 }, "visible": true },
+          { "label": "Zero acertos", "call": "corrigir_quiz(['a'], ['b'])", "expected": { "acertos": 0, "percentual": 0 }, "visible": true },
+          { "label": "Teste adicional", "call": "corrigir_quiz(['a','b','c'], ['a','x','c'])", "expected": { "acertos": 2, "percentual": 67 }, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Proteja listas vazias antes de dividir por `len(gabarito)`.",
+      "Use `s.get(\"minutos\", 0)` para somar com segurança mesmo se algum dicionário vier incompleto.",
+      "Compare `total >= meta_min` para gerar o booleano `atingiu_meta`."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Resumo funcional limpo",
+      "code": "def relatorio_semana(sessoes, meta_min):\n    total = sum(s.get(\"minutos\", 0) for s in sessoes)\n    return {\"total\": total, \"atingiu_meta\": total >= meta_min}"
+    }
+  ]
+}

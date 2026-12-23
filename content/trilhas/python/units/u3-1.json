@@ -1,0 +1,145 @@
+{
+  "id": "py-m3-u31",
+  "unit_code": "U3.1",
+  "module_id": "m3",
+  "module_title": "Módulo 3 — Repetição Controlada (for e while)",
+  "module_order": 3,
+  "order": 11,
+  "slug": "u3-1-for-range",
+  "title": "Repetição contada com for e range()",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática com range(inicio, fim, passo)",
+  "competencies": ["logica_fluxo", "leitura_rastreamento"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai usar laços for com range() sabendo exatamente qual é o primeiro e o último valor gerado.",
+  "spaced_warmup": [
+    {
+      "id": "w-m3-1",
+      "prompt": "Revisão do M2: qual é o valor de `(10 >= 10) and (5 < 3)`?",
+      "options": [
+        { "id": "a", "label": "False", "correct": true },
+        { "id": "b", "label": "True", "correct": false },
+        { "id": "c", "label": "10", "correct": false }
+      ],
+      "feedback": "10 >= 10 é True, mas 5 < 3 é False. Com and, basta um False para o resultado ser False."
+    }
+  ],
+  "context_pbl": "Precisamos numerar automaticamente os ingressos de uma oficina de 1 até 50 sem copiar e colar 50 linhas de print().",
+  "narrative_bito": "Lembre sempre do detalhe mais importante de range(inicio, fim): o número final fica de fora! Para ir até 5, use range(1, 6).",
+  "explanation": "O laço `for` percorre uma sequência conhecida de valores, um de cada vez.\n\n**Formas de usar `range()`:**\n- `range(4)` → gera `0, 1, 2, 3`\n- `range(1, 5)` → gera `1, 2, 3, 4` (o `5` não entra!)\n- `range(0, 10, 2)` → gera `0, 2, 4, 6, 8` (pulando de 2 em 2)",
+  "notional_machine": "Esteira Numerada: `range()` coloca os números em fila na esteira, e a variável do `for` pega um por volta até o fim.",
+  "micro_video": {
+    "title": "Como range() funciona sem erro de 1 a menos",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — teste os intervalos no editor.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Sintaxe do for com indentação de 4 espaços." },
+      { "time": "01:50", "text": "Por que range(1, n + 1) inclui o número n." }
+    ]
+  },
+  "glossary_terms": ["for", "range", "indentacao"],
+  "worked_example": {
+    "title": "Gerando etiquetas numeradas de 1 a 3",
+    "code": "# Submeta 1: Percorrer os números de 1 até 3 (fim = 4)\nfor numero in range(1, 4):\n    # Submeta 2: Exibir etiqueta da volta atual\n    print(f\"Ingresso #{numero}\")",
+    "trace_table": {
+      "caption": "Rastreamento do laço for com range(1, 4)",
+      "rows": [
+        { "step": 1, "line": 2, "action": "1ª volta: numero recebe 1", "result": "numero = 1", "state": "numero = 1", "next": "Linha 4 (Ingresso #1)" },
+        { "step": 2, "line": 2, "action": "2ª volta: numero recebe 2", "result": "numero = 2", "state": "numero = 2", "next": "Linha 4 (Ingresso #2)" },
+        { "step": 3, "line": 2, "action": "3ª volta: numero recebe 3", "result": "numero = 3", "state": "numero = 3", "next": "Linha 4 (Ingresso #3)" },
+        { "step": 4, "line": 2, "action": "4 atingiu o limite (exclusivo)", "result": "Encerra o laço", "state": "Fim do range", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Quantas linhas o código `for i in range(1, 4): print(i)` imprime?",
+      "options": [
+        { "id": "a", "label": "3 linhas (1, 2 e 3)", "correct": true },
+        { "id": "b", "label": "4 linhas (1, 2, 3 e 4)", "correct": false },
+        { "id": "c", "label": "4 linhas (0, 1, 2 e 3)", "correct": false }
+      ],
+      "explanation": "range(1, 4) começa em 1 e para antes de 4, produzindo exatamente 1, 2 e 3."
+    },
+    "run": {
+      "starter_code": "for i in range(1, 4):\n    print(i)\n",
+      "note": "Execute e tente trocar range(1, 4) por range(0, 10, 2)."
+    },
+    "investigate": {
+      "prompt": "Qual chamada de range() gera a sequência 2, 4, 6, 8?",
+      "options": [
+        { "id": "a", "label": "range(2, 9, 2)", "correct": true },
+        { "id": "b", "label": "range(2, 8, 2)", "correct": false },
+        { "id": "c", "label": "range(0, 8, 2)", "correct": false }
+      ],
+      "explanation": "Começando em 2, pulando de 2 em 2, o limite 9 garante que o 8 seja incluído."
+    },
+    "modify": {
+      "prompt": "Complete gerar_contagem(n) retornando uma lista de 1 até n (inclusive) usando for e range().",
+      "starter_code": "def gerar_contagem(n):\n    resultado = []\n    for i in range(1, n):\n        resultado.append(i)\n    return resultado\n",
+      "solution_code": "def gerar_contagem(n):\n    resultado = []\n    for i in range(1, n + 1):\n        resultado.append(i)\n    return resultado\n",
+      "tests": [
+        { "label": "Até 3", "call": "gerar_contagem(3)", "expected": [1, 2, 3] },
+        { "label": "Até 1 (fronteira)", "call": "gerar_contagem(1)", "expected": [1] }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte o laço para imprimir a tabuada do 3 de 1 até 5 (inclusive).",
+    "blocks": [
+      { "id": "b1", "code": "for n in range(1, 6):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "print(f\"3 x {n} = {3 * n}\")", "indent": 4, "correct_order": 1 },
+      { "id": "d1", "code": "for n in range(1, 5):", "indent": 0, "distractor": true, "feedback": "range(1, 5) para no 4! Para incluir o 5, use range(1, 6)." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um desafio para praticar for e range():",
+    "options": [
+      {
+        "id": "tabuada",
+        "title": "Opção A — Lista de Múltiplos (Tabuada)",
+        "description": "Implemente gerar_multiplos(base, quantidade) retornando uma lista com os primeiros `quantidade` múltiplos positivos de `base` (de base*1 até base*quantidade).",
+        "starter_code": "def gerar_multiplos(base, quantidade):\n    pass\n",
+        "solution_code": "def gerar_multiplos(base, quantidade):\n    lista = []\n    for i in range(1, quantidade + 1):\n        lista.append(base * i)\n    return lista\n",
+        "tests": [
+          { "label": "Múltiplos de 3 (4 itens)", "call": "gerar_multiplos(3, 4)", "expected": [3, 6, 9, 12], "visible": true },
+          { "label": "Múltiplos de 5 (3 itens)", "call": "gerar_multiplos(5, 3)", "expected": [5, 10, 15], "visible": true },
+          { "label": "Quantidade zero (fronteira)", "call": "gerar_multiplos(7, 0)", "expected": [], "visible": true },
+          { "label": "Apenas 1 múltiplo", "call": "gerar_multiplos(9, 1)", "expected": [9], "visible": true },
+          { "label": "Teste adicional", "call": "gerar_multiplos(2, 5)", "expected": [2, 4, 6, 8, 10], "visible": false }
+        ]
+      },
+      {
+        "id": "regressiva",
+        "title": "Opção B — Contagem Regressiva",
+        "description": "Implemente contagem_regressiva(inicio) retornando uma lista de `inicio` descendo até 1.",
+        "starter_code": "def contagem_regressiva(inicio):\n    pass\n",
+        "solution_code": "def contagem_regressiva(inicio):\n    lista = []\n    for n in range(inicio, 0, -1):\n        lista.append(n)\n    return lista\n",
+        "tests": [
+          { "label": "A partir de 3", "call": "contagem_regressiva(3)", "expected": [3, 2, 1], "visible": true },
+          { "label": "A partir de 5", "call": "contagem_regressiva(5)", "expected": [5, 4, 3, 2, 1], "visible": true },
+          { "label": "Fronteira 1", "call": "contagem_regressiva(1)", "expected": [1], "visible": true },
+          { "label": "Fronteira 0 (vazia)", "call": "contagem_regressiva(0)", "expected": [], "visible": true },
+          { "label": "Teste adicional", "call": "contagem_regressiva(4)", "expected": [4, 3, 2, 1], "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Comece com lista = [] antes do laço for.",
+      "Na Opção A, percorra range(1, quantidade + 1). Na Opção B, use passo negativo: range(inicio, 0, -1).",
+      "Dentro do laço, adicione cada valor com lista.append(...) e retorne lista ao final."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Laço for explícito",
+      "code": "def gerar_multiplos(base, quantidade):\n    lista = []\n    for i in range(1, quantidade + 1):\n        lista.append(base * i)\n    return lista"
+    }
+  ]
+}

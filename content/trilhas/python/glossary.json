@@ -1,0 +1,317 @@
+[
+  {
+    "slug": "variavel",
+    "term": "variável",
+    "python_keyword": "",
+    "definition_plain": "Nome que funciona como uma etiqueta apontando para um valor guardado na memória do computador.",
+    "example_code": "idade = 15",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "print",
+    "term": "print()",
+    "python_keyword": "print",
+    "definition_plain": "Função que exibe textos ou resultados na área de saída (terminal) para a pessoa usuária ler.",
+    "example_code": "print(\"Olá, ABCode!\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "string",
+    "term": "string (str)",
+    "python_keyword": "str",
+    "definition_plain": "Tipo de dado usado para guardar texto, sempre escrito entre aspas simples ou duplas.",
+    "example_code": "nome = \"Ana\"",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "f-string",
+    "term": "f-string",
+    "python_keyword": "f\"{}\"",
+    "definition_plain": "Texto prefixado com a letra f que permite inserir valores de variáveis dentro de chaves {}.",
+    "example_code": "print(f\"Olá, {nome}!\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "int",
+    "term": "inteiro (int)",
+    "python_keyword": "int",
+    "definition_plain": "Tipo numérico para valores inteiros, positivos, negativos ou zero, sem casas decimais.",
+    "example_code": "pontos = 30",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "float",
+    "term": "decimal (float)",
+    "python_keyword": "float",
+    "definition_plain": "Tipo numérico para números com casas decimais, usando ponto em vez de vírgula.",
+    "example_code": "contraste = 4.5",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "booleano",
+    "term": "booleano (bool)",
+    "python_keyword": "bool",
+    "definition_plain": "Tipo de dado lógico que aceita apenas dois valores: True (verdadeiro) ou False (falso).",
+    "example_code": "ativo = True",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "atribuicao",
+    "term": "atribuição (=)",
+    "python_keyword": "=",
+    "definition_plain": "Operador que associa um nome de variável (à esquerda) ao resultado calculado à direita.",
+    "example_code": "total = total + 1",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "igualdade",
+    "term": "comparação de igualdade (==)",
+    "python_keyword": "==",
+    "definition_plain": "Operador que pergunta se dois valores são iguais e responde True ou False.",
+    "example_code": "senha == \"abcode\"",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "input",
+    "term": "input()",
+    "python_keyword": "input",
+    "definition_plain": "Função que lê um texto digitado ou enviado como entrada. Sempre devolve uma string.",
+    "example_code": "cidade = input()",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "if",
+    "term": "if (se)",
+    "python_keyword": "if",
+    "definition_plain": "Estrutura de decisão que executa um bloco de código somente quando uma condição é verdadeira.",
+    "example_code": "if idade >= 18:\n    print(\"Inteira\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "elif",
+    "term": "elif (senão se)",
+    "python_keyword": "elif",
+    "definition_plain": "Testa uma nova condição apenas se todas as condições anteriores do mesmo bloco if forem falsas.",
+    "example_code": "elif idade <= 17:\n    print(\"Meia\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "else",
+    "term": "else (senão)",
+    "python_keyword": "else",
+    "definition_plain": "Caminho padrão executado quando nenhuma condição if ou elif anterior foi verdadeira. Nunca recebe condição.",
+    "example_code": "else:\n    print(\"Inteira\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "indentacao",
+    "term": "indentação",
+    "python_keyword": "    ",
+    "definition_plain": "Recuo de 4 espaços no início da linha que informa ao Python quais comandos pertencem a um bloco.",
+    "example_code": "if True:\n    print(\"Dentro do bloco\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "operadores-logicos",
+    "term": "and, or, not",
+    "python_keyword": "and",
+    "definition_plain": "Conectores lógicos: and exige todas verdadeiras, or exige pelo menos uma verdadeira e not inverte o resultado.",
+    "example_code": "if idade >= 18 and tem_documento:\n    print(\"Liberado\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "for",
+    "term": "for (laço contado)",
+    "python_keyword": "for",
+    "definition_plain": "Repete um bloco de código uma vez para cada item de uma sequência ou intervalo conhecido.",
+    "example_code": "for numero in range(1, 4):\n    print(numero)",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "range",
+    "term": "range()",
+    "python_keyword": "range",
+    "definition_plain": "Gera uma sequência de números inteiros. O valor final não é incluído na contagem.",
+    "example_code": "range(1, 5)  # gera 1, 2, 3, 4",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "while",
+    "term": "while (enquanto)",
+    "python_keyword": "while",
+    "definition_plain": "Repete um bloco enquanto uma condição continuar verdadeira. Precisa atualizar a variável de controle.",
+    "example_code": "while tentativas > 0:\n    tentativas -= 1",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "acumulador",
+    "term": "acumulador (+=)",
+    "python_keyword": "+=",
+    "definition_plain": "Variável iniciada normalmente em 0 que vai somando valores a cada repetição de um laço.",
+    "example_code": "total += preco",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "sentinela",
+    "term": "valor sentinela",
+    "python_keyword": "break",
+    "definition_plain": "Valor combinado (como \"sair\" ou 0) que avisa um laço while que é hora de parar.",
+    "example_code": "while comando != \"sair\":",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "def",
+    "term": "def (definir função)",
+    "python_keyword": "def",
+    "definition_plain": "Palavra-chave que cria uma função reutilizável com nome próprio e parâmetros entre parênteses.",
+    "example_code": "def dobrar(valor):\n    return valor * 2",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "parametro",
+    "term": "parâmetro",
+    "python_keyword": "def f(x):",
+    "definition_plain": "Variável listada nos parênteses de uma função para receber os dados enviados quando ela é chamada.",
+    "example_code": "def saudar(nome):",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "return",
+    "term": "return (retornar)",
+    "python_keyword": "return",
+    "definition_plain": "Devolve o resultado calculado pela função para quem a chamou e encerra a execução da função.",
+    "example_code": "return valor * 2",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "escopo",
+    "term": "escopo local",
+    "python_keyword": "def",
+    "definition_plain": "Região onde uma variável existe. Variáveis criadas dentro de uma função só existem dentro dela.",
+    "example_code": "def calcular():\n    taxa = 0.1\n    return taxa",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "depuracao",
+    "term": "depuração (debugging)",
+    "python_keyword": "Traceback",
+    "definition_plain": "Processo metódico de ler a mensagem de erro, localizar a linha, testar hipóteses e corrigir o defeito.",
+    "example_code": "# Passo 1: ler a última linha do erro",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "assert",
+    "term": "assert (verificação)",
+    "python_keyword": "assert",
+    "definition_plain": "Comando de teste rápido que confirma se uma expressão é verdadeira e lança AssertionError se falhar.",
+    "example_code": "assert somar(2, 3) == 5",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "lista",
+    "term": "lista (list)",
+    "python_keyword": "list",
+    "definition_plain": "Coleção ordenada e modificável de itens escrita entre colchetes [].",
+    "example_code": "notas = [8.5, 9.0, 7.5]",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "dicionario",
+    "term": "dicionário (dict)",
+    "python_keyword": "dict",
+    "definition_plain": "Coleção que guarda pares de chave e valor entre chaves {}, permitindo buscar dados pelo nome.",
+    "example_code": "aluno = {\"nome\": \"Ana\", \"nivel\": 1}",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "condicao",
+    "term": "condição booleana",
+    "python_keyword": "if condicao:",
+    "definition_plain": "Pergunta lógica avaliada pelo Python que responde apenas True (verdadeiro) ou False (falso).",
+    "example_code": "idade <= 12",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "syntaxerror",
+    "term": "SyntaxError (erro de sintaxe)",
+    "python_keyword": "SyntaxError",
+    "definition_plain": "Erro de escrita nas regras da linguagem: falta de dois-pontos (:), aspas ou parênteses não fechados.",
+    "example_code": "if idade >= 18:  # dois-pontos obrigatório",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "indentationerror",
+    "term": "IndentationError (erro de recuo)",
+    "python_keyword": "IndentationError",
+    "definition_plain": "Erro causado quando o número de espaços no início da linha não alinha com o bloco (use múltiplos de 4 espaços).",
+    "example_code": "if True:\n    print(\"4 espaços\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "nameerror",
+    "term": "NameError (nome não definido)",
+    "python_keyword": "NameError",
+    "definition_plain": "Erro avisando que uma variável ou função foi usada antes de ser criada ou teve o nome escrito diferente.",
+    "example_code": "idade = 15\nprint(idade)",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "typeerror",
+    "term": "TypeError (erro de tipo)",
+    "python_keyword": "TypeError",
+    "definition_plain": "Erro causado ao misturar tipos incompatíveis, como somar texto (str) com número (int) sem converter.",
+    "example_code": "int(\"15\") + 5",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "valueerror",
+    "term": "ValueError (valor inválido)",
+    "python_keyword": "ValueError",
+    "definition_plain": "Erro quando o tipo está certo, mas o valor interno não pode ser convertido (ex.: int(\"abc\")).",
+    "example_code": "float(\"12.5\")",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  },
+  {
+    "slug": "zerodivisionerror",
+    "term": "ZeroDivisionError (divisão por zero)",
+    "python_keyword": "ZeroDivisionError",
+    "definition_plain": "Erro gerado ao tentar dividir qualquer número por zero. Sempre verifique o divisor antes.",
+    "example_code": "if divisor != 0:\n    resultado = total / divisor",
+    "libras_video_url": "",
+    "libras_status": "Sinal em gravação pela comunidade"
+  }
+]

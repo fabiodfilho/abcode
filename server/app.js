@@ -8,6 +8,7 @@ import { createRateLimiter } from './middleware/rate-limit.js';
 import { csrfOriginGuard, securityHeaders } from './middleware/security.js';
 import { createAuthRouter } from './routes/auth.js';
 import { createCoursesRouter } from './routes/courses.js';
+import { createLearningRouter } from './routes/learning.js';
 import { createLessonsRouter } from './routes/lessons.js';
 import { createProgressRouter } from './routes/progress.js';
 import { createUsersRouter } from './routes/users.js';
@@ -58,6 +59,7 @@ export function createApp(
   app.use('/api/courses', createCoursesRouter(db, authMiddleware));
   app.use('/api/lessons', createLessonsRouter(db, authMiddleware));
   app.use('/api/progress', createProgressRouter(db, authMiddleware));
+  app.use('/api/learning', createLearningRouter(db, authMiddleware));
 
   if (staticDir && existsSync(staticDir)) {
     const cleanRoutes = {
@@ -70,7 +72,7 @@ export function createApp(
 
     for (const [route, file] of Object.entries(cleanRoutes)) {
       app.get(route, (_req, res) => {
-        res.sendFile(resolve(staticDir, file));
+        res.sendFile(file, { root: staticDir });
       });
     }
 

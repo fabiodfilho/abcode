@@ -1,0 +1,150 @@
+{
+  "id": "py-m1-u14",
+  "unit_code": "U1.4",
+  "module_id": "m1",
+  "module_title": "Módulo 1 — Memória, Dados e Expressões",
+  "module_order": 1,
+  "order": 6,
+  "slug": "u1-4-entradas-conversao-tipos",
+  "title": "Entradas, conversão de tipos e Projeto M1: Calculadora Cidadã",
+  "estimated_minutes": 40,
+  "active_ratio_note": "75% prática + Projeto M1 (3 opções cidadãs)",
+  "competencies": ["leitura_rastreamento", "arquitetura_projetos"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai converter tipos com str(), int(), float() e bool(), evitar erros de soma de texto com número e entregar o Projeto M1: Calculadora Cidadã.",
+  "spaced_warmup": [],
+  "context_pbl": "Dados vindos de formulários ou da função input() chegam sempre como texto (string). Se tentarmos somar \"10\" + \"5\", obtemos \"105\" em vez de 15!",
+  "narrative_bito": "Fechando o Módulo 1! No projeto final você escolhe entre calcular conta de energia, gasto de transporte ou conversão de temperatura.",
+  "explanation": "Em Python, `input()` **sempre retorna `str`** (texto).\n\nPara fazer contas com dados lidos como texto, convertemos explicitamente:\n- `int(\"42\")` → `42`\n- `float(\"0.85\")` → `0.85`\n- `str(42)` → `\"42\"`\n- `bool(1)` → `True` e `bool(0)` → `False`\n\nSe tentar converter `int(\"abc\")`, o Python lança `ValueError` porque \"abc\" não representa um número inteiro.",
+  "notional_machine": "Adaptador de Tomada: `int()` e `float()` traduzem texto numérico para números reais antes de entrar na calculadora.",
+  "micro_video": {
+    "title": "Por que '10' + '5' vira '105' e como converter tipos",
+    "url": "",
+    "duration_seconds": 270,
+    "status": "Microvídeo em produção — teste os exemplos no editor interativo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "input() sempre devolve texto (str)." },
+      { "time": "02:15", "text": "Usando int() e float() para evitar TypeError e concatenação acidental." }
+    ]
+  },
+  "glossary_terms": ["input", "string", "int", "float", "booleano"],
+  "worked_example": {
+    "title": "Calculando conta de energia a partir de textos",
+    "code": "# Submeta 1: Receber dados como texto (simulando input)\nconsumo_texto = \"120\"\ntarifa_texto = \"0.85\"\n\n# Submeta 2: Converter para números decimais\nconsumo = float(consumo_texto)\ntarifa = float(tarifa_texto)\n\n# Submeta 3: Calcular e formatar com 2 casas decimais\ntotal = consumo * tarifa\nprint(f\"Conta estimada: R$ {total:.2f}\")",
+    "trace_table": {
+      "caption": "Rastreamento de conversão de string para float",
+      "rows": [
+        { "step": 1, "line": 2, "action": "consumo_texto = \"120\"", "result": "Tipo str", "state": "consumo_texto = \"120\"", "next": "Linha 3" },
+        { "step": 2, "line": 6, "action": "float(\"120\")", "result": "120.0 (float)", "state": "consumo = 120.0", "next": "Linha 7" },
+        { "step": 3, "line": 7, "action": "float(\"0.85\")", "result": "0.85 (float)", "state": "tarifa = 0.85", "next": "Linha 10" },
+        { "step": 4, "line": 10, "action": "120.0 * 0.85", "result": "102.0", "state": "total = 102.0", "next": "Linha 11" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "O que o código print(\"10\" + \"5\") exibe na saída?",
+      "options": [
+        { "id": "a", "label": "105 (junta os dois textos em vez de somar números)", "correct": true },
+        { "id": "b", "label": "15", "correct": false },
+        { "id": "c", "label": "TypeError", "correct": false }
+      ],
+      "explanation": "O operador + entre duas strings faz concatenação (junta os textos). Para somar matematicamente, converta com int() ou float()."
+    },
+    "run": {
+      "starter_code": "print(\"10\" + \"5\")\nprint(int(\"10\") + int(\"5\"))\n",
+      "note": "Execute e veja a diferença entre somar strings e somar inteiros."
+    },
+    "investigate": {
+      "prompt": "Qual erro acontece se executarmos int(\"12.5\") diretamente?",
+      "options": [
+        { "id": "a", "label": "ValueError, pois \"12.5\" tem ponto decimal; use float(\"12.5\") primeiro", "correct": true },
+        { "id": "b", "label": "Arredonda automaticamente para 13", "correct": false },
+        { "id": "c", "label": "Devolve 12 sem erro", "correct": false }
+      ],
+      "explanation": "int() só aceita strings de números inteiros sem ponto. Para texto decimal, converta antes com float()."
+    },
+    "modify": {
+      "prompt": "Corrija somar_entradas(a_texto, b_texto) para converter as entradas para int e retornar a soma numérica.",
+      "starter_code": "def somar_entradas(a_texto, b_texto):\n    return a_texto + b_texto\n",
+      "solution_code": "def somar_entradas(a_texto, b_texto):\n    return int(a_texto) + int(b_texto)\n",
+      "tests": [
+        { "label": "Dois textos numéricos", "call": "somar_entradas('10', '5')", "expected": 15 },
+        { "label": "Com zero (fronteira)", "call": "somar_entradas('0', '25')", "expected": 25 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos para converter o preço lido como texto e calcular o dobro.",
+    "blocks": [
+      { "id": "b1", "code": "preco_texto = \"19.50\"", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "preco = float(preco_texto)", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "dobro = preco * 2", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "print(f\"R$ {dobro:.2f}\")", "indent": 0, "correct_order": 3 },
+      { "id": "d1", "code": "preco = int(preco_texto)", "indent": 0, "distractor": true, "feedback": "int(\"19.50\") gera ValueError porque existe casa decimal. Use float()." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M1 — Calculadora Cidadã! Escolha um dos 3 contextos práticos:",
+    "options": [
+      {
+        "id": "energia",
+        "title": "Opção A — Conta de Energia",
+        "description": "Implemente calcular_energia(kwh_texto, tarifa_texto, taxa_iluminacao) convertendo tudo para float e retornando o total arredondado com round(..., 2).",
+        "starter_code": "def calcular_energia(kwh_texto, tarifa_texto, taxa_iluminacao):\n    pass\n",
+        "solution_code": "def calcular_energia(kwh_texto, tarifa_texto, taxa_iluminacao):\n    total = float(kwh_texto) * float(tarifa_texto) + float(taxa_iluminacao)\n    return round(total, 2)\n",
+        "tests": [
+          { "label": "Consumo residencial", "call": "calcular_energia('100', '0.85', '12.50')", "expected": 97.5, "visible": true },
+          { "label": "Consumo zero (apenas taxa)", "call": "calcular_energia('0', '0.90', '15.00')", "expected": 15.0, "visible": true },
+          { "label": "Entradas mistas", "call": "calcular_energia(150, '0.78', 10)", "expected": 127.0, "visible": true },
+          { "label": "Decimais no kWh", "call": "calcular_energia('85.5', '0.92', '8.40')", "expected": 87.06, "visible": true },
+          { "label": "Teste adicional", "call": "calcular_energia('210', '0.89', '14.20')", "expected": 201.1, "visible": false }
+        ]
+      },
+      {
+        "id": "transporte",
+        "title": "Opção B — Gasto Mensal de Transporte",
+        "description": "Implemente calcular_transporte(tarifa_texto, viagens_dia_texto, dias_texto) retornando o gasto total arredondado em 2 casas.",
+        "starter_code": "def calcular_transporte(tarifa_texto, viagens_dia_texto, dias_texto):\n    pass\n",
+        "solution_code": "def calcular_transporte(tarifa_texto, viagens_dia_texto, dias_texto):\n    total = float(tarifa_texto) * int(viagens_dia_texto) * int(dias_texto)\n    return round(total, 2)\n",
+        "tests": [
+          { "label": "20 dias úteis", "call": "calcular_transporte('4.40', '2', '20')", "expected": 176.0, "visible": true },
+          { "label": "Meia passagem", "call": "calcular_transporte('2.20', '2', '22')", "expected": 96.8, "visible": true },
+          { "label": "Zero dias (fronteira)", "call": "calcular_transporte('4.50', '2', '0')", "expected": 0.0, "visible": true },
+          { "label": "4 viagens por dia", "call": "calcular_transporte('3.75', '4', '10')", "expected": 150.0, "visible": true },
+          { "label": "Teste adicional", "call": "calcular_transporte('5.10', '2', '15')", "expected": 153.0, "visible": false }
+        ]
+      },
+      {
+        "id": "temperatura",
+        "title": "Opção C — Conversor Celsius para Fahrenheit",
+        "description": "Implemente celsius_para_fahrenheit(celsius_texto) convertendo o texto para float e aplicando F = C * 9 / 5 + 32 arredondado em 1 casa.",
+        "starter_code": "def celsius_para_fahrenheit(celsius_texto):\n    pass\n",
+        "solution_code": "def celsius_para_fahrenheit(celsius_texto):\n    c = float(celsius_texto)\n    return round(c * 9 / 5 + 32, 1)\n",
+        "tests": [
+          { "label": "Ponto de congelamento (0 °C)", "call": "celsius_para_fahrenheit('0')", "expected": 32.0, "visible": true },
+          { "label": "Ponto de ebulição (100 °C)", "call": "celsius_para_fahrenheit('100')", "expected": 212.0, "visible": true },
+          { "label": "Temperatura ambiente", "call": "celsius_para_fahrenheit('25')", "expected": 77.0, "visible": true },
+          { "label": "Temperatura negativa", "call": "celsius_para_fahrenheit('-10')", "expected": 14.0, "visible": true },
+          { "label": "Teste adicional", "call": "celsius_para_fahrenheit('36.5')", "expected": 97.7, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Converta cada parâmetro de entrada com float() ou int() antes de multiplicar ou somar.",
+      "Use round(resultado, 2) (ou round(resultado, 1) na Opção C) para evitar dízimas de ponto flutuante.",
+      "Exemplo Opção A: return round(float(kwh_texto) * float(tarifa_texto) + float(taxa_iluminacao), 2)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Conversão explícita com variáveis intermediárias",
+      "code": "def calcular_energia(kwh_texto, tarifa_texto, taxa_iluminacao):\n    kwh = float(kwh_texto)\n    tarifa = float(tarifa_texto)\n    taxa = float(taxa_iluminacao)\n    return round(kwh * tarifa + taxa, 2)"
+    }
+  ]
+}

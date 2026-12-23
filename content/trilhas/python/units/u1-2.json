@@ -1,0 +1,137 @@
+{
+  "id": "py-m1-u12",
+  "unit_code": "U1.2",
+  "module_id": "m1",
+  "module_title": "Módulo 1 — Memória, Dados e Expressões",
+  "module_order": 1,
+  "order": 4,
+  "slug": "u1-2-variaveis-etiquetas",
+  "title": "Variáveis como etiquetas na memória",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% rastreamento mental + PRIMM + Parsons + Make",
+  "competencies": ["leitura_rastreamento"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai entender variáveis como etiquetas ligadas a valores e rastrear atualizações como pontos = pontos + 10 sem confundir com equação matemática.",
+  "spaced_warmup": [],
+  "context_pbl": "Em um aplicativo de biblioteca comunitária, precisamos atualizar o número de livros emprestados quando alguém pega um novo livro ou devolve um exemplar.",
+  "narrative_bito": "Muita gente estranha ver x = x + 1 pela primeira vez. Em Python, o sinal = não é uma igualdade da matemática — ele significa 'calcule à direita e cole a etiqueta à esquerda'!",
+  "explanation": "Pense em uma variável como uma **etiqueta colada em um valor** na memória.\n\nQuando escrevemos `x = x + 1`, o Python faz sempre dois passos:\n1. **Lê o lado direito** (`x + 1`) usando o valor atual de `x`.\n2. **Move a etiqueta `x`** para apontar para o novo resultado.\n\nRegras para bons nomes de variáveis: use letras minúsculas separadas por sublinhado (`saldo_atual`), nunca comece com número e evite palavras reservadas (`if`, `for`, `def`).",
+  "notional_machine": "Etiqueta e Valor: o operador `=` calcula primeiro a expressão à direita e depois prende a etiqueta da esquerda no resultado.",
+  "micro_video": {
+    "title": "Por que x = x + 1 faz sentido em Python",
+    "url": "",
+    "duration_seconds": 260,
+    "status": "Microvídeo em produção — o rastreamento completo está na tabela abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Modelo mental Etiqueta e Valor." },
+      { "time": "02:10", "text": "Trocando valores entre duas variáveis com variável auxiliar." }
+    ]
+  },
+  "glossary_terms": ["variavel", "atribuicao", "int"],
+  "worked_example": {
+    "title": "Atualizando contador de livros emprestados",
+    "code": "# Submeta 1: Definir quantidade inicial\nlivros = 3\n\n# Submeta 2: Somar novo empréstimo lendo valor anterior\nlivros = livros + 2\n\n# Submeta 3: Subtrair uma devolução\nlivros = livros - 1\nprint(livros)",
+    "trace_table": {
+      "caption": "Rastreamento de reatribuição de variável (Etiqueta e Valor)",
+      "rows": [
+        { "step": 1, "line": 2, "action": "livros = 3", "result": "Etiqueta livros -> 3", "state": "livros = 3", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "Calcula 3 + 2 e move etiqueta", "result": "Etiqueta livros -> 5", "state": "livros = 5", "next": "Linha 8" },
+        { "step": 3, "line": 8, "action": "Calcula 5 - 1 e move etiqueta", "result": "Etiqueta livros -> 4", "state": "livros = 4", "next": "Linha 9" },
+        { "step": 4, "line": 9, "action": "print(livros)", "result": "Exibe 4", "state": "livros = 4", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual valor será exibido ao final?\na = 10\nb = a\na = 25\nprint(a, b)",
+      "options": [
+        { "id": "a", "label": "25 10 (mover a etiqueta 'a' não muda onde 'b' aponta)", "correct": true },
+        { "id": "b", "label": "25 25 (porque b sempre acompanha a)", "correct": false },
+        { "id": "c", "label": "10 10", "correct": false }
+      ],
+      "explanation": "Na linha b = a, a etiqueta b passa a apontar para 10. Depois, a = 25 move apenas a etiqueta a para 25; b continua apontando para 10."
+    },
+    "run": {
+      "starter_code": "a = 10\nb = a\na = 25\nprint(a, b)\n",
+      "note": "Execute e observe que b manteve o valor 10."
+    },
+    "investigate": {
+      "prompt": "Qual destes nomes de variável é VÁLIDO em Python?",
+      "options": [
+        { "id": "a", "label": "nota_final_2", "correct": true },
+        { "id": "b", "label": "2_nota_final", "correct": false },
+        { "id": "c", "label": "nota final", "correct": false }
+      ],
+      "explanation": "Nomes de variáveis não podem começar com dígito nem conter espaços; use sublinhado (_) para separar palavras."
+    },
+    "modify": {
+      "prompt": "Complete atualizar_saldo(saldo_inicial, deposito, saque) atualizando a variável saldo passo a passo e retornando o valor final.",
+      "starter_code": "def atualizar_saldo(saldo_inicial, deposito, saque):\n    saldo = saldo_inicial\n    # Some deposito e subtraia saque\n    return saldo\n",
+      "solution_code": "def atualizar_saldo(saldo_inicial, deposito, saque):\n    saldo = saldo_inicial\n    saldo = saldo + deposito\n    saldo = saldo - saque\n    return saldo\n",
+      "tests": [
+        { "label": "Depósito e saque comuns", "call": "atualizar_saldo(100, 50, 30)", "expected": 120 },
+        { "label": "Saldo zerado na fronteira", "call": "atualizar_saldo(40, 10, 50)", "expected": 0 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte os passos para trocar os valores das variáveis copo_a e copo_b usando uma variável auxiliar.",
+    "blocks": [
+      { "id": "b1", "code": "copo_a = \"água\"", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "copo_b = \"suco\"", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "aux = copo_a", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "copo_a = copo_b", "indent": 0, "correct_order": 3 },
+      { "id": "b5", "code": "copo_b = aux", "indent": 0, "correct_order": 4 },
+      { "id": "d1", "code": "copo_a = copo_b\ncopo_b = copo_a", "indent": 0, "distractor": true, "feedback": "Sem a variável auxiliar, a primeira linha apaga o valor original de copo_a e as duas ficam com \"suco\"." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um cenário para praticar rastreamento e atualização de variáveis:",
+    "options": [
+      {
+        "id": "pontos",
+        "title": "Opção A — Placar de Pontos de Maestria",
+        "description": "Implemente calcular_maestria(atual, ganho, bonus) que inicia total = atual, soma ganho, soma bonus e retorna total.",
+        "starter_code": "def calcular_maestria(atual, ganho, bonus):\n    pass\n",
+        "solution_code": "def calcular_maestria(atual, ganho, bonus):\n    total = atual\n    total = total + ganho\n    total = total + bonus\n    return total\n",
+        "tests": [
+          { "label": "Início do zero", "call": "calcular_maestria(0, 25, 5)", "expected": 30, "visible": true },
+          { "label": "Acumulando pontos", "call": "calcular_maestria(80, 30, 10)", "expected": 120, "visible": true },
+          { "label": "Sem bônus (fronteira 0)", "call": "calcular_maestria(50, 20, 0)", "expected": 70, "visible": true },
+          { "label": "Tudo zero", "call": "calcular_maestria(0, 0, 0)", "expected": 0, "visible": true },
+          { "label": "Teste adicional", "call": "calcular_maestria(120, 45, 15)", "expected": 180, "visible": false }
+        ]
+      },
+      {
+        "id": "estoque",
+        "title": "Opção B — Controle de Estoque de Livros",
+        "description": "Implemente atualizar_estoque(inicial, recebidos, emprestados) retornando o total final de livros disponíveis.",
+        "starter_code": "def atualizar_estoque(inicial, recebidos, emprestados):\n    pass\n",
+        "solution_code": "def atualizar_estoque(inicial, recebidos, emprestados):\n    estoque = inicial\n    estoque = estoque + recebidos\n    estoque = estoque - emprestados\n    return estoque\n",
+        "tests": [
+          { "label": "Entrada e saída", "call": "atualizar_estoque(10, 5, 3)", "expected": 12, "visible": true },
+          { "label": "Apenas devoluções", "call": "atualizar_estoque(4, 6, 0)", "expected": 10, "visible": true },
+          { "label": "Estoque zerado (fronteira)", "call": "atualizar_estoque(5, 0, 5)", "expected": 0, "visible": true },
+          { "label": "Início vazio", "call": "atualizar_estoque(0, 8, 2)", "expected": 6, "visible": true },
+          { "label": "Teste adicional", "call": "atualizar_estoque(20, 10, 15)", "expected": 15, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Crie uma variável com o valor inicial e atualize seu valor em passos claros.",
+      "Lembre: total = total + ganho lê o valor antigo à direita e atualiza à esquerda.",
+      "Ao final, devolva a variável com return."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Atualização explícita passo a passo",
+      "code": "def calcular_maestria(atual, ganho, bonus):\n    total = atual\n    total = total + ganho\n    total = total + bonus\n    return total"
+    }
+  ]
+}

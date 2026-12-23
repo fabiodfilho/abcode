@@ -92,6 +92,38 @@ export const api = Object.freeze({
   },
   progress: {
     get: () => apiRequest('/api/progress'),
-    complete: (lessonId) => apiRequest(`/api/progress/${lessonId}`, { method: 'POST' }),
+    complete: (lessonId, evidence = null) =>
+      apiRequest(`/api/progress/${lessonId}`, {
+        method: 'POST',
+        body: evidence ? { evidence } : undefined,
+      }),
+    saveStep: (lessonId, payload) =>
+      apiRequest(`/api/progress/${lessonId}/step`, { method: 'POST', body: payload }),
+    updateGoal: (weeklySessionsTarget) =>
+      apiRequest('/api/progress/goal', {
+        method: 'PUT',
+        body: { weekly_sessions_target: weeklySessionsTarget },
+      }),
+    submitModuleValidation: (payload) =>
+      apiRequest('/api/progress/module-validation', { method: 'POST', body: payload }),
+    migrateGuest: (entries) =>
+      apiRequest('/api/progress/migrate-guest', { method: 'POST', body: { entries } }),
+  },
+  learning: {
+    glossary: (q = '') => apiRequest(`/api/learning/glossary${buildQuery({ q })}`),
+    createGlossaryTerm: (payload) => apiRequest('/api/learning/glossary', { method: 'POST', body: payload }),
+    updateGlossaryTerm: (id, payload) =>
+      apiRequest(`/api/learning/glossary/${id}`, { method: 'PUT', body: payload }),
+    deleteGlossaryTerm: (id) => apiRequest(`/api/learning/glossary/${id}`, { method: 'DELETE' }),
+    moduleValidations: () => apiRequest('/api/learning/module-validations'),
+    markWeekStoryRead: (payload) => apiRequest('/api/learning/week-story', { method: 'POST', body: payload }),
+    submitWeekQuiz: (payload) => apiRequest('/api/learning/week-quiz', { method: 'POST', body: payload }),
+    submitPulse: (payload) => apiRequest('/api/learning/pulse', { method: 'POST', body: payload }),
+    submitAccessibilityReport: (payload) =>
+      apiRequest('/api/learning/accessibility-report', { method: 'POST', body: payload }),
+    recordD0Event: (payload) => apiRequest('/api/learning/d0-event', { method: 'POST', body: payload }),
+    adminMetrics: () => apiRequest('/api/learning/admin/metrics'),
+    updateAccessibilityReport: (id, status) =>
+      apiRequest(`/api/learning/admin/accessibility-reports/${id}`, { method: 'PATCH', body: { status } }),
   },
 });

@@ -1,0 +1,137 @@
+{
+  "id": "py-m1-u13",
+  "unit_code": "U1.3",
+  "module_id": "m1",
+  "module_title": "Módulo 1 — Memória, Dados e Expressões",
+  "module_order": 1,
+  "order": 5,
+  "slug": "u1-3-numeros-operadores",
+  "title": "Números e operadores aritméticos",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática com divisão inteira, resto e precedência",
+  "competencies": ["leitura_rastreamento", "logica_fluxo"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai dominar soma, subtração, multiplicação, divisão decimal (/), divisão inteira (//), resto (%) e potência (**) com precedência clara.",
+  "spaced_warmup": [],
+  "context_pbl": "Você está organizando um lanche coletivo e precisa dividir 17 fatias de bolo igualmente entre 5 pessoas, descobrindo quantas fatias inteiras cada uma recebe e quantas sobram.",
+  "narrative_bito": "A dupla // (divisão inteira) e % (resto) aparece o tempo todo em programação: horas e minutos, páginas de um site e verificação de números pares!",
+  "explanation": "Python possui dois tipos numéricos básicos: `int` (inteiros) e `float` (decimais com ponto).\n\n**Operadores essenciais:**\n- `+`, `-`, `*`: soma, subtração, multiplicação\n- `/`: divisão decimal (sempre devolve `float`, ex.: `10 / 2` resulta em `5.0`)\n- `//`: divisão inteira (parte inteira, ex.: `17 // 5` resulta em `3`)\n- `%`: resto da divisão (ex.: `17 % 5` resulta em `2`)\n- `**`: potência (ex.: `2 ** 3` resulta em `8`)\n\nUse parênteses `( )` sempre que quiser deixar a ordem das operações explícita.",
+  "notional_machine": "Calculadora por Prioridade: parênteses primeiro, depois potência (**), depois *, /, //, % e por fim + e -.",
+  "micro_video": {
+    "title": "Divisão decimal (/), inteira (//) e resto (%)",
+    "url": "",
+    "duration_seconds": 250,
+    "status": "Microvídeo em produção — pratique os operadores direto no editor.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Diferença entre / e // em Python." },
+      { "time": "02:00", "text": "Convertendo minutos totais em horas e minutos com // e %." }
+    ]
+  },
+  "glossary_terms": ["int", "float", "variavel"],
+  "worked_example": {
+    "title": "Convertendo minutos em horas e minutos restantes",
+    "code": "# Submeta 1: Definir total de minutos\ntotal_minutos = 135\n\n# Submeta 2: Calcular horas inteiras e minutos restantes\nhoras = total_minutos // 60\nresto_minutos = total_minutos % 60\n\n# Submeta 3: Exibir tempo formatado\nprint(f\"{horas}h {resto_minutos}min\")",
+    "trace_table": {
+      "caption": "Rastreamento de divisão inteira e resto para 135 minutos",
+      "rows": [
+        { "step": 1, "line": 2, "action": "total_minutos = 135", "result": "Guarda inteiro 135", "state": "total_minutos = 135", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "135 // 60", "result": "2 (horas inteiras)", "state": "horas = 2", "next": "Linha 6" },
+        { "step": 3, "line": 6, "action": "135 % 60", "result": "15 (minutos que sobram)", "state": "horas=2, resto_minutos=15", "next": "Linha 9" },
+        { "step": 4, "line": 9, "action": "print(...)", "result": "Saída: 2h 15min", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual é o resultado de 10 + 4 * 2 em Python?",
+      "options": [
+        { "id": "a", "label": "18 (a multiplicação 4 * 2 acontece antes da soma)", "correct": true },
+        { "id": "b", "label": "28 (soma 10 + 4 e depois multiplica por 2)", "correct": false },
+        { "id": "c", "label": "16", "correct": false }
+      ],
+      "explanation": "A multiplicação tem precedência maior que a soma. Para somar primeiro, escreva (10 + 4) * 2."
+    },
+    "run": {
+      "starter_code": "print(10 + 4 * 2)\nprint((10 + 4) * 2)\nprint(17 // 5, 17 % 5)\n",
+      "note": "Execute e observe como parênteses mudam o resultado."
+    },
+    "investigate": {
+      "prompt": "Qual expressão descobre quantas fatias SOBRAM ao dividir 17 fatias entre 5 pessoas?",
+      "options": [
+        { "id": "a", "label": "17 % 5", "correct": true },
+        { "id": "b", "label": "17 // 5", "correct": false },
+        { "id": "c", "label": "17 / 5", "correct": false }
+      ],
+      "explanation": "O operador % (módulo) devolve exatamente o resto da divisão inteira."
+    },
+    "modify": {
+      "prompt": "Implemente formatar_duracao(total_minutos) retornando \"<h>h <m>min\".",
+      "starter_code": "def formatar_duracao(total_minutos):\n    horas = total_minutos // 60\n    return f\"{horas}h\"\n",
+      "solution_code": "def formatar_duracao(total_minutos):\n    horas = total_minutos // 60\n    minutos = total_minutos % 60\n    return f\"{horas}h {minutos}min\"\n",
+      "tests": [
+        { "label": "135 minutos", "call": "formatar_duracao(135)", "expected": "2h 15min" },
+        { "label": "60 minutos exatos (fronteira)", "call": "formatar_duracao(60)", "expected": "1h 0min" },
+        { "label": "45 minutos", "call": "formatar_duracao(45)", "expected": "0h 45min" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte os blocos para calcular a média aritmética de duas notas com parênteses corretos.",
+    "blocks": [
+      { "id": "b1", "code": "n1 = 7.0", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "n2 = 9.0", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "media = (n1 + n2) / 2", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "print(media)", "indent": 0, "correct_order": 3 },
+      { "id": "d1", "code": "media = n1 + n2 / 2", "indent": 0, "distractor": true, "feedback": "Sem parênteses, apenas n2 é dividido por 2! Use (n1 + n2) / 2." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um dos desafios numéricos abaixo:",
+    "options": [
+      {
+        "id": "caixas",
+        "title": "Opção A — Empacotador de Doações",
+        "description": "Implemente distribuir_itens(total_itens, por_caixa) retornando uma tupla (caixas_cheias, sobra).",
+        "starter_code": "def distribuir_itens(total_itens, por_caixa):\n    pass\n",
+        "solution_code": "def distribuir_itens(total_itens, por_caixa):\n    caixas = total_itens // por_caixa\n    sobra = total_itens % por_caixa\n    return (caixas, sobra)\n",
+        "tests": [
+          { "label": "Divisão com sobra", "call": "distribuir_itens(17, 5)", "expected": [3, 2], "visible": true },
+          { "label": "Divisão exata (fronteira sobra 0)", "call": "distribuir_itens(20, 4)", "expected": [5, 0], "visible": true },
+          { "label": "Menos itens que uma caixa", "call": "distribuir_itens(3, 6)", "expected": [0, 3], "visible": true },
+          { "label": "Zero itens (fronteira)", "call": "distribuir_itens(0, 5)", "expected": [0, 0], "visible": true },
+          { "label": "Teste adicional", "call": "distribuir_itens(53, 10)", "expected": [5, 3], "visible": false }
+        ]
+      },
+      {
+        "id": "desconto",
+        "title": "Opção B — Preço com Desconto",
+        "description": "Implemente preco_com_desconto(preco, percentual) retornando o preço final arredondado em 2 casas com round(..., 2).",
+        "starter_code": "def preco_com_desconto(preco, percentual):\n    pass\n",
+        "solution_code": "def preco_com_desconto(preco, percentual):\n    valor_final = preco * (1 - percentual / 100)\n    return round(valor_final, 2)\n",
+        "tests": [
+          { "label": "10% de desconto", "call": "preco_com_desconto(100, 10)", "expected": 90.0, "visible": true },
+          { "label": "Sem desconto (fronteira 0%)", "call": "preco_com_desconto(45.5, 0)", "expected": 45.5, "visible": true },
+          { "label": "100% de desconto (fronteira)", "call": "preco_com_desconto(80, 100)", "expected": 0.0, "visible": true },
+          { "label": "Desconto com decimais", "call": "preco_com_desconto(79.9, 15)", "expected": 67.92, "visible": true },
+          { "label": "Teste adicional", "call": "preco_com_desconto(200, 25)", "expected": 150.0, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Na Opção A, use // para caixas cheias e % para a sobra.",
+      "Na Opção B, percentual / 100 transforma 15 em 0.15.",
+      "Na Opção A: return (total_itens // por_caixa, total_itens % por_caixa). Na Opção B: return round(preco * (1 - percentual / 100), 2)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Usando divmod() nativo do Python",
+      "code": "def distribuir_itens(total_itens, por_caixa):\n    return divmod(total_itens, por_caixa)"
+    }
+  ]
+}

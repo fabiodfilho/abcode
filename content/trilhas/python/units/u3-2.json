@@ -1,0 +1,147 @@
+{
+  "id": "py-m3-u32",
+  "unit_code": "U3.2",
+  "module_id": "m3",
+  "module_title": "Módulo 3 — Repetição Controlada (for e while)",
+  "module_order": 3,
+  "order": 12,
+  "slug": "u3-2-acumuladores-contadores",
+  "title": "Acumuladores e contadores (total += valor)",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática com padrão acumulador e contador condicional",
+  "competencies": ["logica_fluxo", "leitura_rastreamento"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai inicializar acumuladores antes do laço, somar valores com += e contar quantos itens atendem a uma regra.",
+  "spaced_warmup": [
+    {
+      "id": "w-m3-2",
+      "prompt": "Revisão de U3.1: qual é o último número gerado por range(1, 6)?",
+      "options": [
+        { "id": "a", "label": "5", "correct": true },
+        { "id": "b", "label": "6", "correct": false },
+        { "id": "c", "label": "4", "correct": false }
+      ],
+      "feedback": "O limite final de range() é exclusivo, então range(1, 6) gera 1, 2, 3, 4 e 5."
+    }
+  ],
+  "context_pbl": "Em uma feira solidária, precisamos somar os valores das doações de uma lista e contar quantas doações passaram de R$ 50.",
+  "narrative_bito": "Atenção ao erro número 1 de iniciantes com acumuladores: criar `total = 0` DENTRO do laço zera a soma em toda volta! Sempre inicialize ANTES do for.",
+  "explanation": "O **padrão acumulador** segue sempre 3 submetas:\n1. **Inicializar antes do laço:** `total = 0` (ou `contagem = 0`).\n2. **Atualizar dentro do laço:** `total += valor` (forma curta de `total = total + valor`).\n3. **Usar o resultado depois do laço:** fora da indentação do `for`.",
+  "notional_machine": "Cofrinho do Laço: você cria o cofrinho vazio (`total = 0`) antes de começar; a cada volta coloca uma moeda (`+=`); no fim abre o cofrinho fora do laço.",
+  "micro_video": {
+    "title": "Padrão acumulador e contador sem zerar a soma",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — veja o rastreamento linha a linha abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Por que inicializar total = 0 fora do for." },
+      { "time": "02:00", "text": "Combinando for + if para contar itens específicos." }
+    ]
+  },
+  "glossary_terms": ["acumulador", "for", "variavel", "if"],
+  "worked_example": {
+    "title": "Somando doações com 3 submetas",
+    "code": "# Submeta 1: Inicializar o acumulador ANTES do laço\ntotal = 0\ndoacoes = [10, 25, 15]\n\n# Submeta 2: Acumular cada valor dentro do laço\nfor valor in doacoes:\n    total += valor\n\n# Submeta 3: Usar o total acumulado fora do laço\nprint(f\"Total arrecadado: R$ {total}\")",
+    "trace_table": {
+      "caption": "Rastreamento do padrão acumulador em [10, 25, 15]",
+      "rows": [
+        { "step": 1, "line": 2, "action": "total = 0", "result": "Cofrinho vazio", "state": "total = 0", "next": "Linha 6" },
+        { "step": 2, "line": 7, "action": "valor = 10 -> total += 10", "result": "total vira 10", "state": "total = 10", "next": "Próxima volta" },
+        { "step": 3, "line": 7, "action": "valor = 25 -> total += 25", "result": "total vira 35", "state": "total = 35", "next": "Próxima volta" },
+        { "step": 4, "line": 7, "action": "valor = 15 -> total += 15", "result": "total vira 50", "state": "total = 50", "next": "Linha 10 (imprime 50)" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Se colocarmos `total = 0` DENTRO do laço `for valor in [10, 25, 15]:`, qual será o valor final de `total`?",
+      "options": [
+        { "id": "a", "label": "15 (o valor da última volta, porque total foi zerado antes de cada soma)", "correct": true },
+        { "id": "b", "label": "50", "correct": false },
+        { "id": "c", "label": "0", "correct": false }
+      ],
+      "explanation": "Inicializar total = 0 dentro do laço apaga tudo o que foi somado nas voltas anteriores."
+    },
+    "run": {
+      "starter_code": "total = 0\nfor valor in [10, 25, 15]:\n    total += valor\nprint(\"Correto:\", total)\n",
+      "note": "Execute e verifique o total acumulado."
+    },
+    "investigate": {
+      "prompt": "Qual a diferença entre um acumulador (`total += valor`) e um contador (`qtd += 1`)?",
+      "options": [
+        { "id": "a", "label": "O acumulador soma o valor do item; o contador soma sempre 1 para contar quantos itens passaram", "correct": true },
+        { "id": "b", "label": "Não há diferença", "correct": false },
+        { "id": "c", "label": "Contador só funciona com while", "correct": false }
+      ],
+      "explanation": "Acumulador soma grandezas (R$, minutos, pontos); contador incrementa de 1 em 1."
+    },
+    "modify": {
+      "prompt": "Corrija somar_positivos(numeros) para somar apenas os números maiores que 0.",
+      "starter_code": "def somar_positivos(numeros):\n    total = 0\n    for n in numeros:\n        total += n\n    return total\n",
+      "solution_code": "def somar_positivos(numeros):\n    total = 0\n    for n in numeros:\n        if n > 0:\n            total += n\n    return total\n",
+      "tests": [
+        { "label": "Mistura positivos e negativos", "call": "somar_positivos([5, -3, 10, -1])", "expected": 15 },
+        { "label": "Apenas negativos (fronteira 0)", "call": "somar_positivos([-4, -2])", "expected": 0 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte os blocos para contar quantas notas na lista são maiores ou iguais a 7.",
+    "blocks": [
+      { "id": "b1", "code": "aprovados = 0", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "for nota in notas:", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "if nota >= 7:", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "aprovados += 1", "indent": 8, "correct_order": 3 },
+      { "id": "d1", "code": "aprovados += nota", "indent": 8, "distractor": true, "feedback": "Queremos CONTAR quantos alunos passaram (somando 1), não somar o valor da nota." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um desafio de acumulador/contador:",
+    "options": [
+      {
+        "id": "contar_acima",
+        "title": "Opção A — Contador de Metas Batidas",
+        "description": "Implemente contar_metas(valores, meta) retornando quantos itens de `valores` são maiores ou iguais a `meta`.",
+        "starter_code": "def contar_metas(valores, meta):\n    pass\n",
+        "solution_code": "def contar_metas(valores, meta):\n    qtd = 0\n    for v in valores:\n        if v >= meta:\n            qtd += 1\n    return qtd\n",
+        "tests": [
+          { "label": "Algumas metas batidas", "call": "contar_metas([30, 50, 80, 45], 50)", "expected": 2, "visible": true },
+          { "label": "Nenhuma batida", "call": "contar_metas([10, 20], 50)", "expected": 0, "visible": true },
+          { "label": "Lista vazia (fronteira)", "call": "contar_metas([], 10)", "expected": 0, "visible": true },
+          { "label": "Todas na fronteira exata", "call": "contar_metas([50, 50, 50], 50)", "expected": 3, "visible": true },
+          { "label": "Teste adicional", "call": "contar_metas([100, 10, 55, 49], 50)", "expected": 2, "visible": false }
+        ]
+      },
+      {
+        "id": "somar_pares",
+        "title": "Opção B — Soma de Números Pares",
+        "description": "Implemente somar_pares_lista(numeros) retornando a soma apenas dos números pares da lista.",
+        "starter_code": "def somar_pares_lista(numeros):\n    pass\n",
+        "solution_code": "def somar_pares_lista(numeros):\n    total = 0\n    for n in numeros:\n        if n % 2 == 0:\n            total += n\n    return total\n",
+        "tests": [
+          { "label": "Lista mista", "call": "somar_pares_lista([1, 2, 3, 4, 5, 6])", "expected": 12, "visible": true },
+          { "label": "Sem pares", "call": "somar_pares_lista([1, 3, 5])", "expected": 0, "visible": true },
+          { "label": "Lista vazia (fronteira)", "call": "somar_pares_lista([])", "expected": 0, "visible": true },
+          { "label": "Com zero e par negativo", "call": "somar_pares_lista([0, 4, 8])", "expected": 12, "visible": true },
+          { "label": "Teste adicional", "call": "somar_pares_lista([10, 11, 20])", "expected": 30, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Inicialize o contador ou acumulador com 0 antes do laço for.",
+      "Use um if indentado com 4 espaços dentro do for, e o incremento (+= 1 ou += n) com 8 espaços.",
+      "Retorne o resultado fora do for (com 4 espaços dentro da função)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Contador claro com for + if",
+      "code": "def contar_metas(valores, meta):\n    qtd = 0\n    for v in valores:\n        if v >= meta:\n            qtd += 1\n    return qtd"
+    }
+  ]
+}

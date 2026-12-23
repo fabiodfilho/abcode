@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { loadPythonTrackContent } from '../database/import-python-track.js';
 import {
   ALLOWED_LEVELS,
   ALLOWED_THEMES,
@@ -10,7 +11,7 @@ import {
   sanitizeText,
 } from '../middleware/validate.js';
 
-export function createCoursesRouter(db, { optionalAuth, requireAuth, requireStaff }) {
+export function createCoursesRouter(db, { optionalAuth, requireStaff }) {
   const router = Router();
 
   function validateInstructorId(instructorId) {
@@ -77,7 +78,18 @@ export function createCoursesRouter(db, { optionalAuth, requireAuth, requireStaf
     return res.json({ courses: rows });
   });
 
-  router.get('/:slug', requireAuth, (req, res) => {
+  function safeParsePayload(raw) {
+    if (typeof raw !== 'string' || !raw.trim()) {
+      return null;
+    }
+    try {
+      return JSON.parse(raw);
+    } catch {
+      return null;
+    }
+  }
+
+  router.get('/:slug', optionalAuth, (req, res) => {
     const slug = sanitizeText(req.params.slug, 64).toLowerCase();
     if (!SLUG_REGEX.test(slug)) {
       return res.status(400).json({ error: 'Slug de curso inválido.' });
@@ -96,24 +108,44 @@ export function createCoursesRouter(db, { optionalAuth, requireAuth, requireStaf
       .get(slug);
 
     if (!course) {
+      if (!req.user) {
+        return res.status(401).json({ error: 'Faça login para acessar esta trilha.' });
+      }
       return res.status(404).json({ error: 'Curso não encontrado.' });
     }
 
     const staffCanPreview = canManageCourse(req.user, course);
     if (!course.is_published && !staffCanPreview) {
+      if (!req.user) {
+        return res.status(401).json({ error: 'Faça login para acessar esta trilha.' });
+      }
       return res.status(403).json({ error: 'Este curso não está publicado no momento.' });
     }
 
     const includeDraftLessons = req.query?.includeHidden === 'true' && staffCanPreview;
-    const lessons = db
+    const allCourseLessons = db
       .prepare(
         `SELECT * FROM lessons
-         WHERE course_id = ? ${includeDraftLessons ? '' : 'AND is_published = 1'}
-         ORDER BY lesson_order ASC, id ASC`,
+         WHERE course_id = ?
+         ORDER BY module_order ASC, lesson_order ASC, id ASC`,
       )
       .all(course.id);
 
+    const lessons = includeDraftLessons
+      ? allCourseLessons
+      : allCourseLessons.filter((l) => l.is_published === 1);
+
+    const hasGuestUnits = lessons.some((l) => l.allow_guest === 1);
+    if (!req.user && !hasGuestUnits) {
+      return res.status(401).json({ error: 'Faça login para acessar a sala de aula deste curso.' });
+    }
+
     let completedSet = new Set();
+    const stepProgressMap = new Map();
+    let moduleValidations = [];
+    const storyReadSet = new Set();
+    const quizResultMap = new Map();
+
     if (req.user) {
       const done = db
         .prepare(
@@ -124,18 +156,96 @@ export function createCoursesRouter(db, { optionalAuth, requireAuth, requireStaf
         )
         .all(req.user.id, course.id);
       completedSet = new Set(done.map((row) => row.lesson_id));
+
+      const steps = db
+        .prepare(
+          `SELECT sp.*
+           FROM lesson_step_progress sp
+           INNER JOIN lessons l ON l.id = sp.lesson_id
+           WHERE sp.user_id = ? AND l.course_id = ?`,
+        )
+        .all(req.user.id, course.id);
+      for (const s of steps) {
+        stepProgressMap.set(s.lesson_id, s);
+      }
+
+      moduleValidations = db
+        .prepare('SELECT module_slug, validation_type, completed_at FROM module_validations WHERE user_id = ? AND course_slug = ?')
+        .all(req.user.id, course.slug);
+
+      const readStories = db
+        .prepare('SELECT week_number FROM week_story_reads WHERE user_id = ? AND course_slug = ?')
+        .all(req.user.id, course.slug);
+      for (const r of readStories) {
+        storyReadSet.add(r.week_number);
+      }
+
+      const quizRows = db
+        .prepare('SELECT week_number, score, total_questions, percent, passed, stars, completed_at FROM week_quiz_attempts WHERE user_id = ? AND course_slug = ?')
+        .all(req.user.id, course.slug);
+      for (const q of quizRows) {
+        quizResultMap.set(q.week_number, q);
+      }
     }
 
-    const enrichedLessons = lessons.map((lesson) => ({
-      ...lesson,
-      resources: parseResourcesJson(lesson.resources_json),
-      completed: completedSet.has(lesson.id),
-    }));
+    const guestMode = !req.user;
+    const enrichedLessons = lessons.map((lesson) => {
+      const lockedForGuest = guestMode && lesson.allow_guest !== 1;
+      const parsedPayload = lockedForGuest ? null : safeParsePayload(lesson.payload_json);
+      return {
+        id: lesson.id,
+        course_id: lesson.course_id,
+        title: lesson.title,
+        lesson_order: lesson.lesson_order,
+        video_url: lockedForGuest ? '' : lesson.video_url,
+        content: lockedForGuest ? '' : lesson.content,
+        code_example: lockedForGuest ? '' : lesson.code_example,
+        transcript: lockedForGuest ? '' : lesson.transcript,
+        audio_url: lesson.audio_url,
+        is_published: lesson.is_published,
+        lesson_type: lesson.lesson_type || 'legacy',
+        module_slug: lesson.module_slug || '',
+        module_order: lesson.module_order ?? 0,
+        unit_code: lesson.unit_code || '',
+        estimated_minutes: lesson.estimated_minutes ?? 20,
+        allow_guest: lesson.allow_guest ?? 0,
+        locked_for_guest: lockedForGuest,
+        payload: parsedPayload,
+        resources: lockedForGuest ? [] : parseResourcesJson(lesson.resources_json),
+        completed: completedSet.has(lesson.id),
+        step_progress: stepProgressMap.get(lesson.id) || null,
+      };
+    });
+
+    const phase2Blueprints = allCourseLessons
+      .filter((l) => l.is_published === 0 && l.lesson_type === 'interactive_primm' && l.module_order >= 5)
+      .map((l) => {
+        const parsed = safeParsePayload(l.payload_json);
+        return {
+          id: l.id,
+          unit_code: l.unit_code,
+          module_slug: l.module_slug,
+          module_title: parsed?.module_title || `Módulo ${l.module_order}`,
+          title: l.title,
+          estimated_minutes: l.estimated_minutes,
+          feed_up: parsed?.feed_up || '',
+        };
+      });
 
     const completedCount = enrichedLessons.filter((l) => l.completed).length;
     const progressPercent = lessons.length > 0 ? Math.round((completedCount / lessons.length) * 100) : 0;
 
+    const weeks =
+      course.slug === 'python'
+        ? loadPythonTrackContent().weeks.map((week) => ({
+            ...week,
+            story_read: storyReadSet.has(week.week_number),
+            quiz_result: quizResultMap.get(week.week_number) || null,
+          }))
+        : [];
+
     return res.json({
+      guest_mode: guestMode,
       course: {
         ...course,
         lessons_count: lessons.length,
@@ -143,6 +253,9 @@ export function createCoursesRouter(db, { optionalAuth, requireAuth, requireStaf
         progress_percent: progressPercent,
       },
       lessons: enrichedLessons,
+      weeks,
+      module_validations: moduleValidations,
+      phase2_blueprints: phase2Blueprints,
     });
   });
 

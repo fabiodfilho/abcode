@@ -1,0 +1,147 @@
+{
+  "id": "py-m4-u42",
+  "unit_code": "U4.2",
+  "module_id": "m4",
+  "module_title": "Módulo 4 — Decomposição, Funções e Depuração",
+  "module_order": 4,
+  "order": 16,
+  "slug": "u4-2-escopo-funcoes-puras",
+  "title": "Escopo local e funções puras",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática com isolamento de variáveis e funções puras",
+  "competencies": ["arquitetura_projetos", "depuracao_testes"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai distinguir escopo local de global e escrever funções puras que não dependem nem alteram variáveis globais escondidas.",
+  "spaced_warmup": [
+    {
+      "id": "w-m4-2",
+      "prompt": "Revisão de U4.1: o que uma função devolve quando não possui comando return?",
+      "options": [
+        { "id": "a", "label": "None", "correct": true },
+        { "id": "b", "label": "0", "correct": false },
+        { "id": "c", "label": "\"\"", "correct": false }
+      ],
+      "feedback": "Em Python, funções sem return sempre devolvem None."
+    }
+  ],
+  "context_pbl": "Em um projeto colaborativo com várias pessoas editando o mesmo arquivo, funções que mexem em variáveis globais causam bugs difíceis de rastrear. Funções puras evitam esse problema.",
+  "narrative_bito": "Pense no escopo local como uma sala fechada: tudo o que nasce dentro da função fica lá dentro e não bagunça as variáveis lá de fora!",
+  "explanation": "Variáveis criadas dentro de uma função têm **escopo local** — só existem enquanto aquela função está rodando.\n\nUma **função pura** tem duas qualidades:\n1. Depende **apenas dos seus parâmetros** (mesmas entradas → sempre mesma saída).\n2. **Não modifica** variáveis globais nem listas recebidas por acidente (efeitos colaterais).",
+  "notional_machine": "Mesa de Trabalho Isolada: cada chamada de função recebe sua própria folha de rascunho (escopo local). Quando dá `return`, o rascunho é descartado.",
+  "micro_video": {
+    "title": "Escopo local, UnboundLocalError e funções puras",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — explore o rastreamento de escopo abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Por que variáveis locais não vazam para fora." },
+      { "time": "02:00", "text": "Evitando UnboundLocalError passando parâmetros explicitamente." }
+    ]
+  },
+  "glossary_terms": ["escopo", "def", "parametro", "return"],
+  "worked_example": {
+    "title": "Refatorando função dependente de global para função pura",
+    "code": "# Submeta 1: Receber taxa como parâmetro (em vez de ler variável global)\ndef aplicar_taxa(valor, taxa):\n    # Submeta 2: Criar variável local 'acrescimo' isolada nesta chamada\n    acrescimo = valor * taxa\n    # Submeta 3: Devolver resultado puro\n    return round(valor + acrescimo, 2)\n\nprint(aplicar_taxa(100, 0.1))",
+    "trace_table": {
+      "caption": "Rastreamento do escopo local em aplicar_taxa(100, 0.1)",
+      "rows": [
+        { "step": 1, "line": 2, "action": "Entra em aplicar_taxa", "result": "Cria escopo local", "state": "local: valor=100, taxa=0.1", "next": "Linha 4" },
+        { "step": 2, "line": 4, "action": "acrescimo = 100 * 0.1", "result": "10.0 local", "state": "local: acrescimo=10.0", "next": "Linha 6" },
+        { "step": 3, "line": 6, "action": "return 110.0", "result": "Sai e descarta escopo local", "state": "global recebe 110.0", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "O que o código abaixo exibe?\nx = 10\ndef teste():\n    x = 99\n    return x\nprint(teste(), x)",
+      "options": [
+        { "id": "a", "label": "99 10 (o x=99 dentro da função é local e não altera o x global)", "correct": true },
+        { "id": "b", "label": "99 99", "correct": false },
+        { "id": "c", "label": "10 10", "correct": false }
+      ],
+      "explanation": "Atribuir x = 99 dentro da função cria uma variável local x separada da variável global x = 10."
+    },
+    "run": {
+      "starter_code": "x = 10\ndef teste():\n    x = 99\n    return x\nprint(teste(), x)\n",
+      "note": "Execute e confirme que o x externo permaneceu 10."
+    },
+    "investigate": {
+      "prompt": "Qual característica define uma função pura?",
+      "options": [
+        { "id": "a", "label": "Para as mesmas entradas, retorna sempre o mesmo resultado sem alterar estado externo", "correct": true },
+        { "id": "b", "label": "Usa apenas números inteiros", "correct": false },
+        { "id": "c", "label": "Altera variáveis globais usando global", "correct": false }
+      ],
+      "explanation": "Funções puras são previsíveis, fáceis de reutilizar e fáceis de testar com assert."
+    },
+    "modify": {
+      "prompt": "Torne adicionar_item_puro(lista, item) pura: devolva uma NOVA lista contendo os itens antigos mais `item`, sem alterar `lista` original.",
+      "starter_code": "def adicionar_item_puro(lista, item):\n    lista.append(item)\n    return lista\n",
+      "solution_code": "def adicionar_item_puro(lista, item):\n    return lista + [item]\n",
+      "tests": [
+        { "label": "Retorna nova lista com item", "call": "adicionar_item_puro([1, 2], 3)", "expected": [1, 2, 3] },
+        { "label": "Não altera a lista original", "call": "(lambda a: (adicionar_item_puro(a, 9), a)[1])([1, 2])", "expected": [1, 2] }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte uma função pura que recebe uma lista de preços e devolve uma NOVA lista com cada preço dobrado.",
+    "blocks": [
+      { "id": "b1", "code": "def dobrar_precos(precos):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "nova = []", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "for p in precos:", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "nova.append(p * 2)", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "return nova", "indent": 4, "correct_order": 4 },
+      { "id": "d1", "code": "precos.append(p * 2)", "indent": 8, "distractor": true, "feedback": "Alterar a própria lista 'precos' dentro do laço cria efeito colateral e loop infinito! Use uma nova lista." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um desafio para praticar funções puras sem efeitos colaterais:",
+    "options": [
+      {
+        "id": "normalizar_nomes",
+        "title": "Opção A — Limpar Lista de Nomes (Pura)",
+        "description": "Implemente limpar_nomes(nomes) retornando uma NOVA lista com cada texto sem espaços extras nas pontas (.strip()) e primeira letra maiúscula (.title()), sem alterar a lista original.",
+        "starter_code": "def limpar_nomes(nomes):\n    pass\n",
+        "solution_code": "def limpar_nomes(nomes):\n    limpos = []\n    for n in nomes:\n        limpos.append(n.strip().title())\n    return limpos\n",
+        "tests": [
+          { "label": "Espaços e minúsculas", "call": "limpar_nomes(['  ana ', 'joão silva'])", "expected": ["Ana", "João Silva"], "visible": true },
+          { "label": "Lista vazia (fronteira)", "call": "limpar_nomes([])", "expected": [], "visible": true },
+          { "label": "Preserva lista original", "call": "(lambda xs: (limpar_nomes(xs), xs)[1])([' bia '])", "expected": [" bia "], "visible": true },
+          { "label": "Um item já limpo", "call": "limpar_nomes(['Lucas'])", "expected": ["Lucas"], "visible": true },
+          { "label": "Teste adicional", "call": "limpar_nomes(['  MARIA  '])", "expected": ["Maria"], "visible": false }
+        ]
+      },
+      {
+        "id": "filtrar_aprovadas",
+        "title": "Opção B — Filtrar Notas Aprovadas (Pura)",
+        "description": "Implemente filtrar_aprovadas(notas, corte) retornando uma NOVA lista com as notas >= corte, preservando a lista original.",
+        "starter_code": "def filtrar_aprovadas(notas, corte):\n    pass\n",
+        "solution_code": "def filtrar_aprovadas(notas, corte):\n    resultado = []\n    for n in notas:\n        if n >= corte:\n            resultado.append(n)\n    return resultado\n",
+        "tests": [
+          { "label": "Corte 7.0", "call": "filtrar_aprovadas([5.5, 7.0, 8.5, 6.9], 7.0)", "expected": [7.0, 8.5], "visible": true },
+          { "label": "Nenhuma aprovada", "call": "filtrar_aprovadas([3, 4], 6)", "expected": [], "visible": true },
+          { "label": "Lista vazia (fronteira)", "call": "filtrar_aprovadas([], 6)", "expected": [], "visible": true },
+          { "label": "Preserva lista original", "call": "(lambda xs: (filtrar_aprovadas(xs, 7), xs)[1])([5, 8])", "expected": [5, 8], "visible": true },
+          { "label": "Teste adicional", "call": "filtrar_aprovadas([6, 6, 9], 6)", "expected": [6, 6, 9], "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Crie uma lista local vazia (ex.: resultado = []) dentro da função.",
+      "Percorra a lista recebida sem chamar .pop(), .remove() ou .append() na lista original.",
+      "Na Opção A, use n.strip().title(). Na Opção B, adicione n somente quando n >= corte."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Função pura com list comprehension",
+      "code": "def limpar_nomes(nomes):\n    return [n.strip().title() for n in nomes]"
+    }
+  ]
+}

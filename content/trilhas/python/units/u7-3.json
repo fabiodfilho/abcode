@@ -1,0 +1,145 @@
+{
+  "id": "py-m7-u73",
+  "unit_code": "U7.3",
+  "module_id": "m7",
+  "module_title": "Módulo 7 — Projeto Integrador e Comunidade Aberta",
+  "module_order": 7,
+  "order": 28,
+  "slug": "u7-3-capstone-readme-oss",
+  "title": "Checkpoint 3: README acessível e 1ª contribuição aberta",
+  "estimated_minutes": 40,
+  "active_ratio_note": "70% prática ativa — Entrega Final do Capstone & Open Source",
+  "competencies": ["colaboracao_aberta", "arquitetura_projetos"],
+  "mastery_points": 45,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai gerar um README acessível em Português Claro para o seu Projeto Integrador e estruturar sua primeira contribuição open source na comunidade ABCode.",
+  "spaced_warmup": [
+    {
+      "id": "w-m7-3",
+      "prompt": "Revisão da U7.2: qual cuidado evita ZeroDivisionError ao calcular a média de uma lista recebida?",
+      "options": [
+        { "id": "a", "label": "Verificar se a lista está vazia antes de dividir por len(lista)", "correct": true },
+        { "id": "b", "label": "Usar apenas números pares", "correct": false },
+        { "id": "c", "label": "Nunca usar divisão em Python", "correct": false }
+      ],
+      "feedback": "Checar `if not lista:` protege o cálculo contra lista vazia."
+    }
+  ],
+  "context_pbl": "Um projeto incrível sem documentação fica invisível! No Checkpoint 3, você vai gerar um README claro, acessível e pronto para publicar no GitHub e dar o primeiro passo como pessoa contribuidora em software livre.",
+  "narrative_bito": "Você chegou ao último checkpoint da Cidade Aberta! Agora o palco é seu: documente, compartilhe e ajude quem está chegando agora.",
+  "explanation": "Na **Participação Periférica Legítima** (Lave & Wenger), contribuir com código aberto começa com passos concretos e acolhedores:\n\n- Escrever um **README acessível** (título, objetivo em Português Claro, como rodar e como testar).\n- Abrir uma **Issue** clara ou um **Pull Request** melhorando uma tradução de erro, um caso de teste ou um sinal-termo em Libras no repositório do ABCode.",
+  "notional_machine": "Vitrine Aberta: código testado + documentação clara + licença aberta transformam estudo individual em impacto coletivo.",
+  "micro_video": {
+    "title": "Checkpoint 3: README acessível e sua 1ª PR no ABCode (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Estrutura de um README acessível em Português Claro." },
+      { "time": "02:00", "text": "Como abrir sua primeira contribuição no repositório do ABCode." }
+    ]
+  },
+  "glossary_terms": ["def", "depuracao", "assert"],
+  "worked_example": {
+    "title": "Gerador de README acessível em Markdown",
+    "code": "# Submeta 1: Receber metadados do projeto\ndef gerar_readme(nome, resumo, comando_teste):\n    # Submeta 2: Montar seções com cabeçalhos semânticos\n    return (\n        f\"# {nome}\\n\\n\"\n        f\"{resumo}\\n\\n\"\n        f\"## Como testar\\n`{comando_teste}`\"\n    )\n\nprint(gerar_readme(\"Guia Libras\", \"Busca termos de Python.\", \"pytest\"))",
+    "trace_table": {
+      "caption": "Rastreamento da geração de README em Markdown",
+      "rows": [
+        { "step": 1, "line": 4, "action": "Monta cabeçalho # e ##", "result": "Markdown semântico", "state": "Texto com 2 níveis de título", "next": "Linha 10" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Por que usar cabeçalhos Markdown `#` e `##` (em vez de apenas texto em negrito) melhora a acessibilidade do README?",
+      "options": [
+        { "id": "a", "label": "Porque leitores de tela navegam rapidamente entre seções usando a hierarquia de cabeçalhos (h1, h2)", "correct": true },
+        { "id": "b", "label": "Porque negrito não funciona no GitHub", "correct": false },
+        { "id": "c", "label": "Porque `#` executa código Python", "correct": false }
+      ],
+      "explanation": "Cabeçalhos semânticos criam um sumário navegável instantâneo para tecnologias assistivas."
+    },
+    "run": {
+      "starter_code": "def gerar_readme(nome, resumo, comando_teste):\n    return f\"# {nome}\\n\\n{resumo}\\n\\n## Como testar\\n`{comando_teste}`\"\n\nprint(gerar_readme(\"Organizador ABCode\", \"Acompanha metas semanais.\", \"python testes.py\"))\n",
+      "note": "Execute e veja seu README estruturado na saída!"
+    },
+    "investigate": {
+      "prompt": "Qual detalhe torna uma Pull Request (PR) muito mais fácil de ser revisada e aceita pela comunidade?",
+      "options": [
+        { "id": "a", "label": "Descrição clara do que mudou, por que mudou e testes passando", "correct": true },
+        { "id": "b", "label": "Enviar 50 arquivos sem explicação", "correct": false },
+        { "id": "c", "label": "Apagar testes antigos", "correct": false }
+      ],
+      "explanation": "PRs pequenas, bem descritas e testadas são o padrão ouro do open source."
+    },
+    "modify": {
+      "prompt": "Altere `montar_pr(titulo, tipo)` para retornar `\"[<tipo>] <titulo>\"` (ex.: `\"[acessibilidade] Melhorar foco\"`).",
+      "starter_code": "def montar_pr(titulo, tipo):\n    return titulo\n",
+      "solution_code": "def montar_pr(titulo, tipo):\n    return f\"[{tipo.strip().lower()}] {titulo.strip()}\"\n",
+      "tests": [
+        { "label": "PR de acessibilidade", "call": "montar_pr('Melhorar foco', 'Acessibilidade')", "expected": "[acessibilidade] Melhorar foco" },
+        { "label": "PR de tradução", "call": "montar_pr('  Corrigir erro TypeError ', 'traducao')", "expected": "[traducao] Corrigir erro TypeError" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos para validar se um README possui as 3 seções essenciais (`# `, `## Como usar` e `## Acessibilidade`).",
+    "blocks": [
+      { "id": "b1", "code": "def readme_completo(texto):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "tem_titulo = \"# \" in texto", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "tem_uso = \"## Como usar\" in texto", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "tem_a11y = \"## Acessibilidade\" in texto", "indent": 4, "correct_order": 3 },
+      { "id": "b5", "code": "return tem_titulo and tem_uso and tem_a11y", "indent": 4, "correct_order": 4 },
+      { "id": "d1", "code": "return tem_titulo or tem_uso or tem_a11y", "indent": 4, "distractor": true, "feedback": "Usar `or` aprovaria um README com apenas 1 das 3 seções! Para exigir todas, use `and`." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Checkpoint 3 (Entrega Final) — Escolha sua ferramenta de publicação aberta:",
+    "options": [
+      {
+        "id": "gerador_readme_final",
+        "title": "Opção A — Gerador de README do Projeto Integrador",
+        "description": "Implemente `gerar_readme_completo(projeto, autor, licenca)` retornando 3 linhas separadas por `\\n`: `\"# <projeto>\"`, `\"Autoria: <autor>\"` e `\"Licença: <licenca>\"`.",
+        "starter_code": "def gerar_readme_completo(projeto, autor, licenca):\n    pass\n",
+        "solution_code": "def gerar_readme_completo(projeto, autor, licenca):\n    return f\"# {projeto.strip()}\\nAutoria: {autor.strip()}\\nLicença: {licenca.strip()}\"\n",
+        "tests": [
+          { "label": "Licença MIT", "call": "gerar_readme_completo('Organizador', 'Ana', 'MIT')", "expected": "# Organizador\nAutoria: Ana\nLicença: MIT", "visible": true },
+          { "label": "Com espaços extras", "call": "gerar_readme_completo('  Glossário ', ' Léo ', ' CC-BY ')", "expected": "# Glossário\nAutoria: Léo\nLicença: CC-BY", "visible": true },
+          { "label": "GPL", "call": "gerar_readme_completo('Simulador', 'Bia', 'GPL-3.0')", "expected": "# Simulador\nAutoria: Bia\nLicença: GPL-3.0", "visible": true },
+          { "label": "Apache", "call": "gerar_readme_completo('Dados', 'Sara', 'Apache-2.0')", "expected": "# Dados\nAutoria: Sara\nLicença: Apache-2.0", "visible": true },
+          { "label": "Teste adicional", "call": "gerar_readme_completo('ABCode', 'Comunidade', 'MIT')", "expected": "# ABCode\nAutoria: Comunidade\nLicença: MIT", "visible": false }
+        ]
+      },
+      {
+        "id": "checklist_oss",
+        "title": "Opção B — Validador de Contribuição Aberta",
+        "description": "Implemente `contribuicao_pronta(tem_descricao, testes_ok, acessivel)` retornando `\"Pronta para PR\"` se os 3 forem True, ou `\"Revisar pendências\"` caso contrário.",
+        "starter_code": "def contribuicao_pronta(tem_descricao, testes_ok, acessivel):\n    pass\n",
+        "solution_code": "def contribuicao_pronta(tem_descricao, testes_ok, acessivel):\n    if tem_descricao and testes_ok and acessivel:\n        return \"Pronta para PR\"\n    return \"Revisar pendências\"\n",
+        "tests": [
+          { "label": "Tudo ok", "call": "contribuicao_pronta(True, True, True)", "expected": "Pronta para PR", "visible": true },
+          { "label": "Falta acessibilidade", "call": "contribuicao_pronta(True, True, False)", "expected": "Revisar pendências", "visible": true },
+          { "label": "Faltam testes", "call": "contribuicao_pronta(True, False, True)", "expected": "Revisar pendências", "visible": true },
+          { "label": "Falta descrição", "call": "contribuicao_pronta(False, True, True)", "expected": "Revisar pendências", "visible": true },
+          { "label": "Teste adicional", "call": "contribuicao_pronta(False, False, False)", "expected": "Revisar pendências", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Na Opção A, use `\\n` para separar as três linhas e `.strip()` para limpar espaços extras.",
+      "Na Opção B, combine os três booleanos com `and`.",
+      "Depois de concluir, finalize também o Quiz Final da Semana 8 no Mapa da Trilha!"
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Template limpo de README aberto",
+      "code": "def gerar_readme_completo(projeto, autor, licenca):\n    return f\"# {projeto.strip()}\\nAutoria: {autor.strip()}\\nLicença: {licenca.strip()}\""
+    }
+  ]
+}

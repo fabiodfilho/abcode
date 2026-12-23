@@ -1,0 +1,146 @@
+{
+  "id": "py-m2-u21",
+  "unit_code": "U2.1",
+  "module_id": "m2",
+  "module_title": "Módulo 2 — Decisões e Lógica Booleana",
+  "module_order": 2,
+  "order": 7,
+  "slug": "u2-1-comparacoes-booleanos",
+  "title": "Comparações e valores booleanos (= vs ==)",
+  "estimated_minutes": 30,
+  "active_ratio_note": "70% revisão espaçada + PRIMM + Parsons + Make",
+  "competencies": ["logica_fluxo", "leitura_rastreamento"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai diferenciar atribuição (=) de comparação (==) e criar expressões booleanas com <, <=, >, >= e !=.",
+  "spaced_warmup": [
+    {
+      "id": "w-m2-1",
+      "prompt": "Revisão do M1: qual é o resultado de int(\"15\") + 5?",
+      "options": [
+        { "id": "a", "label": "20", "correct": true },
+        { "id": "b", "label": "\"155\"", "correct": false },
+        { "id": "c", "label": "ValueError", "correct": false }
+      ],
+      "feedback": "int(\"15\") converte o texto para o número inteiro 15, permitindo a soma 15 + 5 = 20."
+    }
+  ],
+  "context_pbl": "Um sistema de acessibilidade precisa verificar automaticamente se o tamanho da fonte atingiu o limite máximo de 160% ou se uma nota é suficiente para aprovação.",
+  "narrative_bito": "Dica de ouro do Bito: um igual (=) guarda valor; dois iguais (==) fazem uma pergunta cuja resposta é True ou False.",
+  "explanation": "Expressões de comparação respondem sempre com um **booleano** (`True` ou `False`, com inicial maiúscula):\n\n- `==`: igual a\n- `!=`: diferente de\n- `<` e `<=`: menor que / menor ou igual a\n- `>` e `>=`: maior que / maior ou igual a\n\nNunca confunda `nota = 7` (atribui 7 à variável) com `nota == 7` (pergunta se `nota` vale 7).",
+  "notional_machine": "Juiz de Sim ou Não: toda comparação avalia os dois lados e levanta uma placa dizendo `True` ou `False`.",
+  "micro_video": {
+    "title": "Diferença entre = e == em 3 minutos",
+    "url": "",
+    "duration_seconds": 195,
+    "status": "Microvídeo em produção — pratique no editor abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Atribuição versus igualdade." },
+      { "time": "01:30", "text": "Testando valores de fronteira com >= e <=." }
+    ]
+  },
+  "glossary_terms": ["booleano", "atribuicao", "igualdade"],
+  "worked_example": {
+    "title": "Verificando limite de contraste WCAG AA",
+    "code": "# Submeta 1: Definir razão de contraste medida\ncontraste = 4.5\n\n# Submeta 2: Testar se atinge o mínimo AA (4.5)\naprovado_aa = contraste >= 4.5\n\n# Submeta 3: Exibir o booleano resultante\nprint(aprovado_aa)",
+    "trace_table": {
+      "caption": "Rastreamento de comparação booleana no valor de fronteira 4.5",
+      "rows": [
+        { "step": 1, "line": 2, "action": "contraste = 4.5", "result": "Guarda float 4.5", "state": "contraste = 4.5", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "4.5 >= 4.5", "result": "True (fronteira incluída)", "state": "aprovado_aa = True", "next": "Linha 8" },
+        { "step": 3, "line": 8, "action": "print(aprovado_aa)", "result": "Exibe True", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual é o resultado de:\nnota = 7.0\nprint(nota > 7.0)\nprint(nota >= 7.0)",
+      "options": [
+        { "id": "a", "label": "False na primeira linha e True na segunda", "correct": true },
+        { "id": "b", "label": "True nas duas linhas", "correct": false },
+        { "id": "c", "label": "False nas duas linhas", "correct": false }
+      ],
+      "explanation": "7.0 não é estritamente maior que 7.0 (False), mas é maior ou igual a 7.0 (True)."
+    },
+    "run": {
+      "starter_code": "nota = 7.0\nprint(nota > 7.0)\nprint(nota >= 7.0)\nprint(nota == 7)\n",
+      "note": "Execute e observe como valores de fronteira se comportam com > e >=."
+    },
+    "investigate": {
+      "prompt": "Por que `5 == \"5\"` retorna False em Python?",
+      "options": [
+        { "id": "a", "label": "Porque 5 é inteiro (int) e \"5\" é texto (str); tipos diferentes não são iguais", "correct": true },
+        { "id": "b", "label": "Porque == não funciona com strings", "correct": false },
+        { "id": "c", "label": "Porque falta um espaço", "correct": false }
+      ],
+      "explanation": "Python não converte texto em número automaticamente em comparações: int 5 e str \"5\" são valores distintos."
+    },
+    "modify": {
+      "prompt": "Implemente eh_par(numero) retornando True se o resto da divisão por 2 for igual a 0, e False caso contrário.",
+      "starter_code": "def eh_par(numero):\n    return False\n",
+      "solution_code": "def eh_par(numero):\n    return numero % 2 == 0\n",
+      "tests": [
+        { "label": "Número par", "call": "eh_par(8)", "expected": true },
+        { "label": "Número ímpar", "call": "eh_par(7)", "expected": false },
+        { "label": "Zero (fronteira par)", "call": "eh_par(0)", "expected": true }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Organize os blocos para verificar se a idade é maior ou igual a 18 e exibir o booleano.",
+    "blocks": [
+      { "id": "b1", "code": "idade = 18", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "eh_maior = idade >= 18", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "print(eh_maior)", "indent": 0, "correct_order": 2 },
+      { "id": "d1", "code": "eh_maior = idade => 18", "indent": 0, "distractor": true, "feedback": "Em Python o operador 'maior ou igual' é >= (o sinal de igual sempre vem por último), nunca =>." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um dos cenários para retornar um valor booleano direto:",
+    "options": [
+      {
+        "id": "contraste_aa",
+        "title": "Opção A — Validador de Contraste AA",
+        "description": "Implemente atende_wcag_aa(razao) retornando True quando razao >= 4.5.",
+        "starter_code": "def atende_wcag_aa(razao):\n    pass\n",
+        "solution_code": "def atende_wcag_aa(razao):\n    return razao >= 4.5\n",
+        "tests": [
+          { "label": "Abaixo do mínimo", "call": "atende_wcag_aa(3.2)", "expected": false, "visible": true },
+          { "label": "Na fronteira exata (4.5)", "call": "atende_wcag_aa(4.5)", "expected": true, "visible": true },
+          { "label": "Contraste AAA (7.1)", "call": "atende_wcag_aa(7.1)", "expected": true, "visible": true },
+          { "label": "Logo abaixo da fronteira (4.49)", "call": "atende_wcag_aa(4.49)", "expected": false, "visible": true },
+          { "label": "Teste adicional", "call": "atende_wcag_aa(21.0)", "expected": true, "visible": false }
+        ]
+      },
+      {
+        "id": "estoque_minimo",
+        "title": "Opção B — Alerta de Reposição",
+        "description": "Implemente precisa_repor(quantidade, minimo) retornando True quando quantidade <= minimo.",
+        "starter_code": "def precisa_repor(quantidade, minimo):\n    pass\n",
+        "solution_code": "def precisa_repor(quantidade, minimo):\n    return quantidade <= minimo\n",
+        "tests": [
+          { "label": "Abaixo do mínimo", "call": "precisa_repor(3, 5)", "expected": true, "visible": true },
+          { "label": "Igual ao mínimo (fronteira)", "call": "precisa_repor(5, 5)", "expected": true, "visible": true },
+          { "label": "Acima do mínimo", "call": "precisa_repor(8, 5)", "expected": false, "visible": true },
+          { "label": "Estoque zerado", "call": "precisa_repor(0, 5)", "expected": true, "visible": true },
+          { "label": "Teste adicional", "call": "precisa_repor(6, 5)", "expected": false, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Você não precisa de if/else aqui: uma comparação como razao >= 4.5 já produz True ou False.",
+      "Verifique se o valor da fronteira deve ser incluído (>= ou <=).",
+      "Retorne diretamente: return razao >= 4.5 (ou return quantidade <= minimo)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Retorno booleano direto",
+      "code": "def atende_wcag_aa(razao):\n    return razao >= 4.5"
+    }
+  ]
+}

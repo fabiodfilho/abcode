@@ -37,13 +37,20 @@ const TABLES_SQL = `
     course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
     title TEXT NOT NULL,
     lesson_order INTEGER NOT NULL DEFAULT 1,
-    video_url TEXT NOT NULL,
+    video_url TEXT NOT NULL DEFAULT '',
     content TEXT NOT NULL,
     code_example TEXT DEFAULT '',
-    transcript TEXT NOT NULL,
+    transcript TEXT NOT NULL DEFAULT '',
     audio_url TEXT,
     is_published INTEGER NOT NULL DEFAULT 1,
     resources_json TEXT NOT NULL DEFAULT '[]',
+    lesson_type TEXT NOT NULL DEFAULT 'legacy',
+    module_slug TEXT NOT NULL DEFAULT '',
+    module_order INTEGER NOT NULL DEFAULT 0,
+    unit_code TEXT NOT NULL DEFAULT '',
+    estimated_minutes INTEGER NOT NULL DEFAULT 20,
+    allow_guest INTEGER NOT NULL DEFAULT 0,
+    payload_json TEXT NOT NULL DEFAULT '',
     created_at TEXT NOT NULL DEFAULT (datetime('now'))
   );
 
@@ -54,11 +61,131 @@ const TABLES_SQL = `
     completed_at TEXT NOT NULL DEFAULT (datetime('now')),
     UNIQUE (user_id, lesson_id)
   );
+
+  CREATE TABLE IF NOT EXISTS lesson_step_progress (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+    predict_done INTEGER NOT NULL DEFAULT 0,
+    predict_choice TEXT NOT NULL DEFAULT '',
+    run_done INTEGER NOT NULL DEFAULT 0,
+    investigate_done INTEGER NOT NULL DEFAULT 0,
+    modify_done INTEGER NOT NULL DEFAULT 0,
+    parsons_done INTEGER NOT NULL DEFAULT 0,
+    make_done INTEGER NOT NULL DEFAULT 0,
+    selected_make_option TEXT NOT NULL DEFAULT '',
+    best_code TEXT NOT NULL DEFAULT '',
+    attempts_count INTEGER NOT NULL DEFAULT 0,
+    hints_used INTEGER NOT NULL DEFAULT 0,
+    consecutive_error_type TEXT NOT NULL DEFAULT '',
+    consecutive_error_count INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    completed_at TEXT,
+    UNIQUE (user_id, lesson_id)
+  );
+
+  CREATE TABLE IF NOT EXISTS competency_scores (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    competency_key TEXT NOT NULL,
+    points INTEGER NOT NULL DEFAULT 0,
+    evidences_count INTEGER NOT NULL DEFAULT 0,
+    updated_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (user_id, competency_key)
+  );
+
+  CREATE TABLE IF NOT EXISTS learner_goals (
+    user_id INTEGER PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE,
+    weekly_sessions_target INTEGER NOT NULL DEFAULT 3,
+    last_session_at TEXT NOT NULL DEFAULT (datetime('now')),
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS module_validations (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_slug TEXT NOT NULL,
+    module_slug TEXT NOT NULL,
+    validation_type TEXT NOT NULL DEFAULT 'fast_track' CHECK (validation_type IN ('fast_track', 'microproject')),
+    code_snapshot TEXT NOT NULL DEFAULT '',
+    completed_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (user_id, course_slug, module_slug, validation_type)
+  );
+
+  CREATE TABLE IF NOT EXISTS glossary_terms (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    slug TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    term TEXT NOT NULL,
+    python_keyword TEXT NOT NULL DEFAULT '',
+    definition_plain TEXT NOT NULL,
+    example_code TEXT NOT NULL DEFAULT '',
+    libras_video_url TEXT NOT NULL DEFAULT '',
+    libras_status TEXT NOT NULL DEFAULT 'Sinal em gravação pela comunidade',
+    updated_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS unit_pulse_feedback (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    lesson_id INTEGER NOT NULL REFERENCES lessons(id) ON DELETE CASCADE,
+    clarity_rating INTEGER NOT NULL CHECK (clarity_rating BETWEEN 1 AND 5),
+    challenge_level TEXT NOT NULL CHECK (challenge_level IN ('muito_facil', 'na_medida', 'pesado_demais')),
+    blocker_note TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS accessibility_reports (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER REFERENCES users(id) ON DELETE SET NULL,
+    page_path TEXT NOT NULL DEFAULT '',
+    unit_code TEXT NOT NULL DEFAULT '',
+    description TEXT NOT NULL,
+    libras_video_url TEXT NOT NULL DEFAULT '',
+    status TEXT NOT NULL DEFAULT 'aberto' CHECK (status IN ('aberto', 'em_analise', 'resolvido')),
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS pedagogical_events (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    event_type TEXT NOT NULL CHECK (event_type IN ('d0_guest_run', 'repeated_error')),
+    unit_code TEXT NOT NULL DEFAULT '',
+    detail TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+
+  CREATE TABLE IF NOT EXISTS week_story_reads (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_slug TEXT NOT NULL DEFAULT 'python',
+    week_number INTEGER NOT NULL,
+    read_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (user_id, course_slug, week_number)
+  );
+
+  CREATE TABLE IF NOT EXISTS week_quiz_attempts (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    course_slug TEXT NOT NULL DEFAULT 'python',
+    week_number INTEGER NOT NULL,
+    score INTEGER NOT NULL DEFAULT 0,
+    total_questions INTEGER NOT NULL DEFAULT 5,
+    percent INTEGER NOT NULL DEFAULT 0,
+    passed INTEGER NOT NULL DEFAULT 0,
+    stars INTEGER NOT NULL DEFAULT 0,
+    completed_at TEXT NOT NULL DEFAULT (datetime('now')),
+    UNIQUE (user_id, course_slug, week_number)
+  );
 `;
 
 const INDEXES_SQL = `
   CREATE INDEX IF NOT EXISTS idx_lessons_course_order ON lessons(course_id, lesson_order);
+  CREATE INDEX IF NOT EXISTS idx_lessons_unit_code ON lessons(course_id, unit_code);
   CREATE INDEX IF NOT EXISTS idx_progress_user ON user_progress(user_id);
+  CREATE INDEX IF NOT EXISTS idx_step_progress_user ON lesson_step_progress(user_id);
+  CREATE INDEX IF NOT EXISTS idx_competency_user ON competency_scores(user_id);
+  CREATE INDEX IF NOT EXISTS idx_pulse_lesson ON unit_pulse_feedback(lesson_id);
+  CREATE INDEX IF NOT EXISTS idx_a11y_reports_status ON accessibility_reports(status);
+  CREATE INDEX IF NOT EXISTS idx_pedagogical_events_type ON pedagogical_events(event_type);
   CREATE INDEX IF NOT EXISTS idx_courses_instructor ON courses(instructor_id);
   CREATE INDEX IF NOT EXISTS idx_courses_published ON courses(is_published);
 `;
@@ -158,7 +285,7 @@ function migrateCoursesTable(db) {
 }
 
 function migrateLessonsTable(db) {
-  const lessonCols = getColumnNames(db, 'lessons');
+  let lessonCols = getColumnNames(db, 'lessons');
   const needsRebuild =
     !lessonCols.has('lesson_order') ||
     !lessonCols.has('content') ||
@@ -195,13 +322,20 @@ function migrateLessonsTable(db) {
           course_id INTEGER NOT NULL REFERENCES courses(id) ON DELETE CASCADE,
           title TEXT NOT NULL,
           lesson_order INTEGER NOT NULL DEFAULT 1,
-          video_url TEXT NOT NULL,
+          video_url TEXT NOT NULL DEFAULT '',
           content TEXT NOT NULL,
           code_example TEXT DEFAULT '',
-          transcript TEXT NOT NULL,
+          transcript TEXT NOT NULL DEFAULT '',
           audio_url TEXT,
           is_published INTEGER NOT NULL DEFAULT 1,
           resources_json TEXT NOT NULL DEFAULT '[]',
+          lesson_type TEXT NOT NULL DEFAULT 'legacy',
+          module_slug TEXT NOT NULL DEFAULT '',
+          module_order INTEGER NOT NULL DEFAULT 0,
+          unit_code TEXT NOT NULL DEFAULT '',
+          estimated_minutes INTEGER NOT NULL DEFAULT 20,
+          allow_guest INTEGER NOT NULL DEFAULT 0,
+          payload_json TEXT NOT NULL DEFAULT '',
           created_at TEXT NOT NULL DEFAULT (datetime('now'))
         );
         INSERT INTO lessons_new (id, course_id, title, lesson_order, video_url, content, code_example, transcript, audio_url, is_published, resources_json, created_at)
@@ -225,10 +359,41 @@ function migrateLessonsTable(db) {
     }
   }
 
+  // Migração segura via PRAGMA table_info para colunas da trilha interativa PRIMM
+  lessonCols = getColumnNames(db, 'lessons');
+  if (!lessonCols.has('lesson_type')) {
+    db.exec("ALTER TABLE lessons ADD COLUMN lesson_type TEXT NOT NULL DEFAULT 'legacy'");
+  }
+  if (!lessonCols.has('module_slug')) {
+    db.exec("ALTER TABLE lessons ADD COLUMN module_slug TEXT NOT NULL DEFAULT ''");
+  }
+  if (!lessonCols.has('module_order')) {
+    db.exec('ALTER TABLE lessons ADD COLUMN module_order INTEGER NOT NULL DEFAULT 0');
+  }
+  if (!lessonCols.has('unit_code')) {
+    db.exec("ALTER TABLE lessons ADD COLUMN unit_code TEXT NOT NULL DEFAULT ''");
+  }
+  if (!lessonCols.has('estimated_minutes')) {
+    db.exec('ALTER TABLE lessons ADD COLUMN estimated_minutes INTEGER NOT NULL DEFAULT 20');
+  }
+  if (!lessonCols.has('allow_guest')) {
+    db.exec('ALTER TABLE lessons ADD COLUMN allow_guest INTEGER NOT NULL DEFAULT 0');
+  }
+  if (!lessonCols.has('payload_json')) {
+    db.exec("ALTER TABLE lessons ADD COLUMN payload_json TEXT NOT NULL DEFAULT ''");
+  }
+
   db.exec(`
     UPDATE lessons SET is_published = 1 WHERE is_published IS NULL;
     UPDATE lessons SET resources_json = '[]' WHERE resources_json IS NULL OR TRIM(resources_json) = '';
     UPDATE lessons SET lesson_order = 1 WHERE lesson_order IS NULL;
+    UPDATE lessons SET lesson_type = 'legacy' WHERE lesson_type IS NULL OR TRIM(lesson_type) = '';
+    UPDATE lessons SET module_slug = '' WHERE module_slug IS NULL;
+    UPDATE lessons SET module_order = 0 WHERE module_order IS NULL;
+    UPDATE lessons SET unit_code = '' WHERE unit_code IS NULL;
+    UPDATE lessons SET estimated_minutes = 20 WHERE estimated_minutes IS NULL;
+    UPDATE lessons SET allow_guest = 0 WHERE allow_guest IS NULL;
+    UPDATE lessons SET payload_json = '' WHERE payload_json IS NULL;
   `);
 }
 

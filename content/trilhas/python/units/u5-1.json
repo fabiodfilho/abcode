@@ -1,0 +1,146 @@
+{
+  "id": "py-m5-u51",
+  "unit_code": "U5.1",
+  "module_id": "m5",
+  "module_title": "Módulo 5 — Estruturas de Dados Compostas",
+  "module_order": 5,
+  "order": 19,
+  "slug": "u5-1-strings-fatiamento",
+  "title": "Strings: índices, fatias e métodos seguros",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática ativa — Semana 6 (Arquivo Vivo da Cidade)",
+  "competencies": ["estruturas_dados", "leitura_rastreamento"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai extrair trechos de textos com índices e fatiamento (slicing) e limpar entradas reais usando .strip(), .lower(), .split() e .join().",
+  "spaced_warmup": [
+    {
+      "id": "w-m5-1",
+      "prompt": "Revisão da Semana 5 (U4.1): qual a diferença entre print() e return dentro de uma função?",
+      "options": [
+        { "id": "a", "label": "print() mostra na tela; return entrega o resultado para quem chamou a função", "correct": true },
+        { "id": "b", "label": "Os dois fazem exatamente a mesma coisa", "correct": false },
+        { "id": "c", "label": "return só funciona com números inteiros", "correct": false }
+      ],
+      "feedback": "return entrega o valor calculado para ser reutilizado em variáveis e testes assert."
+    }
+  ],
+  "context_pbl": "O Arquivo Vivo da Cidade recebeu cadastros digitados com espaços sobrando e letras misturadas (`\"  ana silva  \"`). Precisamos padronizar os nomes e extrair siglas automaticamente.",
+  "narrative_bito": "Uma string é como uma fila de letras numeradas começando no zero! E lembre: strings são imutáveis — métodos como .strip() criam um texto novo sem destruir o original.",
+  "explanation": "Em Python, cada caractere de uma string tem uma posição (**índice**) começando em `0`. Índices negativos contam do fim (`-1` é a última letra).\n\nCom **fatiamento** (`texto[inicio:fim]`), pegamos um pedaço sem incluir o índice `fim`. Métodos como `.strip()`, `.title()`, `.lower()` e `.split()` limpam e separam textos reais com facilidade.",
+  "notional_machine": "Fila Numerada Imutável: cada letra ocupa um assento (0, 1, 2...). Métodos de string sempre devolvem uma nova fila limpa.",
+  "micro_video": {
+    "title": "Fatiamento de strings e limpeza de texto (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo acessível (<= 6 min) em produção — o texto interativo e o editor abaixo estão completos.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Indexação base zero e índice negativo -1." },
+      { "time": "01:45", "text": "Limpando espaços com .strip() e separando palavras com .split()." }
+    ]
+  },
+  "glossary_terms": ["string", "lista", "return"],
+  "worked_example": {
+    "title": "Padronizando cadastro de leitor (3 submetas)",
+    "code": "# Submeta 1: Receber texto bruto com espaços extras\nentrada = \"  maria clara  \"\n\n# Submeta 2: Limpar bordas e padronizar iniciais\nlimpo = entrada.strip().title()\n\n# Submeta 3: Extrair o primeiro nome\nprimeiro = limpo.split()[0]\nprint(f\"{limpo} -> primeiro nome: {primeiro}\")",
+    "trace_table": {
+      "caption": "Rastreamento da limpeza de string em 3 passos",
+      "rows": [
+        { "step": 1, "line": 2, "action": "entrada = \"  maria clara  \"", "result": "String bruta", "state": "entrada = \"  maria clara  \"", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "entrada.strip().title()", "result": "Remove espaços e capitaliza", "state": "limpo = \"Maria Clara\"", "next": "Linha 8" },
+        { "step": 3, "line": 8, "action": "limpo.split()[0]", "result": "Primeiro item da lista", "state": "primeiro = \"Maria\"", "next": "Linha 9" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual é o resultado de `\"ABCode\"[0:2]` e `\"ABCode\"[-1]`?",
+      "options": [
+        { "id": "a", "label": "\"AB\" e \"e\"", "correct": true },
+        { "id": "b", "label": "\"ABC\" e \"d\"", "correct": false },
+        { "id": "c", "label": "\"BC\" e \"A\"", "correct": false }
+      ],
+      "explanation": "O fatiamento [0:2] pega os índices 0 e 1 (\"AB\"), parando antes do 2. O índice -1 sempre retorna o último caractere (\"e\")."
+    },
+    "run": {
+      "starter_code": "marca = \"ABCode\"\nprint(\"Fatia 0:2 ->\", marca[0:2])\nprint(\"Última letra ->\", marca[-1])\nprint(\"Limpo ->\", \"  python  \".strip().upper())\n",
+      "note": "Execute com Ctrl+Enter e observe os índices."
+    },
+    "investigate": {
+      "prompt": "Por que `nome = \"  ana  \"; nome.strip(); print(nome)` ainda imprime com espaços?",
+      "options": [
+        { "id": "a", "label": "Porque strings são imutáveis: .strip() devolve uma nova string que precisa ser guardada em uma variável", "correct": true },
+        { "id": "b", "label": "Porque .strip() só funciona em números", "correct": false },
+        { "id": "c", "label": "Porque print() adiciona espaços extras sozinho", "correct": false }
+      ],
+      "explanation": "Sempre reatribua o resultado: `nome = nome.strip()`."
+    },
+    "modify": {
+      "prompt": "Implemente `limpar_sigla(texto)` que remove espaços das bordas e devolve as 3 primeiras letras em MAIÚSCULAS.",
+      "starter_code": "def limpar_sigla(texto):\n    return texto\n",
+      "solution_code": "def limpar_sigla(texto):\n    return texto.strip()[:3].upper()\n",
+      "tests": [
+        { "label": "Com espaços extras", "call": "limpar_sigla('  python  ')", "expected": "PYT" },
+        { "label": "Texto normal", "call": "limpar_sigla('recife')", "expected": "REC" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os passos para limpar um e-mail e extrair o domínio após o '@'.",
+    "blocks": [
+      { "id": "b1", "code": "def extrair_dominio(email):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "limpo = email.strip().lower()", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "partes = limpo.split(\"@\")", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "return partes[1]", "indent": 4, "correct_order": 3 },
+      { "id": "d1", "code": "return partes[0]", "indent": 4, "distractor": true, "feedback": "partes[0] é o nome antes do '@'. O domínio fica na posição 1 (partes[1])." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um dos 2 cenários reais do Arquivo Vivo para implementar:",
+    "options": [
+      {
+        "id": "slug_titulo",
+        "title": "Opção A — Gerador de Slug Acessível",
+        "description": "Implemente `gerar_slug(titulo)` que remove espaços das bordas, converte para minúsculas e troca espaços internos por hífen `-`.",
+        "starter_code": "def gerar_slug(titulo):\n    pass\n",
+        "solution_code": "def gerar_slug(titulo):\n    return \"-\".join(titulo.strip().lower().split())\n",
+        "tests": [
+          { "label": "Título simples", "call": "gerar_slug('Curso Python')", "expected": "curso-python", "visible": true },
+          { "label": "Com espaços nas bordas", "call": "gerar_slug('  Cidade Aberta  ')", "expected": "cidade-aberta", "visible": true },
+          { "label": "Espaços duplos", "call": "gerar_slug('Ola   Mundo')", "expected": "ola-mundo", "visible": true },
+          { "label": "Palavra única", "call": "gerar_slug('LIBRAS')", "expected": "libras", "visible": true },
+          { "label": "Teste adicional", "call": "gerar_slug('  Web   Acessivel ')", "expected": "web-acessivel", "visible": false }
+        ]
+      },
+      {
+        "id": "iniciais_nome",
+        "title": "Opção B — Extrator de Iniciais",
+        "description": "Implemente `gerar_iniciais(nome_completo)` retornando as letras iniciais em maiúsculas separadas por ponto (ex.: 'Ana Clara Silva' -> 'A.C.S').",
+        "starter_code": "def gerar_iniciais(nome_completo):\n    pass\n",
+        "solution_code": "def gerar_iniciais(nome_completo):\n    return \".\".join(p[0].upper() for p in nome_completo.strip().split())\n",
+        "tests": [
+          { "label": "Nome com 3 palavras", "call": "gerar_iniciais('Ana Clara Silva')", "expected": "A.C.S", "visible": true },
+          { "label": "Minúsculas com espaços", "call": "gerar_iniciais('  joao pedro  ')", "expected": "J.P", "visible": true },
+          { "label": "Uma palavra", "call": "gerar_iniciais('Bito')", "expected": "B", "visible": true },
+          { "label": "Duas palavras", "call": "gerar_iniciais('Maria Souza')", "expected": "M.S", "visible": true },
+          { "label": "Teste adicional", "call": "gerar_iniciais('  lucas   lima ')", "expected": "L.L", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Use .strip() para remover espaços nas extremidades e .split() para separar palavras ignorando espaços duplicados.",
+      "Para unir uma lista de palavras com hífen ou ponto, use `\"-\".join(lista)` ou `\".\".join(lista)`.",
+      "Na Opção A: `return \"-\".join(titulo.strip().lower().split())`."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Usando split() + join()",
+      "code": "def gerar_slug(titulo):\n    palavras = titulo.strip().lower().split()\n    return \"-\".join(palavras)"
+    }
+  ]
+}

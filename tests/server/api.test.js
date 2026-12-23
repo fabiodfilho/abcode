@@ -58,9 +58,16 @@ describe('ABCode Full-Stack API', () => {
       expect(c.lessons_count).toBeGreaterThanOrEqual(2);
     }
 
-    // Visitante não logado é bloqueado (401) ao tentar acessar aulas diretamente
-    expect((await req('/api/courses/python')).status).toBe(401);
+    // Visitante não logado é bloqueado (401) em cursos sem unidades guest (ex.: java) e em /api/lessons
+    expect((await req('/api/courses/java')).status).toBe(401);
     expect((await req('/api/lessons')).status).toBe(401);
+
+    // Visitante pode experimentar M0 e U1.1 da trilha Python sem login (guest_mode)
+    const guestPy = await req('/api/courses/python');
+    expect(guestPy.status).toBe(200);
+    expect(guestPy.data.guest_mode).toBe(true);
+    expect(guestPy.data.lessons.some((l) => l.unit_code === 'U1.1' && !l.locked_for_guest)).toBe(true);
+    expect(guestPy.data.lessons.some((l) => l.unit_code === 'U1.2' && l.locked_for_guest)).toBe(true);
 
     const login = await req('/api/auth/login', {
       method: 'POST',
@@ -69,7 +76,7 @@ describe('ABCode Full-Stack API', () => {
     const py = await req('/api/courses/python', { token: login.data.token });
     expect(py.status).toBe(200);
     expect(py.data.course.slug).toBe('python');
-    expect(py.data.lessons.length).toBeGreaterThanOrEqual(2);
+    expect(py.data.lessons.length).toBeGreaterThanOrEqual(18);
     expect(py.data.lessons[0].transcript.length).toBeGreaterThan(20);
   });
 
@@ -88,8 +95,9 @@ describe('ABCode Full-Stack API', () => {
     expect(me.status).toBe(200);
     expect(me.data.user.email).toBe('maria@abcode.com.br');
 
-    const py = await req('/api/courses/python', { token });
-    const firstLessonId = py.data.lessons[0].id;
+    // Cursos legados (ex.: java) mantêm conclusão direta (+50 XP) sem quebrar retrocompatibilidade
+    const javaCourse = await req('/api/courses/java', { token });
+    const firstLessonId = javaCourse.data.lessons[0].id;
 
     const firstComplete = await req(`/api/progress/${firstLessonId}`, { method: 'POST', token });
     expect(firstComplete.status).toBe(200);

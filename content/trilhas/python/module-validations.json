@@ -1,0 +1,59 @@
+[
+  {
+    "module_slug": "m1",
+    "title": "Validação rápida — Módulo 1 (Memória, Dados e Expressões)",
+    "competency": "leitura_rastreamento",
+    "mastery_points": 40,
+    "prompt": "Já domina variáveis, conversões de tipo e operações aritméticas? Implemente a função resumo_conta(consumo_kwh, tarifa) que recebe dois valores (podem vir como texto ou número) e retorna o texto formatado \"Total: R$ XX.XX\" com duas casas decimais.",
+    "starter_code": "def resumo_conta(consumo_kwh, tarifa):\n    # Converta os valores para float e retorne \"Total: R$ XX.XX\"\n    pass\n",
+    "solution_code": "def resumo_conta(consumo_kwh, tarifa):\n    total = float(consumo_kwh) * float(tarifa)\n    return f\"Total: R$ {total:.2f}\"\n",
+    "tests": [
+      { "label": "Valores numéricos inteiros", "call": "resumo_conta(100, 0.85)", "expected": "Total: R$ 85.00" },
+      { "label": "Valores vindos como texto", "call": "resumo_conta('50', '0.92')", "expected": "Total: R$ 46.00" },
+      { "label": "Consumo zero (fronteira)", "call": "resumo_conta(0, 0.90)", "expected": "Total: R$ 0.00" }
+    ]
+  },
+  {
+    "module_slug": "m2",
+    "title": "Validação rápida — Módulo 2 (Decisões e Lógica Booleana)",
+    "competency": "logica_fluxo",
+    "mastery_points": 45,
+    "prompt": "Já domina if/elif/else e operadores lógicos? Implemente classificar_tarifa(idade, estudante) retornando \"Gratuito\" se idade <= 12 ou idade >= 60, \"Meia\" se idade <= 17 ou estudante for True, e \"Inteira\" nos demais casos.",
+    "starter_code": "def classificar_tarifa(idade, estudante):\n    pass\n",
+    "solution_code": "def classificar_tarifa(idade, estudante):\n    if idade <= 12 or idade >= 60:\n        return \"Gratuito\"\n    elif idade <= 17 or estudante:\n        return \"Meia\"\n    else:\n        return \"Inteira\"\n",
+    "tests": [
+      { "label": "Criança na fronteira (12 anos)", "call": "classificar_tarifa(12, False)", "expected": "Gratuito" },
+      { "label": "Pessoa idosa (60 anos)", "call": "classificar_tarifa(60, False)", "expected": "Gratuito" },
+      { "label": "Adulto estudante", "call": "classificar_tarifa(25, True)", "expected": "Meia" },
+      { "label": "Adulto não estudante", "call": "classificar_tarifa(30, False)", "expected": "Inteira" }
+    ]
+  },
+  {
+    "module_slug": "m3",
+    "title": "Validação rápida — Módulo 3 (Repetição Controlada)",
+    "competency": "logica_fluxo",
+    "mastery_points": 45,
+    "prompt": "Já domina laços for, while e acumuladores? Implemente somar_pares(limite) que soma todos os números pares de 1 até limite (inclusive) usando um laço.",
+    "starter_code": "def somar_pares(limite):\n    pass\n",
+    "solution_code": "def somar_pares(limite):\n    total = 0\n    for n in range(1, limite + 1):\n        if n % 2 == 0:\n            total += n\n    return total\n",
+    "tests": [
+      { "label": "Até 6 (2 + 4 + 6)", "call": "somar_pares(6)", "expected": 12 },
+      { "label": "Até 1 (nenhum par)", "call": "somar_pares(1)", "expected": 0 },
+      { "label": "Até 10", "call": "somar_pares(10)", "expected": 30 }
+    ]
+  },
+  {
+    "module_slug": "m4",
+    "title": "Validação rápida — Módulo 4 (Funções e Depuração)",
+    "competency": "depuracao_testes",
+    "mastery_points": 50,
+    "prompt": "Já domina funções puras, escopo e assert? Implemente calcular_media_segura(valores) que retorna 0.0 para lista vazia e a média arredondada em 2 casas decimais caso contrário.",
+    "starter_code": "def calcular_media_segura(valores):\n    pass\n",
+    "solution_code": "def calcular_media_segura(valores):\n    if len(valores) == 0:\n        return 0.0\n    return round(sum(valores) / len(valores), 2)\n",
+    "tests": [
+      { "label": "Lista vazia (fronteira)", "call": "calcular_media_segura([])", "expected": 0.0 },
+      { "label": "Média exata", "call": "calcular_media_segura([8, 9, 10])", "expected": 9.0 },
+      { "label": "Média com arredondamento", "call": "calcular_media_segura([7, 8, 8])", "expected": 7.67 }
+    ]
+  }
+]

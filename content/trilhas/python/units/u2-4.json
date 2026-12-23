@@ -1,0 +1,147 @@
+{
+  "id": "py-m2-u24",
+  "unit_code": "U2.4",
+  "module_id": "m2",
+  "module_title": "Módulo 2 — Decisões e Lógica Booleana",
+  "module_order": 2,
+  "order": 10,
+  "slug": "u2-4-operadores-logicos",
+  "title": "Operadores and, or, not e Projeto M2: Assistente de Triagem",
+  "estimated_minutes": 40,
+  "active_ratio_note": "75% prática + Projeto M2",
+  "competencies": ["logica_fluxo", "arquitetura_projetos"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai combinar múltiplas condições com and, or e not e entregar o Projeto M2: Assistente Interativo de Triagem ou Recomendação.",
+  "spaced_warmup": [
+    {
+      "id": "w-m2-4",
+      "prompt": "Revisão de U2.3: em um bloco if/elif/else, quantos blocos podem executar em uma mesma rodada?",
+      "options": [
+        { "id": "a", "label": "No máximo um (o primeiro cuja condição for True, ou o else)", "correct": true },
+        { "id": "b", "label": "Todos os que forem verdadeiros", "correct": false },
+        { "id": "c", "label": "Sempre dois", "correct": false }
+      ],
+      "feedback": "Na cadeia if/elif/else, assim que o primeiro portão abre, os demais são pulados."
+    }
+  ],
+  "context_pbl": "Em uma clínica popular, o atendimento prioritário depende de combinar critérios: pessoa idosa OU gestante OU pessoa com deficiência tem prioridade imediata, enquanto casos com febre alta E falta de ar exigem triagem urgente.",
+  "narrative_bito": "Fechando o Módulo 2! Combine condições sem precisar criar uma escada gigante de ifs aninhados.",
+  "explanation": "Os operadores lógicos combinam valores booleanos:\n\n- **`and`** (E): só é `True` se **todas** as condições forem `True`.\n- **`or`** (OU): é `True` se **pelo menos uma** condição for `True`.\n- **`not`** (NÃO): inverte `True` para `False` e `False` para `True`.\n\n**Atenção ao erro comum:** escreva `dia == \"sab\" or dia == \"dom\"` (repetindo a variável `dia`), e nunca `dia == \"sab\" or \"dom\"`.",
+  "notional_machine": "Chaves em Série e Paralelo: `and` exige todas as chaves ligadas; `or` precisa de apenas uma chave ligada; `not` vira o interruptor ao contrário.",
+  "micro_video": {
+    "title": "Combinando condições com and, or e not",
+    "url": "",
+    "duration_seconds": 250,
+    "status": "Microvídeo em produção — teste as combinações no editor.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Tabela verdade intuitiva de and, or e not." },
+      { "time": "02:10", "text": "Por que repetir a variável ao usar or." }
+    ]
+  },
+  "glossary_terms": ["operadores-logicos", "booleano", "if", "elif"],
+  "worked_example": {
+    "title": "Triagem com prioridade legal",
+    "code": "# Submeta 1: Definir condições do visitante\nidade = 62\ngestante = False\n\n# Submeta 2: Combinar critérios com or\nif idade >= 60 or gestante:\n    fila = \"Prioritária\"\nelse:\n    fila = \"Comum\"\n\n# Submeta 3: Mostrar fila atribuída\nprint(fila)",
+    "trace_table": {
+      "caption": "Rastreamento de decisão com operador or",
+      "rows": [
+        { "step": 1, "line": 2, "action": "idade = 62; gestante = False", "result": "Estado inicial", "state": "idade=62, gestante=False", "next": "Linha 6" },
+        { "step": 2, "line": 6, "action": "62 >= 60 or False", "result": "True or False -> True", "state": "fila = \"Prioritária\"", "next": "Linha 12" },
+        { "step": 3, "line": 12, "action": "print(fila)", "result": "Exibe Prioritária", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual é o resultado de:\ntem_login = True\nsenha_ok = False\nprint(tem_login and senha_ok)\nprint(tem_login or senha_ok)\nprint(not senha_ok)",
+      "options": [
+        { "id": "a", "label": "False, True, True", "correct": true },
+        { "id": "b", "label": "True, True, False", "correct": false },
+        { "id": "c", "label": "False, False, True", "correct": false }
+      ],
+      "explanation": "and exige ambos True (False); or precisa de um True (True); not False resulta em True."
+    },
+    "run": {
+      "starter_code": "tem_login = True\nsenha_ok = False\nprint(tem_login and senha_ok)\nprint(tem_login or senha_ok)\nprint(not senha_ok)\n",
+      "note": "Execute e teste trocar os valores para True/False."
+    },
+    "investigate": {
+      "prompt": "Qual expressão verifica corretamente se uma pessoa pode votar facultativamente (16–17 anos OU 70+ anos)?",
+      "options": [
+        { "id": "a", "label": "(idade >= 16 and idade <= 17) or idade >= 70", "correct": true },
+        { "id": "b", "label": "idade >= 16 and idade >= 70", "correct": false },
+        { "id": "c", "label": "idade == 16 or 17", "correct": false }
+      ],
+      "explanation": "Usamos and para definir o intervalo 16..17 e or para unir com a faixa 70+."
+    },
+    "modify": {
+      "prompt": "Complete pode_emprestar(ativo, pendencias) retornando True somente quando ativo for True e pendencias == 0.",
+      "starter_code": "def pode_emprestar(ativo, pendencias):\n    return ativo or pendencias == 0\n",
+      "solution_code": "def pode_emprestar(ativo, pendencias):\n    return ativo and pendencias == 0\n",
+      "tests": [
+        { "label": "Ativo sem pendências", "call": "pode_emprestar(True, 0)", "expected": true },
+        { "label": "Ativo com pendência", "call": "pode_emprestar(True, 1)", "expected": false },
+        { "label": "Inativo sem pendências", "call": "pode_emprestar(False, 0)", "expected": false }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte a regra que libera acesso somente quando a conta está ativa e não está bloqueada.",
+    "blocks": [
+      { "id": "b1", "code": "if conta_ativa and not bloqueada:", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "print(\"Acesso liberado\")", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "else:", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "print(\"Acesso negado\")", "indent": 4, "correct_order": 3 },
+      { "id": "d1", "code": "if conta_ativa or not bloqueada:", "indent": 0, "distractor": true, "feedback": "Com or, uma conta inativa mas não bloqueada ganharia acesso indevido! Use and." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M2 — Assistente de Triagem ou Recomendação! Escolha 1 opção:",
+    "options": [
+      {
+        "id": "triagem_clinica",
+        "title": "Opção A — Assistente de Triagem",
+        "description": "Implemente triagem(febre, falta_ar, prioridade) retornando: \"Urgente\" se febre >= 39 and falta_ar; \"Prioritário\" se prioridade or febre >= 38; \"Normal\" nos demais casos.",
+        "starter_code": "def triagem(febre, falta_ar, prioridade):\n    pass\n",
+        "solution_code": "def triagem(febre, falta_ar, prioridade):\n    if febre >= 39 and falta_ar:\n        return \"Urgente\"\n    elif prioridade or febre >= 38:\n        return \"Prioritário\"\n    else:\n        return \"Normal\"\n",
+        "tests": [
+          { "label": "Febre alta com falta de ar", "call": "triagem(39.5, True, False)", "expected": "Urgente", "visible": true },
+          { "label": "Prioridade sem febre", "call": "triagem(36.5, False, True)", "expected": "Prioritário", "visible": true },
+          { "label": "Febre 38 sem falta de ar (fronteira)", "call": "triagem(38.0, False, False)", "expected": "Prioritário", "visible": true },
+          { "label": "Caso comum", "call": "triagem(36.8, False, False)", "expected": "Normal", "visible": true },
+          { "label": "Teste adicional (39 sem falta de ar)", "call": "triagem(39.0, False, False)", "expected": "Prioritário", "visible": false }
+        ]
+      },
+      {
+        "id": "recomendar_trilha",
+        "title": "Opção B — Recomendador de Trilha ABCode",
+        "description": "Implemente recomendar_trilha(gosta_visual, gosta_dados, iniciante) retornando: \"HTML e CSS\" se gosta_visual and not gosta_dados; \"SQL\" se gosta_dados and not iniciante; \"Python\" nos demais casos.",
+        "starter_code": "def recomendar_trilha(gosta_visual, gosta_dados, iniciante):\n    pass\n",
+        "solution_code": "def recomendar_trilha(gosta_visual, gosta_dados, iniciante):\n    if gosta_visual and not gosta_dados:\n        return \"HTML e CSS\"\n    elif gosta_dados and not iniciante:\n        return \"SQL\"\n    else:\n        return \"Python\"\n",
+        "tests": [
+          { "label": "Foco visual", "call": "recomendar_trilha(True, False, True)", "expected": "HTML e CSS", "visible": true },
+          { "label": "Foco dados não iniciante", "call": "recomendar_trilha(False, True, False)", "expected": "SQL", "visible": true },
+          { "label": "Iniciante em dados", "call": "recomendar_trilha(False, True, True)", "expected": "Python", "visible": true },
+          { "label": "Gosta de ambos", "call": "recomendar_trilha(True, True, True)", "expected": "Python", "visible": true },
+          { "label": "Teste adicional", "call": "recomendar_trilha(False, False, False)", "expected": "Python", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Coloque sempre a regra mais crítica (Urgente / HTML e CSS) no primeiro if.",
+      "Use and quando ambos os critérios precisam ocorrer ao mesmo tempo, e or quando basta um deles.",
+      "Confira a ordem: if ...: / elif ...: / else:."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Triagem em 3 níveis com and/or",
+      "code": "def triagem(febre, falta_ar, prioridade):\n    if febre >= 39 and falta_ar:\n        return \"Urgente\"\n    elif prioridade or febre >= 38:\n        return \"Prioritário\"\n    else:\n        return \"Normal\""
+    }
+  ]
+}

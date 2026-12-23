@@ -1,0 +1,169 @@
+{
+  "id": "py-m0-u01",
+  "unit_code": "U0.1",
+  "module_id": "m0",
+  "module_title": "Módulo 0 — Primeiros Passos sem Barreiras",
+  "module_order": 0,
+  "order": 1,
+  "slug": "u0-1-espaco-acessivel",
+  "title": "Seu espaço acessível de programação",
+  "estimated_minutes": 15,
+  "active_ratio_note": "70% prática guiada de personalização, teclado e teste no editor",
+  "competencies": ["leitura_rastreamento", "colaboracao_aberta"],
+  "mastery_points": 15,
+  "is_published": true,
+  "is_guest_accessible": true,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai configurar contraste, Modo Leitura Estruturada, VLibras, tons de indentação e atalhos de teclado no editor Python — além de definir sua meta semanal sem pressão.",
+  "active_learning_note": "Por que praticar parece mais exigente do que só assistir a um vídeo? Pesquisas em ciência da aprendizagem (Deslauriers et al., 2019) mostram que quando você prevê, testa e corrige código, seu cérebro faz esforço real para construir memória de longo prazo — mesmo que pareça mais trabalhoso no começo, você aprende muito mais do que apenas assistindo.",
+  "diagnostic_onboarding": {
+    "title": "Sondagem diagnóstica inicial (sem nota) + Meta semanal",
+    "description": "Responda sem preocupação — serve apenas para ajudar você a escolher seu ritmo na trilha.",
+    "questions": [
+      {
+        "id": "exp",
+        "prompt": "Qual é a sua experiência atual com programação?",
+        "options": [
+          "Nunca escrevi código antes (começando do zero absoluto)",
+          "Já vi alguns vídeos ou tutoriais, mas travo na hora de programar",
+          "Já programo em outra linguagem e quero validar módulos rapidamente"
+        ]
+      },
+      {
+        "id": "device",
+        "prompt": "Por onde você pretende estudar na maior parte do tempo?",
+        "options": [
+          "Computador / notebook com teclado",
+          "Celular ou tablet",
+          "Leitor de tela (NVDA, VoiceOver, TalkBack) ou navegação por teclado"
+        ]
+      }
+    ],
+    "keyboard_microtasks": [
+      "1. Execute o código na bancada abaixo usando Ctrl+Enter (ou Tab até o botão Executar).",
+      "2. Ouça ou leia a saída anunciada automaticamente na região acessível aria-live.",
+      "3. Pressione Esc e depois Tab para sair do editor e navegar até a barra de acessibilidade."
+    ]
+  },
+  "spaced_warmup": [],
+  "context_pbl": "Antes de escrever a primeira linha de código, você precisa de um ambiente confortável para ler e digitar sem barreiras. No ABCode, a sala de aula unificada se adapta a você — sem versões separadas.",
+  "narrative_bito": "Oi! Eu sou o Bito. Antes de começarmos no código, ajuste a tela do seu jeito e escolha quantas sessões cabem na sua semana. Se preferir estudar sem comentários meus, clique em 'Modo Direto ao Ponto' ali em cima.",
+  "explanation": "Um **algoritmo** é uma sequência clara de passos para resolver um problema do dia a dia; um **programa** é essa sequência escrita em uma linguagem que o computador executa — aqui, **Python** direto no navegador, sem instalar nada.\n\n**Atalhos essenciais de teclado no editor CodeMirror 6:**\n- Pressione **Esc** e depois **Tab** (ou **Ctrl+M**) para sair do editor sem ficar preso na tecla Tab (WCAG 2.1.2).\n- Pressione **Alt+I** dentro do editor para ouvir linha, nível de indentação (em espaços) e bloco pai atual.\n- Pressione **Ctrl+Enter** para executar seu código imediatamente.\n\nNa barra lateral esquerda você pode alternar entre **Claro Editorial**, **Escuro Confortável** e **Alto Contraste (AAA)**, ativar o **Modo Leitura Estruturada** (espaçamento WCAG 1.4.12 sem itálico), ajustar o texto (`A+`/`A-`), ligar o **VLibras** ou ativar **Tons de indentação**.",
+  "notional_machine": "Ambiente Unificado e Privado: todas as preferências de acessibilidade ficam salvas somente no seu navegador (localStorage), respeitando sua privacidade (LGPD e W3C TAG § 2.7).",
+  "micro_video": {
+    "title": "Tour rápido de 3 minutos pela bancada acessível (autodescrição embutida)",
+    "url": "",
+    "duration_seconds": 180,
+    "status": "Microvídeo acessível (<= 6 min) em produção pela equipe ABCode — todo o conteúdo já está completo no texto acima.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Apresentação da barra lateral com 3 temas, Modo Leitura Estruturada e VLibras." },
+      { "time": "01:10", "text": "Como usar Esc + Tab (ou Ctrl+M) para navegar pelo editor apenas com teclado." },
+      { "time": "02:05", "text": "Ativando tons de indentação opt-in e anunciando posição com Alt+I." }
+    ]
+  },
+  "glossary_terms": ["print", "string", "indentacao"],
+  "worked_example": {
+    "title": "Testando a saída do terminal acessível",
+    "code": "# Submeta 1: Definir a mensagem de boas-vindas\nmensagem = \"Ambiente configurado com sucesso!\"\n\n# Submeta 2: Exibir o texto na área de saída\nprint(mensagem)",
+    "trace_table": {
+      "caption": "Rastreamento passo a passo do teste de ambiente",
+      "rows": [
+        { "step": 1, "line": 2, "action": "mensagem = \"Ambiente configurado com sucesso!\"", "result": "Texto guardado", "state": "mensagem = \"Ambiente configurado com sucesso!\"", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "print(mensagem)", "result": "Exibe texto na saída", "state": "mensagem inalterada", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Antes de executar, o que o comando print(\"Tudo pronto!\") faz na tela?",
+      "options": [
+        { "id": "a", "label": "Mostra o texto Tudo pronto! na área de saída", "correct": true },
+        { "id": "b", "label": "Envia um e-mail para o professor", "correct": false },
+        { "id": "c", "label": "Apaga o código do editor", "correct": false }
+      ],
+      "explanation": "A função print() escreve o texto passado entre parênteses na área de saída (anunciada também em leitores de tela via aria-live)."
+    },
+    "run": {
+      "starter_code": "print(\"Tudo pronto!\")\nprint(\"Meu espaço acessível está ativo.\")\n",
+      "note": "Execute o código com Ctrl+Enter ou no botão Executar. Teste também Alt+I dentro do editor."
+    },
+    "investigate": {
+      "prompt": "Por que existe o atalho Esc + Tab (ou Ctrl+M) no editor de código?",
+      "options": [
+        { "id": "a", "label": "Para permitir sair do editor com o teclado sem ficar preso na tecla Tab", "correct": true },
+        { "id": "b", "label": "Para mudar o idioma do Python para português", "correct": false },
+        { "id": "c", "label": "Para aumentar a velocidade da internet", "correct": false }
+      ],
+      "explanation": "Pelo critério WCAG 2.1.2 (Sem armadilha de teclado), quem navega só com teclado precisa sempre conseguir sair de um editor onde Tab insere espaços."
+    },
+    "modify": {
+      "prompt": "Altere a função configurar_saudacao(nome) para retornar \"Espaço pronto para <nome>!\".",
+      "starter_code": "def configurar_saudacao(nome):\n    return \"Tudo pronto!\"\n",
+      "solution_code": "def configurar_saudacao(nome):\n    return f\"Espaço pronto para {nome}!\"\n",
+      "tests": [
+        { "label": "Saudação para Ana", "call": "configurar_saudacao('Ana')", "expected": "Espaço pronto para Ana!" },
+        { "label": "Saudação para Lucas", "call": "configurar_saudacao('Lucas')", "expected": "Espaço pronto para Lucas!" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte a sequência correta para criar uma mensagem de acessibilidade e exibi-la no terminal.",
+    "blocks": [
+      { "id": "b1", "code": "tema = \"Alto Contraste\"", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "mensagem = f\"Tema ativo: {tema}\"", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "print(mensagem)", "indent": 0, "correct_order": 2 },
+      { "id": "d1", "code": "print(tema = \"Alto Contraste\")", "indent": 0, "distractor": true, "feedback": "Não fazemos atribuição com = dentro de print(). Primeiro crie a variável e depois exiba." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um dos contextos abaixo e implemente a função pedida para confirmar que seu editor está pronto:",
+    "options": [
+      {
+        "id": "cartao",
+        "title": "Opção A — Etiqueta de Boas-Vindas",
+        "description": "Crie a função etiqueta_boas_vindas(nome, tema) que retorna \"<nome> usando <tema>\".",
+        "starter_code": "def etiqueta_boas_vindas(nome, tema):\n    # Retorne o texto combinando nome e tema\n    pass\n",
+        "solution_code": "def etiqueta_boas_vindas(nome, tema):\n    return f\"{nome} usando {tema}\"\n",
+        "tests": [
+          { "label": "Tema claro", "call": "etiqueta_boas_vindas('Ana', 'Claro')", "expected": "Ana usando Claro", "visible": true },
+          { "label": "Tema alto contraste", "call": "etiqueta_boas_vindas('João', 'Alto Contraste')", "expected": "João usando Alto Contraste", "visible": true },
+          { "label": "Tema escuro", "call": "etiqueta_boas_vindas('Bia', 'Escuro')", "expected": "Bia usando Escuro", "visible": true },
+          { "label": "Nome composto", "call": "etiqueta_boas_vindas('Maria Clara', 'Leitura Estruturada')", "expected": "Maria Clara usando Leitura Estruturada", "visible": true },
+          { "label": "Teste adicional", "call": "etiqueta_boas_vindas('ABCode', 'VLibras')", "expected": "ABCode usando VLibras", "visible": false }
+        ]
+      },
+      {
+        "id": "atalho",
+        "title": "Opção B — Lembrete de Atalho",
+        "description": "Crie a função lembrete_atalho(tecla, acao) que retorna \"Atalho <tecla>: <acao>\".",
+        "starter_code": "def lembrete_atalho(tecla, acao):\n    pass\n",
+        "solution_code": "def lembrete_atalho(tecla, acao):\n    return f\"Atalho {tecla}: {acao}\"\n",
+        "tests": [
+          { "label": "Executar código", "call": "lembrete_atalho('Ctrl+Enter', 'Executar')", "expected": "Atalho Ctrl+Enter: Executar", "visible": true },
+          { "label": "Ouvir linha", "call": "lembrete_atalho('Alt+I', 'Anunciar linha')", "expected": "Atalho Alt+I: Anunciar linha", "visible": true },
+          { "label": "Sair do editor", "call": "lembrete_atalho('Esc+Tab', 'Sair do editor')", "expected": "Atalho Esc+Tab: Sair do editor", "visible": true },
+          { "label": "Alternar Tab", "call": "lembrete_atalho('Ctrl+M', 'Alternar Tab')", "expected": "Atalho Ctrl+M: Alternar Tab", "visible": true },
+          { "label": "Teste adicional", "call": "lembrete_atalho('Tab', 'Indentar')", "expected": "Atalho Tab: Indentar", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Use uma f-string colocando a letra f logo antes das aspas: f\"...\".",
+      "Coloque os nomes dos parâmetros entre chaves {} dentro da f-string.",
+      "Exemplo completo: return f\"{nome} usando {tema}\" (ou return f\"Atalho {tecla}: {acao}\")."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Usando f-string (mais legível)",
+      "code": "def etiqueta_boas_vindas(nome, tema):\n    return f\"{nome} usando {tema}\""
+    },
+    {
+      "author": "Comunidade ABCode",
+      "title": "Usando concatenação simples",
+      "code": "def etiqueta_boas_vindas(nome, tema):\n    return nome + \" usando \" + tema"
+    }
+  ]
+}

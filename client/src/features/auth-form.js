@@ -1,4 +1,5 @@
 import { api } from '../services/api.js';
+import { migrateGuestProgressIfPresent } from './guest-progress.js';
 import { setButtonLoading } from './motion.js';
 
 /**
@@ -60,6 +61,7 @@ export function initAuthForm({
 
     try {
       const response = mode === 'register' ? await authApi.register(payload) : await authApi.login(payload);
+      const migration = await migrateGuestProgressIfPresent();
       const role = response?.user?.role;
       const defaultTarget = role === 'admin' || role === 'instructor' ? '/admin' : '/dashboard';
       const rawNext = new URLSearchParams(window.location.search).get('next') || '';
@@ -75,10 +77,10 @@ export function initAuthForm({
         }
       }
       const target = safeNext || defaultTarget;
+      const migratedNote =
+        migration.migrated > 0 ? ` Seu progresso local (${migration.migrated} unidade(s)) foi sincronizado.` : '';
       showStatus(
-        mode === 'register'
-          ? 'Cadastro realizado com sucesso! Redirecionando...'
-          : 'Login realizado com sucesso! Redirecionando...',
+        `${mode === 'register' ? 'Cadastro realizado com sucesso!' : 'Login realizado com sucesso!'}${migratedNote} Redirecionando...`,
         'success',
       );
       window.setTimeout(() => navigate(target), 450);

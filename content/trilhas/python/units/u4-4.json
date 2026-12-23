@@ -1,0 +1,146 @@
+{
+  "id": "py-m4-u44",
+  "unit_code": "U4.4",
+  "module_id": "m4",
+  "module_title": "Módulo 4 — Decomposição, Funções e Depuração",
+  "module_order": 4,
+  "order": 18,
+  "slug": "u4-4-testes-assert",
+  "title": "Testes simples com assert e Projeto M4: Kit Modular Testado",
+  "estimated_minutes": 45,
+  "active_ratio_note": "80% prática com assert + Projeto M4 (4 funções puras testadas)",
+  "competencies": ["depuracao_testes", "arquitetura_projetos"],
+  "mastery_points": 40,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai escrever verificações automáticas com assert e entregar o Projeto M4: um Kit Modular Testado com 4 funções puras.",
+  "spaced_warmup": [
+    {
+      "id": "w-m4-4",
+      "prompt": "Revisão de U4.3: qual índice acessa com segurança o último elemento de uma lista não vazia?",
+      "options": [
+        { "id": "a", "label": "lista[-1]", "correct": true },
+        { "id": "b", "label": "lista[len(lista)]", "correct": false },
+        { "id": "c", "label": "lista[0]", "correct": false }
+      ],
+      "feedback": "lista[-1] acessa o último item; lista[len(lista)] sempre ultrapassa o fim e lança IndexError."
+    }
+  ],
+  "context_pbl": "Em projetos reais, testar manualmente no olho cansa e deixa escapar regressões. Com `assert`, o próprio Python verifica automaticamente se suas funções continuam certas após cada mudança.",
+  "narrative_bito": "Parabéns por chegar ao fechamento da Fase 1! Ao finalizar o Kit Modular Testado, você terá um mini-módulo profissional pronto para seu portfólio vivo.",
+  "explanation": "O comando `assert` verifica se uma afirmação é verdadeira:\n\n```python\nassert dobrar(4) == 8, \"Esperava 8 para dobrar(4)\"\n```\n\n- Se a expressão for `True`: o programa segue silenciosamente.\n- Se for `False`: lança `AssertionError` exibindo sua mensagem explicativa.\n\n**Boas práticas de teste:** teste um caso típico, um caso de fronteira (0, vazio, limite exato) e um caso extremo.",
+  "notional_machine": "Fiscal de Qualidade: cada `assert` confere se a saída real bate exatamente com a saída esperada. Se tudo passar sem erro, a função está aprovada.",
+  "micro_video": {
+    "title": "Testando funções puras com assert (4 min)",
+    "url": "",
+    "duration_seconds": 230,
+    "status": "Microvídeo em produção — escreva seus asserts direto no editor.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Como assert funciona e por que ajuda a depurar." },
+      { "time": "02:00", "text": "Escolhendo casos de fronteira para o Projeto M4." }
+    ]
+  },
+  "glossary_terms": ["assert", "def", "return", "depuracao"],
+  "worked_example": {
+    "title": "Função pura verificada por 3 asserts",
+    "code": "# Submeta 1: Implementar a função pura\ndef eh_maior_idade(idade):\n    return idade >= 18\n\n# Submeta 2: Testar caso abaixo, fronteira exata e acima\nassert eh_maior_idade(17) is False\nassert eh_maior_idade(18) is True\nassert eh_maior_idade(30) is True\n\n# Submeta 3: Confirmar aprovação\nprint(\"Todos os asserts passaram!\")",
+    "trace_table": {
+      "caption": "Rastreamento de verificação automática com assert",
+      "rows": [
+        { "step": 1, "line": 6, "action": "assert eh_maior_idade(17) is False", "result": "Passou (False is False)", "state": "Sem erro", "next": "Linha 7" },
+        { "step": 2, "line": 7, "action": "assert eh_maior_idade(18) is True", "result": "Passou (fronteira 18)", "state": "Sem erro", "next": "Linha 8" },
+        { "step": 3, "line": 8, "action": "assert eh_maior_idade(30) is True", "result": "Passou", "state": "Sem erro", "next": "Linha 11" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "O que acontece quando executamos `assert 2 + 2 == 5, \"Soma incorreta\"`?",
+      "options": [
+        { "id": "a", "label": "O Python lança AssertionError com a mensagem 'Soma incorreta'", "correct": true },
+        { "id": "b", "label": "O Python imprime False e continua rodando", "correct": false },
+        { "id": "c", "label": "O Python corrige o valor para 4", "correct": false }
+      ],
+      "explanation": "Quando a condição do assert é False, a execução para imediatamente com AssertionError."
+    },
+    "run": {
+      "starter_code": "def triplo(n):\n    return n * 3\n\nassert triplo(0) == 0\nassert triplo(4) == 12\nprint(\"Asserts aprovados!\")\n",
+      "note": "Execute e teste mudar 12 para 13 para ver o AssertionError traduzido."
+    },
+    "investigate": {
+      "prompt": "Qual conjunto de entradas testa melhor a regra `desconto para compras >= 100`?",
+      "options": [
+        { "id": "a", "label": "99.99 (logo abaixo), 100.0 (fronteira exata) e 150.0 (acima)", "correct": true },
+        { "id": "b", "label": "200, 300 e 400", "correct": false },
+        { "id": "c", "label": "Apenas 150", "correct": false }
+      ],
+      "explanation": "Testar logo abaixo e exatamente na fronteira (99.99 e 100.0) detecta erros clássicos de > vs >=."
+    },
+    "modify": {
+      "prompt": "Implemente percentual_concluido(feitas, total) retornando 0 se total <= 0 e round((feitas / total) * 100) caso contrário.",
+      "starter_code": "def percentual_concluido(feitas, total):\n    return round((feitas / total) * 100)\n",
+      "solution_code": "def percentual_concluido(feitas, total):\n    if total <= 0:\n        return 0\n    return round((feitas / total) * 100)\n",
+      "tests": [
+        { "label": "Metade concluída", "call": "percentual_concluido(2, 4)", "expected": 50 },
+        { "label": "Total zero (fronteira)", "call": "percentual_concluido(0, 0)", "expected": 0 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos para definir uma função pura e validá-la com assert.",
+    "blocks": [
+      { "id": "b1", "code": "def quadrado(n):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "return n * n", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "assert quadrado(0) == 0", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "assert quadrado(5) == 25", "indent": 0, "correct_order": 3 },
+      { "id": "d1", "code": "assert quadrado(5) = 25", "indent": 0, "distractor": true, "feedback": "Em assert precisamos comparar com ==, nunca atribuir com =." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M4 — Kit Modular Testado (4 funções puras)! Escolha 1 kit para construir e adicionar ao seu Portfólio Vivo:",
+    "options": [
+      {
+        "id": "kit_acessibilidade",
+        "title": "Opção A — Kit de Acessibilidade Web (4 funções puras)",
+        "description": "Implemente as 4 funções puras: (1) escala_valida(escala) -> True se 0.7 <= escala <= 1.6; (2) nivel_contraste(r) -> 'AAA' (>=7), 'AA' (>=4.5), 'Insuficiente'; (3) contar_alt_ausente(lista_alts) -> conta strings vazias/só espaços; (4) taxa_cobertura(ok, total) -> percentual inteiro (0 se total <= 0).",
+        "starter_code": "def escala_valida(escala):\n    pass\n\ndef nivel_contraste(r):\n    pass\n\ndef contar_alt_ausente(lista_alts):\n    pass\n\ndef taxa_cobertura(ok, total):\n    pass\n",
+        "solution_code": "def escala_valida(escala):\n    return 0.7 <= escala <= 1.6\n\ndef nivel_contraste(r):\n    if r >= 7.0:\n        return \"AAA\"\n    elif r >= 4.5:\n        return \"AA\"\n    return \"Insuficiente\"\n\ndef contar_alt_ausente(lista_alts):\n    faltando = 0\n    for alt in lista_alts:\n        if alt.strip() == \"\":\n            faltando += 1\n    return faltando\n\ndef taxa_cobertura(ok, total):\n    if total <= 0:\n        return 0\n    return round((ok / total) * 100)\n",
+        "tests": [
+          { "label": "escala_valida nas fronteiras", "call": "[escala_valida(0.7), escala_valida(1.6), escala_valida(2.0)]", "expected": [true, true, false], "visible": true },
+          { "label": "nivel_contraste AAA / AA / Insuficiente", "call": "[nivel_contraste(7.0), nivel_contraste(4.5), nivel_contraste(3.1)]", "expected": ["AAA", "AA", "Insuficiente"], "visible": true },
+          { "label": "contar_alt_ausente", "call": "contar_alt_ausente(['Logo', '', '   ', 'Gráfico'])", "expected": 2, "visible": true },
+          { "label": "taxa_cobertura com proteção zero", "call": "[taxa_cobertura(3, 4), taxa_cobertura(0, 0)]", "expected": [75, 0], "visible": true },
+          { "label": "Teste adicional do kit completo", "call": "taxa_cobertura(4 - contar_alt_ausente(['A', '', 'B', 'C']), 4)", "expected": 75, "visible": false }
+        ]
+      },
+      {
+        "id": "kit_estudos",
+        "title": "Opção B — Kit do Estudante Organizado (4 funções puras)",
+        "description": "Implemente as 4 funções puras: (1) horas_para_min(h) -> h * 60; (2) classificar_sessao(min) -> 'Curta' (<20), 'Ideal' (20–45), 'Longa' (>45); (3) total_minutos(lista) -> soma positivos; (4) percentual_meta(feito, meta) -> inteiro limitado no máximo a 100 (0 se meta <= 0).",
+        "starter_code": "def horas_para_min(h):\n    pass\n\ndef classificar_sessao(minutos):\n    pass\n\ndef total_minutos(lista):\n    pass\n\ndef percentual_meta(feito, meta):\n    pass\n",
+        "solution_code": "def horas_para_min(h):\n    return h * 60\n\ndef classificar_sessao(minutos):\n    if minutos < 20:\n        return \"Curta\"\n    elif minutos <= 45:\n        return \"Ideal\"\n    return \"Longa\"\n\ndef total_minutos(lista):\n    soma = 0\n    for m in lista:\n        if m > 0:\n            soma += m\n    return soma\n\ndef percentual_meta(feito, meta):\n    if meta <= 0:\n        return 0\n    pct = round((feito / meta) * 100)\n    return 100 if pct > 100 else pct\n",
+        "tests": [
+          { "label": "horas_para_min", "call": "horas_para_min(1.5)", "expected": 90.0, "visible": true },
+          { "label": "classificar_sessao fronteiras", "call": "[classificar_sessao(19), classificar_sessao(20), classificar_sessao(45), classificar_sessao(46)]", "expected": ["Curta", "Ideal", "Ideal", "Longa"], "visible": true },
+          { "label": "total_minutos ignora negativos", "call": "total_minutos([20, -5, 30])", "expected": 50, "visible": true },
+          { "label": "percentual_meta limita em 100 e protege 0", "call": "[percentual_meta(60, 120), percentual_meta(200, 100), percentual_meta(10, 0)]", "expected": [50, 100, 0], "visible": true },
+          { "label": "Teste adicional integrando funções", "call": "percentual_meta(total_minutos([30, 30]), horas_para_min(2))", "expected": 50, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Resolva uma função pura por vez e teste cada uma antes de passar para a próxima.",
+      "Na Opção A, use alt.strip() == \"\" para detectar textos vazios ou só com espaços.",
+      "Sempre proteja divisões verificando `if total <= 0: return 0` (ou `if meta <= 0: return 0`)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Kit de Acessibilidade Modular",
+      "code": "def escala_valida(escala):\n    return 0.7 <= escala <= 1.6\n\ndef nivel_contraste(r):\n    if r >= 7.0:\n        return \"AAA\"\n    elif r >= 4.5:\n        return \"AA\"\n    return \"Insuficiente\"\n\ndef contar_alt_ausente(lista_alts):\n    return sum(1 for alt in lista_alts if not alt.strip())\n\ndef taxa_cobertura(ok, total):\n    return 0 if total <= 0 else round((ok / total) * 100)"
+    }
+  ]
+}

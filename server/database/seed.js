@@ -2,6 +2,7 @@ import bcrypt from 'bcryptjs';
 import { pathToFileURL } from 'node:url';
 import { config } from '../config/env.js';
 import { createDatabase } from './connection.js';
+import { importPythonTrack } from './import-python-track.js';
 
 const INITIAL_COURSES = [
   {
@@ -333,6 +334,7 @@ export function seedDatabase(db) {
   const hasAdmin = Boolean(db.prepare('SELECT id FROM users WHERE email = ?').get('admin@abcode.com.br'));
 
   if (courseCount > 0 && hasInstructor && hasAdmin) {
+    importPythonTrack(db);
     return { seeded: false };
   }
 
@@ -438,6 +440,7 @@ export function seedDatabase(db) {
   });
 
   runSeed();
+  importPythonTrack(db);
   return { seeded: true };
 }
 

@@ -1,0 +1,146 @@
+{
+  "id": "py-m5-u54",
+  "unit_code": "U5.4",
+  "module_id": "m5",
+  "module_title": "Módulo 5 — Estruturas de Dados Compostas",
+  "module_order": 5,
+  "order": 22,
+  "slug": "u5-4-dicionarios-registros",
+  "title": "Dicionários, busca segura e Projeto M5",
+  "estimated_minutes": 45,
+  "active_ratio_note": "75% prática ativa + Projeto M5: Cadastro e Busca em Memória",
+  "competencies": ["estruturas_dados", "arquitetura_projetos"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai modelar registros reais como listas de dicionários, buscar chaves com .get() sem KeyError e entregar o Projeto M5 do Arquivo Vivo.",
+  "spaced_warmup": [
+    {
+      "id": "w-m5-4",
+      "prompt": "Revisão da U5.3: por que usar tuplas para dados que não devem mudar?",
+      "options": [
+        { "id": "a", "label": "Porque a imutabilidade impede alterações acidentais no registro", "correct": true },
+        { "id": "b", "label": "Porque tuplas apagam valores repetidos", "correct": false },
+        { "id": "c", "label": "Porque tuplas são obrigatórias em todo if", "correct": false }
+      ],
+      "feedback": "Tuplas garantem que a estrutura do registro permaneça íntegra."
+    }
+  ],
+  "context_pbl": "Para concluir o Arquivo Vivo da Cidade (Projeto M5), precisamos modelar um catálogo de livros acessíveis e sinais de Libras onde cada item é um dicionário com busca segura.",
+  "narrative_bito": "Padrão 'um dicionário por registro': `{\"titulo\": \"Python Claro\", \"libras\": True}`. Com `.get()`, seu catálogo nunca quebra se faltar um campo!",
+  "explanation": "Um **dicionário** (`dict`) associa **chaves** a **valores**: `aluno = {\"nome\": \"Ana\", \"nivel\": 5}`.\n\n- Use `d.get(\"chave\", padrao)` para leitura segura (evita `KeyError`).\n- Combine **listas de dicionários** para representar tabelas reais de produtos, livros ou alunos.",
+  "notional_machine": "Fichário por Etiqueta: em vez de lembrar que o nome está na posição 0, você abre diretamente a ficha `registro[\"nome\"]`.",
+  "micro_video": {
+    "title": "Listas de dicionários e método .get() (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Padrão um dicionário por registro." },
+      { "time": "02:10", "text": "Evitando KeyError com .get()." }
+    ]
+  },
+  "glossary_terms": ["dicionario", "lista", "for"],
+  "worked_example": {
+    "title": "Buscando termo no glossário sem KeyError",
+    "code": "# Submeta 1: Definir dicionário de termos\nglossario = {\"if\": \"estrutura de decisão\", \"def\": \"define função\"}\n\n# Submeta 2: Consultar com valor padrão seguro\ndefinicao = glossario.get(\"while\", \"Termo ainda não cadastrado\")\nprint(definicao)",
+    "trace_table": {
+      "caption": "Rastreamento de leitura segura com .get()",
+      "rows": [
+        { "step": 1, "line": 2, "action": "Cria glossario", "result": "2 chaves", "state": "chaves: 'if', 'def'", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "glossario.get('while', ...)", "result": "Não acha -> usa padrão", "state": "definicao = 'Termo ainda não cadastrado'", "next": "Linha 6" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual é a saída de `dados = {\"nome\": \"Ana\"}; print(dados.get(\"cidade\", \"Brasil\"))`?",
+      "options": [
+        { "id": "a", "label": "Brasil", "correct": true },
+        { "id": "b", "label": "KeyError", "correct": false },
+        { "id": "c", "label": "Ana", "correct": false }
+      ],
+      "explanation": "Como \"cidade\" não está em dados, .get() devolve o valor padrão \"Brasil\" sem disparar erro."
+    },
+    "run": {
+      "starter_code": "dados = {\"nome\": \"Ana\"}\nprint(dados.get(\"nome\", \"Visitante\"))\nprint(dados.get(\"cidade\", \"Brasil\"))\n",
+      "note": "Execute e observe como .get() protege sua consulta."
+    },
+    "investigate": {
+      "prompt": "Quando `dados[\"cidade\"]` é perigoso em dados vindos de formulários?",
+      "options": [
+        { "id": "a", "label": "Quando a chave pode não existir, causando KeyError e encerrando o programa", "correct": true },
+        { "id": "b", "label": "Nunca é perigoso", "correct": false },
+        { "id": "c", "label": "Apenas em números negativos", "correct": false }
+      ],
+      "explanation": "Sempre prefira .get() quando uma chave puder estar ausente."
+    },
+    "modify": {
+      "prompt": "Complete `buscar_termo(glossario, chave)` para retornar a definição ou `\"Não encontrado\"` se a chave não existir.",
+      "starter_code": "def buscar_termo(glossario, chave):\n    return glossario[chave]\n",
+      "solution_code": "def buscar_termo(glossario, chave):\n    return glossario.get(chave, \"Não encontrado\")\n",
+      "tests": [
+        { "label": "Chave existente", "call": "buscar_termo({'if': 'decisão'}, 'if')", "expected": "decisão" },
+        { "label": "Chave ausente", "call": "buscar_termo({'if': 'decisão'}, 'for')", "expected": "Não encontrado" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte a função que conta quantas vezes cada palavra aparece em uma lista usando dicionário.",
+    "blocks": [
+      { "id": "b1", "code": "def contar_palavras(lista):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "contagem = {}", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "for p in lista:", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "contagem[p] = contagem.get(p, 0) + 1", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "return contagem", "indent": 4, "correct_order": 4 },
+      { "id": "d1", "code": "contagem[p] = contagem[p] + 1", "indent": 8, "distractor": true, "feedback": "Na primeira vez que a palavra aparece, contagem[p] dispara KeyError! Use contagem.get(p, 0) + 1." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M5 — Escolha o módulo de busca do Arquivo Vivo da Cidade:",
+    "options": [
+      {
+        "id": "catalogo_livros",
+        "title": "Opção A — Buscador de Livros Acessíveis",
+        "description": "Implemente `filtrar_acessiveis(catalogo)` que recebe uma lista de dicionários `[{\"titulo\": ..., \"acessivel\": True/False}, ...]` e retorna a lista dos títulos onde `acessivel` é True.",
+        "starter_code": "def filtrar_acessiveis(catalogo):\n    pass\n",
+        "solution_code": "def filtrar_acessiveis(catalogo):\n    resultado = []\n    for item in catalogo:\n        if item.get(\"acessivel\") is True:\n            resultado.append(item[\"titulo\"])\n    return resultado\n",
+        "tests": [
+          { "label": "Catálogo misto", "call": "filtrar_acessiveis([{'titulo': 'Python Claro', 'acessivel': True}, {'titulo': 'PDF Scan', 'acessivel': False}])", "expected": ["Python Claro"], "visible": true },
+          { "label": "Sem campo acessivel", "call": "filtrar_acessiveis([{'titulo': 'Rascunho'}])", "expected": [], "visible": true },
+          { "label": "Lista vazia", "call": "filtrar_acessiveis([])", "expected": [], "visible": true },
+          { "label": "Dois acessíveis", "call": "filtrar_acessiveis([{'titulo': 'A', 'acessivel': True}, {'titulo': 'B', 'acessivel': True}])", "expected": ["A", "B"], "visible": true },
+          { "label": "Teste adicional", "call": "filtrar_acessiveis([{'titulo': 'Guia Libras', 'acessivel': True}])", "expected": ["Guia Libras"], "visible": false }
+        ]
+      },
+      {
+        "id": "frequencia_tags",
+        "title": "Opção B — Contador de Frequência de Termos",
+        "description": "Implemente `contar_frequencia(itens)` retornando um dicionário com a contagem de cada item da lista.",
+        "starter_code": "def contar_frequencia(itens):\n    pass\n",
+        "solution_code": "def contar_frequencia(itens):\n    contagem = {}\n    for item in itens:\n        contagem[item] = contagem.get(item, 0) + 1\n    return contagem\n",
+        "tests": [
+          { "label": "Repetidos", "call": "contar_frequencia(['py', 'sql', 'py'])", "expected": { "py": 2, "sql": 1 }, "visible": true },
+          { "label": "Lista vazia", "call": "contar_frequencia([])", "expected": {}, "visible": true },
+          { "label": "Item único", "call": "contar_frequencia(['libras'])", "expected": { "libras": 1 }, "visible": true },
+          { "label": "Todos diferentes", "call": "contar_frequencia(['a', 'b'])", "expected": { "a": 1, "b": 1 }, "visible": true },
+          { "label": "Teste adicional", "call": "contar_frequencia(['x', 'x', 'x'])", "expected": { "x": 3 }, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Use `item.get(\"acessivel\")` para evitar KeyError caso algum registro não tenha a chave.",
+      "Na Opção A, adicione `item[\"titulo\"]` à lista `resultado` quando o livro for acessível.",
+      "Na Opção B, `contagem[item] = contagem.get(item, 0) + 1` resolve de forma elegante."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Filtro seguro com .get()",
+      "code": "def filtrar_acessiveis(catalogo):\n    return [item[\"titulo\"] for item in catalogo if item.get(\"acessivel\") is True]"
+    }
+  ]
+}

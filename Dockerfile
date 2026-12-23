@@ -30,6 +30,7 @@ RUN npm ci --omit=dev \
 
 COPY --from=builder /app/dist ./dist
 COPY server ./server
+COPY content ./content
 
 RUN chown -R node:node /app /app/data
 

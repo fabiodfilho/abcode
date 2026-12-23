@@ -1,0 +1,145 @@
+{
+  "id": "py-m7-u71",
+  "unit_code": "U7.1",
+  "module_id": "m7",
+  "module_title": "Módulo 7 — Projeto Integrador e Comunidade Aberta",
+  "module_order": 7,
+  "order": 26,
+  "slug": "u7-1-capstone-escopo",
+  "title": "Checkpoint 1: Escopo e desenho de submetas",
+  "estimated_minutes": 40,
+  "active_ratio_note": "70% prática ativa — Semana 8 (Praça Open Source)",
+  "competencies": ["arquitetura_projetos"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai escolher o tema do seu Projeto Integrador (DUA 7.1/7.2), decompor o problema em submetas claras e validar o plano de funções.",
+  "spaced_warmup": [
+    {
+      "id": "w-m7-1",
+      "prompt": "Revisão da Semana 7 (U6.3): qual convenção de nomenclatura a PEP 8 recomenda para funções Python?",
+      "options": [
+        { "id": "a", "label": "snake_case descritivo em minúsculas (ex.: gerar_relatorio)", "correct": true },
+        { "id": "b", "label": "Nomes de uma letra como f1, f2", "correct": false },
+        { "id": "c", "label": "TUDO_EM_MAIUSCULAS", "correct": false }
+      ],
+      "feedback": "snake_case claro deixa seu projeto integrador legível para toda a comunidade."
+    }
+  ],
+  "context_pbl": "Chegou a hora de construir seu Projeto Integrador! Escolha entre 4 temas guiados (Organizador de Estudos Acessível, Simulador Financeiro, Glossário/Quiz Bilíngue ou Analisador de Dados Locais) e comece pelo Checkpoint 1: decompor em funções.",
+  "narrative_bito": "Grandes sistemas nascem de pequenos blocos bem definidos. Antes de escrever tudo, desenhe suas funções e os dados que entram e saem de cada uma!",
+  "explanation": "Um bom escopo de Projeto Integrador responde 3 perguntas:\n\n1. **Qual problema real resolve?**\n2. **Quais são as 3 ou 4 funções puras principais?**\n3. **Quais casos de fronteira e requisitos de acessibilidade (SEP/CS2023) precisamos garantir?**",
+  "notional_machine": "Planta Baixa de Software: projetar as assinaturas das funções e seus testes antes de preencher o miolo reduz bugs pela metade.",
+  "micro_video": {
+    "title": "Checkpoint 1: Decompondo seu Capstone em submetas (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — siga o roteiro interativo abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Apresentando os 4 temas guiados do Capstone." },
+      { "time": "02:00", "text": "Definindo submetas e entradas/saídas esperadas." }
+    ]
+  },
+  "glossary_terms": ["def", "parametro", "return"],
+  "worked_example": {
+    "title": "Estruturando a ficha de especificação de um Capstone",
+    "code": "# Submeta 1: Criar especificação estruturada do projeto\ndef criar_proposta(titulo, tema, funcoes):\n    return {\n        \"titulo\": titulo.strip(),\n        \"tema\": tema,\n        \"qtd_funcoes\": len(funcoes),\n        \"pronto_para_prototipo\": len(funcoes) >= 3,\n    }\n\n# Submeta 2: Conferir se o escopo mínimo foi atendido\nprint(criar_proposta(\"Guia Libras\", \"Glossário Bilíngue\", [\"buscar\", \"adicionar\", \"exportar\"]))",
+    "trace_table": {
+      "caption": "Rastreamento da validação de escopo do Capstone",
+      "rows": [
+        { "step": 1, "line": 3, "action": "len(funcoes) -> 3", "result": "3 >= 3 (True)", "state": "pronto_para_prototipo = True", "next": "Linha 11" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "No exemplo acima, qual valor `pronto_para_prototipo` recebe se passarmos apenas 2 funções?",
+      "options": [
+        { "id": "a", "label": "False porque 2 >= 3 é falso", "correct": true },
+        { "id": "b", "label": "True", "correct": false },
+        { "id": "c", "label": "TypeError", "correct": false }
+      ],
+      "explanation": "A expressão booleana `len(funcoes) >= 3` verifica automaticamente o mínimo de 3 funções."
+    },
+    "run": {
+      "starter_code": "def criar_proposta(titulo, tema, funcoes):\n    return {\"titulo\": titulo.strip(), \"qtd_funcoes\": len(funcoes), \"valido\": len(funcoes) >= 3}\n\nprint(criar_proposta(\"Meu Organizador\", \"Estudos\", [\"criar\", \"filtrar\", \"resumir\"]))\n",
+      "note": "Execute e experimente personalizar o título com a ideia do seu projeto."
+    },
+    "investigate": {
+      "prompt": "Por que incluímos privacidade e acessibilidade (SEP/CS2023) já no Checkpoint 1?",
+      "options": [
+        { "id": "a", "label": "Porque acessibilidade e privacidade são muito mais fáceis e sólidas quando pensadas desde a arquitetura inicial", "correct": true },
+        { "id": "b", "label": "Só para enfeitar a documentação", "correct": false },
+        { "id": "c", "label": "Porque Python não roda sem isso", "correct": false }
+      ],
+      "explanation": "Desenho Universal nasce na concepção — evitar retrabalho é boa engenharia."
+    },
+    "modify": {
+      "prompt": "Complete `validar_escopo(funcoes, tem_testes)` retornando `True` somente se houver pelo menos 3 funções E `tem_testes` for True.",
+      "starter_code": "def validar_escopo(funcoes, tem_testes):\n    return False\n",
+      "solution_code": "def validar_escopo(funcoes, tem_testes):\n    return len(funcoes) >= 3 and bool(tem_testes)\n",
+      "tests": [
+        { "label": "Escopo completo", "call": "validar_escopo(['a', 'b', 'c'], True)", "expected": true },
+        { "label": "Sem testes", "call": "validar_escopo(['a', 'b', 'c'], False)", "expected": false }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos do planejador de submetas do Checkpoint 1.",
+    "blocks": [
+      { "id": "b1", "code": "def listar_submetas(passos):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "linhas = []", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "for i, passo in enumerate(passos, 1):", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "linhas.append(f\"{i}. {passo}\")", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "return \"\\n\".join(linhas)", "indent": 4, "correct_order": 4 },
+      { "id": "d1", "code": "return linhas", "indent": 8, "distractor": true, "feedback": "Dar return dentro do laço for encerra a função já na primeira submeta!" }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Checkpoint 1 — Escolha o núcleo inicial do seu tema de Projeto Integrador:",
+    "options": [
+      {
+        "id": "organizador_estudos",
+        "title": "Tema 1 — Organizador de Estudos Acessível",
+        "description": "Implemente `criar_sessao(assunto, minutos)` retornando `{\"assunto\": assunto.strip(), \"minutos\": minutos, \"curta\": minutos <= 30}`.",
+        "starter_code": "def criar_sessao(assunto, minutos):\n    pass\n",
+        "solution_code": "def criar_sessao(assunto, minutos):\n    return {\"assunto\": assunto.strip(), \"minutos\": minutos, \"curta\": minutos <= 30}\n",
+        "tests": [
+          { "label": "Sessão curta (25 min)", "call": "criar_sessao('  Funções  ', 25)", "expected": { "assunto": "Funções", "minutos": 25, "curta": true }, "visible": true },
+          { "label": "Fronteira 30 min", "call": "criar_sessao('JSON', 30)", "expected": { "assunto": "JSON", "minutos": 30, "curta": true }, "visible": true },
+          { "label": "Sessão longa (45 min)", "call": "criar_sessao('Projeto', 45)", "expected": { "assunto": "Projeto", "minutos": 45, "curta": false }, "visible": true },
+          { "label": "Espaços extras", "call": "criar_sessao('  Listas ', 15)", "expected": { "assunto": "Listas", "minutos": 15, "curta": true }, "visible": true },
+          { "label": "Teste adicional", "call": "criar_sessao('PEP 8', 31)", "expected": { "assunto": "PEP 8", "minutos": 31, "curta": false }, "visible": false }
+        ]
+      },
+      {
+        "id": "simulador_financeiro",
+        "title": "Tema 2 — Simulador Financeiro Cidadão",
+        "description": "Implemente `criar_lancamento(descricao, valor)` retornando `{\"descricao\": descricao.strip(), \"valor\": float(valor), \"tipo\": \"receita\" if float(valor) >= 0 else \"despesa\"}`.",
+        "starter_code": "def criar_lancamento(descricao, valor):\n    pass\n",
+        "solution_code": "def criar_lancamento(descricao, valor):\n    v = float(valor)\n    return {\"descricao\": descricao.strip(), \"valor\": v, \"tipo\": \"receita\" if v >= 0 else \"despesa\"}\n",
+        "tests": [
+          { "label": "Receita positiva", "call": "criar_lancamento('  Bolsa  ', 500)", "expected": { "descricao": "Bolsa", "valor": 500.0, "tipo": "receita" }, "visible": true },
+          { "label": "Despesa negativa", "call": "criar_lancamento('Transporte', -45.5)", "expected": { "descricao": "Transporte", "valor": -45.5, "tipo": "despesa" }, "visible": true },
+          { "label": "Zero", "call": "criar_lancamento('Ajuste', 0)", "expected": { "descricao": "Ajuste", "valor": 0.0, "tipo": "receita" }, "visible": true },
+          { "label": "Decimal", "call": "criar_lancamento('Livro', -39.9)", "expected": { "descricao": "Livro", "valor": -39.9, "tipo": "despesa" }, "visible": true },
+          { "label": "Teste adicional", "call": "criar_lancamento('Freela', 120)", "expected": { "descricao": "Freela", "valor": 120.0, "tipo": "receita" }, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Retorne um dicionário com as chaves exatas pedidas na descrição.",
+      "Use `.strip()` no campo de texto para remover espaços das pontas.",
+      "Na condição booleana, teste `minutos <= 30` (Tema 1) ou `v >= 0` (Tema 2)."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Fábrica limpa de registro",
+      "code": "def criar_sessao(assunto, minutos):\n    return {\"assunto\": assunto.strip(), \"minutos\": minutos, \"curta\": minutos <= 30}"
+    }
+  ]
+}

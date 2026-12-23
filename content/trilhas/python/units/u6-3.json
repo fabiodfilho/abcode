@@ -1,0 +1,144 @@
+{
+  "id": "py-m6-u63",
+  "unit_code": "U6.3",
+  "module_id": "m6",
+  "module_title": "Módulo 6 — Persistência, Exceções e Mundo Real",
+  "module_order": 6,
+  "order": 25,
+  "slug": "u6-3-pep8-boas-praticas",
+  "title": "Boas práticas (PEP 8), refatoração e Projeto M6",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática ativa + Refatoração guiada & Projeto M6",
+  "competencies": ["arquitetura_projetos", "colaboracao_aberta"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai aplicar convenções PEP 8, nomes semânticos em snake_case e refatorar código confuso em funções limpas prontas para revisão por pares.",
+  "spaced_warmup": [
+    {
+      "id": "w-m6-3",
+      "prompt": "Revisão da U6.2: qual parâmetro do `json.dumps()` preserva acentos em português?",
+      "options": [
+        { "id": "a", "label": "ensure_ascii=False", "correct": true },
+        { "id": "b", "label": "ascii_only=True", "correct": false },
+        { "id": "c", "label": "utf8=False", "correct": false }
+      ],
+      "feedback": "ensure_ascii=False mantém caracteres UTF-8 legíveis."
+    }
+  ],
+  "context_pbl": "Um script antigo da cidade funciona, mas usa variáveis `x`, `y`, `z` e mistura cálculo com impressão. Precisamos refatorá-lo no padrão PEP 8 antes de publicar.",
+  "narrative_bito": "Código bom é código que outra pessoa (ou você mesmo daqui a 6 meses!) consegue ler em segundos sem decifrar enigmas.",
+  "explanation": "A **PEP 8** é o guia oficial de estilo de Python:\n\n- **Indentação:** sempre 4 espaços.\n- **Nomes claros:** funções e variáveis em `snake_case` (`calcular_desconto`, nunca `f1`).\n- **Funções curtas e puras:** cada função faz uma tarefa bem definida e documentada com docstring (`\"\"\"...\"\"\"`).",
+  "notional_machine": "Refatoração Segura: melhorar a estrutura e legibilidade interna do código SEM alterar o comportamento aprovado pelos testes.",
+  "micro_video": {
+    "title": "Checklist PEP 8 e ambiente local acessível (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Nomes claros em snake_case e docstrings." },
+      { "time": "02:10", "text": "Dica de ambiente local: Python + VS Code Screen Reader Mode." }
+    ]
+  },
+  "glossary_terms": ["def", "indentacao", "assert"],
+  "worked_example": {
+    "title": "Antes vs. Depois de uma refatoração PEP 8",
+    "code": "# Submeta 1: Função bem nomeada com docstring clara\ndef calcular_total_com_desconto(preco, desconto_pct):\n    \"\"\"Aplica desconto percentual válido (0 a 100) ao preço.\"\"\"\n    # Submeta 2: Proteger limite e calcular com clareza\n    desconto = max(0, min(100, desconto_pct))\n    return round(preco * (1 - desconto / 100), 2)\n\nprint(calcular_total_com_desconto(100, 15))",
+    "trace_table": {
+      "caption": "Rastreamento da função refatorada",
+      "rows": [
+        { "step": 1, "line": 5, "action": "desconto = max(0, min(100, 15))", "result": "15 dentro da faixa", "state": "desconto = 15", "next": "Linha 6" },
+        { "step": 2, "line": 6, "action": "round(100 * 0.85, 2)", "result": "85.0", "state": "Retorna 85.0", "next": "Linha 8" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Na função acima, o que `calcular_total_com_desconto(100, 150)` retorna graças à proteção `min(100, ...)`?",
+      "options": [
+        { "id": "a", "label": "0.0 (limita o desconto em 100%, evitando preço negativo)", "correct": true },
+        { "id": "b", "label": "-50.0", "correct": false },
+        { "id": "c", "label": "100.0", "correct": false }
+      ],
+      "explanation": "Limitar fronteiras (0 a 100) protege regras de negócio contra dados fora da faixa."
+    },
+    "run": {
+      "starter_code": "def calcular_total_com_desconto(preco, desconto_pct):\n    desconto = max(0, min(100, desconto_pct))\n    return round(preco * (1 - desconto / 100), 2)\n\nprint(calcular_total_com_desconto(100, 15))\nprint(calcular_total_com_desconto(100, 150))\n",
+      "note": "Execute e veja como o limite evita preços negativos."
+    },
+    "investigate": {
+      "prompt": "Qual critério NÃO faz parte de uma boa revisão de código por pares?",
+      "options": [
+        { "id": "a", "label": "Criticar a pessoa autora em vez de sugerir melhorias objetivas no código", "correct": true },
+        { "id": "b", "label": "Verificar clareza de nomes e casos de fronteira", "correct": false },
+        { "id": "c", "label": "Confirmar tratamento específico de exceções", "correct": false }
+      ],
+      "explanation": "Revisões construtivas focam sempre no código, nunca na pessoa."
+    },
+    "modify": {
+      "prompt": "Refatore a função `calcular_imc_categoria(peso, altura)` para retornar `\"Altura inválida\"` se `altura <= 0`, ou o IMC arredondado com 1 casa decimal.",
+      "starter_code": "def calcular_imc_categoria(peso, altura):\n    return round(peso / (altura * altura), 1)\n",
+      "solution_code": "def calcular_imc_categoria(peso, altura):\n    if altura <= 0:\n        return \"Altura inválida\"\n    return round(peso / (altura * altura), 1)\n",
+      "tests": [
+        { "label": "Valores válidos", "call": "calcular_imc_categoria(70, 1.75)", "expected": 22.9 },
+        { "label": "Altura zero", "call": "calcular_imc_categoria(70, 0)", "expected": "Altura inválida" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene a função limpa em PEP 8 que normaliza um nome de função para snake_case.",
+    "blocks": [
+      { "id": "b1", "code": "def para_snake_case(texto):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "palavras = texto.strip().lower().split()", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "return \"_\".join(palavras)", "indent": 4, "correct_order": 2 },
+      { "id": "d1", "code": "def ParaSnakeCase(TEXTO):", "indent": 0, "distractor": true, "feedback": "Na PEP 8, funções e parâmetros usam snake_case em minúsculas (para_snake_case)." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M6 — Escolha uma função limpa e resiliente com JSON/validação para o Cofre de Dados:",
+    "options": [
+      {
+        "id": "persistir_tarefa",
+        "title": "Opção A — Adicionar Tarefa em JSON",
+        "description": "Implemente `adicionar_tarefa_json(texto_json, titulo)` que lê uma lista JSON (ou usa `[]` se inválido), acrescenta `{\"titulo\": titulo.strip(), \"feita\": False}` e devolve a nova string JSON com `ensure_ascii=False`.",
+        "starter_code": "import json\n\ndef adicionar_tarefa_json(texto_json, titulo):\n    pass\n",
+        "solution_code": "import json\n\ndef adicionar_tarefa_json(texto_json, titulo):\n    try:\n        tarefas = json.loads(texto_json)\n        if not isinstance(tarefas, list):\n            tarefas = []\n    except json.JSONDecodeError:\n        tarefas = []\n    tarefas.append({\"titulo\": titulo.strip(), \"feita\": False})\n    return json.dumps(tarefas, ensure_ascii=False)\n",
+        "tests": [
+          { "label": "Lista vazia", "call": "len(json.loads(adicionar_tarefa_json('[]', 'Estudar PEP 8')))", "expected": 1, "visible": true },
+          { "label": "Preserva acentos", "call": "'Revisão' in adicionar_tarefa_json('[]', '  Revisão  ')", "expected": true, "visible": true },
+          { "label": "Recupera JSON corrompido", "call": "len(json.loads(adicionar_tarefa_json('{erro', 'Nova')))", "expected": 1, "visible": true },
+          { "label": "Mantém itens anteriores", "call": "len(json.loads(adicionar_tarefa_json('[{\"titulo\":\"A\",\"feita\":true}]', 'B')))", "expected": 2, "visible": true },
+          { "label": "Teste adicional", "call": "json.loads(adicionar_tarefa_json('[]', 'Testar'))[0]['feita']", "expected": false, "visible": false }
+        ]
+      },
+      {
+        "id": "validar_nome_pep8",
+        "title": "Opção B — Auditor de Nomes PEP 8",
+        "description": "Implemente `nome_valido_pep8(nome)` que retorna `True` se o nome for não vazio, todo em minúsculas, sem espaços e começar com letra (`.isalpha()`).",
+        "starter_code": "def nome_valido_pep8(nome):\n    pass\n",
+        "solution_code": "def nome_valido_pep8(nome):\n    if not nome or \" \" in nome:\n        return False\n    return nome == nome.lower() and nome[0].isalpha()\n",
+        "tests": [
+          { "label": "snake_case válido", "call": "nome_valido_pep8('calcular_total')", "expected": true, "visible": true },
+          { "label": "Com maiúscula", "call": "nome_valido_pep8('CalcularTotal')", "expected": false, "visible": true },
+          { "label": "Com espaço", "call": "nome_valido_pep8('calcular total')", "expected": false, "visible": true },
+          { "label": "Começa com número", "call": "nome_valido_pep8('1_total')", "expected": false, "visible": true },
+          { "label": "Teste adicional (vazio)", "call": "nome_valido_pep8('')", "expected": false, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Na Opção A, trate `json.JSONDecodeError` inicializando `tarefas = []`.",
+      "Use `titulo.strip()` e `json.dumps(tarefas, ensure_ascii=False)`.",
+      "Na Opção B, confira `nome == nome.lower()`, `\" \" not in nome` e `nome[0].isalpha()`."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Persistência resiliente em JSON",
+      "code": "import json\n\ndef adicionar_tarefa_json(texto_json, titulo):\n    try:\n        tarefas = json.loads(texto_json)\n    except json.JSONDecodeError:\n        tarefas = []\n    tarefas.append({\"titulo\": titulo.strip(), \"feita\": False})\n    return json.dumps(tarefas, ensure_ascii=False)"
+    }
+  ]
+}

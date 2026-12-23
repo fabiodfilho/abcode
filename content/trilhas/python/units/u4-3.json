@@ -1,0 +1,145 @@
+{
+  "id": "py-m4-u43",
+  "unit_code": "U4.3",
+  "module_id": "m4",
+  "module_title": "Módulo 4 — Decomposição, Funções e Depuração",
+  "module_order": 4,
+  "order": 17,
+  "slug": "u4-3-depuracao-4-passos",
+  "title": "Depuração em 4 passos (Clínica de Bugs)",
+  "estimated_minutes": 40,
+  "active_ratio_note": "80% prática depurando 3 códigos quebrados reais",
+  "competencies": ["depuracao_testes", "leitura_rastreamento"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai aplicar o método de Depuração em 4 Passos para ler tracebacks em português e consertar bugs de sintaxe, tipo e lógica.",
+  "spaced_warmup": [
+    {
+      "id": "w-m4-3",
+      "prompt": "Revisão de U4.2: qual erro ocorre ao tentar ler e alterar uma variável global dentro de uma função sem passá-la como parâmetro?",
+      "options": [
+        { "id": "a", "label": "UnboundLocalError", "correct": true },
+        { "id": "b", "label": "ZeroDivisionError", "correct": false },
+        { "id": "c", "label": "KeyError", "correct": false }
+      ],
+      "feedback": "Quando uma variável recebe atribuição dentro da função, o Python a considera local; lê-la antes da atribuição gera UnboundLocalError."
+    }
+  ],
+  "context_pbl": "Errar faz parte da rotina de quem programa! Na Clínica de Bugs de hoje, você recebeu 3 funções quebradas de colegas — cada uma com um defeito clássico (TypeError, ZeroDivisionError/lógica e IndexError).",
+  "narrative_bito": "Quando um erro aparecer, respire fundo e siga os 4 passos: 1) Leia a última linha do erro; 2) Vá na linha indicada; 3) Inspecione o valor/tipo; 4) Teste uma mudança pequena.",
+  "explanation": "**Método de Depuração em 4 Passos:**\n1. **Ler o tipo e a mensagem (última linha do traceback):** diz *o quê* deu errado (ex.: `TypeError`, `NameError`, `IndexError`).\n2. **Localizar a linha exata:** verifique a linha indicada e a linha imediatamente acima.\n3. **Inspecionar valores e tipos:** use `print()` temporário ou `type(variavel)` para ver o que realmente chegou.\n4. **Corrigir e retestar casos de fronteira:** verifique listas vazias, zeros e strings numéricas.",
+  "notional_machine": "Detetive de Pistas: o traceback não é uma bronca — é um mapa que aponta exatamente a linha e o tipo de pista que quebrou.",
+  "micro_video": {
+    "title": "Clínica de Bugs: lendo tracebacks sem medo",
+    "url": "",
+    "duration_seconds": 255,
+    "status": "Microvídeo em produção — veja o tradutor de erros em ação no editor abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Como ler um traceback de baixo para cima." },
+      { "time": "02:10", "text": "Diferença entre erro de sintaxe, erro em execução e bug lógico." }
+    ]
+  },
+  "glossary_terms": ["depuracao", "assert", "def", "return"],
+  "worked_example": {
+    "title": "Diagnosticando e corrigindo um TypeError + ZeroDivisionError",
+    "code": "# Submeta 1: Receber lista de valores possivelmente vazia\ndef media_segura(valores):\n    # Submeta 2: Proteger divisão por zero (fronteira lista vazia)\n    if len(valores) == 0:\n        return 0.0\n    # Submeta 3: Converter cada item para float antes de somar\n    total = 0.0\n    for v in valores:\n        total += float(v)\n    return round(total / len(valores), 2)\n\nprint(media_segura(['8', '10']))",
+    "trace_table": {
+      "caption": "Rastreamento da depuração preventiva em media_segura([])",
+      "rows": [
+        { "step": 1, "line": 4, "action": "Testa len([]) == 0", "result": "True", "state": "valores = []", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "return 0.0", "result": "Evita ZeroDivisionError", "state": "Retorna 0.0", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual exceção o código abaixo dispara?\nlista = [10, 20, 30]\nprint(lista[3])",
+      "options": [
+        { "id": "a", "label": "IndexError (os índices válidos são 0, 1 e 2)", "correct": true },
+        { "id": "b", "label": "NameError", "correct": false },
+        { "id": "c", "label": "Imprime 30", "correct": false }
+      ],
+      "explanation": "Em Python, índices começam em 0. Uma lista de tamanho 3 só tem índices 0, 1 e 2; pedir o índice 3 causa IndexError."
+    },
+    "run": {
+      "starter_code": "lista = [10, 20, 30]\nprint(lista[3])\n",
+      "note": "Execute propositalmente para ver nosso Tradutor Pedagógico de Erros em pt-BR explicar o IndexError!"
+    },
+    "investigate": {
+      "prompt": "No Método de Depuração em 4 Passos, por onde devemos começar a ler um traceback?",
+      "options": [
+        { "id": "a", "label": "Pela última linha (tipo da exceção e mensagem) e depois pela linha de código indicada", "correct": true },
+        { "id": "b", "label": "Apagando todo o arquivo e recomeçando do zero", "correct": false },
+        { "id": "c", "label": "Ignorando a mensagem e chutando valores", "correct": false }
+      ],
+      "explanation": "A última linha traz o nome exato do erro e sua causa; ler com calma economiza muito tempo."
+    },
+    "modify": {
+      "prompt": "Conserte o Bug #1 (TypeError): a função somar_precos_texto(lista) falha ao somar strings. Converta cada valor para float e arredonde em 2 casas.",
+      "starter_code": "def somar_precos_texto(lista):\n    total = 0\n    for preco in lista:\n        total += preco\n    return round(total, 2)\n",
+      "solution_code": "def somar_precos_texto(lista):\n    total = 0.0\n    for preco in lista:\n        total += float(preco)\n    return round(total, 2)\n",
+      "tests": [
+        { "label": "Lista de textos decimais", "call": "somar_precos_texto(['10.50', '4.25'])", "expected": 14.75 },
+        { "label": "Lista vazia", "call": "somar_precos_texto([])", "expected": 0.0 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os 4 passos oficiais da Depuração sem Pânico (Clínica de Bugs).",
+    "blocks": [
+      { "id": "b1", "code": "# 1. Ler a última linha do traceback (tipo e causa)", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "# 2. Conferir a linha indicada e a linha anterior", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "# 3. Inspecionar valores e tipos com print() ou tabela", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "# 4. Fazer uma correção pequena e retestar fronteiras", "indent": 0, "correct_order": 3 },
+      { "id": "d1", "code": "# Mudar 5 linhas ao mesmo tempo sem ler o erro", "indent": 0, "distractor": true, "feedback": "Alterar várias partes às cegas dificulta descobrir qual linha causava o defeito." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Clínica de Bugs — Escolha 1 dos 2 pacotes de código quebrado e conserte TODOS os defeitos:",
+    "options": [
+      {
+        "id": "clinica_3_bugs",
+        "title": "Opção A — Consertar os 3 Bugs Clássicos",
+        "description": "O código inicial tem 3 bugs: (1) ultimo_item falha em lista vazia (IndexError), (2) dividir_seguro falha quando b == 0 (ZeroDivisionError) e (3) dobro_texto concatena texto em vez de dobrar número. Corrija as 3 funções!",
+        "starter_code": "def ultimo_item(lista):\n    return lista[len(lista)]\n\ndef dividir_seguro(a, b):\n    return a / b\n\ndef dobro_texto(numero_texto):\n    return numero_texto * 2\n",
+        "solution_code": "def ultimo_item(lista):\n    if len(lista) == 0:\n        return None\n    return lista[-1]\n\ndef dividir_seguro(a, b):\n    if b == 0:\n        return None\n    return a / b\n\ndef dobro_texto(numero_texto):\n    return int(numero_texto) * 2\n",
+        "tests": [
+          { "label": "Bug 1: último item normal", "call": "ultimo_item(['a', 'b', 'c'])", "expected": "c", "visible": true },
+          { "label": "Bug 1: lista vazia retorna None", "call": "ultimo_item([])", "expected": null, "visible": true },
+          { "label": "Bug 2: divisão por zero retorna None", "call": "dividir_seguro(10, 0)", "expected": null, "visible": true },
+          { "label": "Bug 3: dobro numérico de texto", "call": "dobro_texto('7')", "expected": 14, "visible": true },
+          { "label": "Teste adicional: divisão normal", "call": "dividir_seguro(10, 2)", "expected": 5.0, "visible": false }
+        ]
+      },
+      {
+        "id": "clinica_boletim",
+        "title": "Opção B — Consertar Boletim Bugado",
+        "description": "Corrija calcular_situacao(notas) que tem 3 bugs: lista vazia quebra com ZeroDivisionError, notas como texto geram TypeError e a ordem dos elif estava invertida (>= 5 antes de >= 7). Retorne \"Sem notas\", \"Aprovado\" (>= 7), \"Recuperação\" (>= 5) ou \"Reprovado\" (< 5).",
+        "starter_code": "def calcular_situacao(notas):\n    soma = 0\n    for n in notas:\n        soma += n\n    media = soma / len(notas)\n    if media >= 5:\n        return \"Recuperação\"\n    elif media >= 7:\n        return \"Aprovado\"\n    else:\n        return \"Reprovado\"\n",
+        "solution_code": "def calcular_situacao(notas):\n    if len(notas) == 0:\n        return \"Sem notas\"\n    soma = 0.0\n    for n in notas:\n        soma += float(n)\n    media = soma / len(notas)\n    if media >= 7:\n        return \"Aprovado\"\n    elif media >= 5:\n        return \"Recuperação\"\n    else:\n        return \"Reprovado\"\n",
+        "tests": [
+          { "label": "Lista vazia", "call": "calcular_situacao([])", "expected": "Sem notas", "visible": true },
+          { "label": "Aprovado com textos", "call": "calcular_situacao(['8', '7'])", "expected": "Aprovado", "visible": true },
+          { "label": "Recuperação na fronteira 5", "call": "calcular_situacao([5, 5])", "expected": "Recuperação", "visible": true },
+          { "label": "Reprovado", "call": "calcular_situacao([3, 4])", "expected": "Reprovado", "visible": true },
+          { "label": "Teste adicional (média 7.0 exata)", "call": "calcular_situacao([6, 8])", "expected": "Aprovado", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Leia os testes um por um: cada caso mostra exatamente qual bug precisa ser corrigido.",
+      "Para o último item de uma lista não vazia, use lista[-1] (ou lista[len(lista) - 1]).",
+      "Sempre valide fronteiras (len(lista) == 0 ou b == 0) no topo da função antes do cálculo."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "3 funções corrigidas com guardas de fronteira",
+      "code": "def ultimo_item(lista):\n    return lista[-1] if lista else None\n\ndef dividir_seguro(a, b):\n    return None if b == 0 else a / b\n\ndef dobro_texto(numero_texto):\n    return int(numero_texto) * 2"
+    }
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "py-m6-u61",
+  "unit_code": "U6.1",
+  "module_id": "m6",
+  "module_title": "Módulo 6 — Persistência, Exceções e Mundo Real",
+  "module_order": 6,
+  "order": 23,
+  "slug": "u6-1-excecoes-try-except",
+  "title": "Tratamento específico com try/except",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática ativa — Semana 7 (Cofre de Dados Resiliente)",
+  "competencies": ["depuracao_testes", "logica_fluxo"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai proteger seu código contra entradas inválidas usando try/except específico (ValueError, ZeroDivisionError) sem mascarar bugs com except genérico.",
+  "spaced_warmup": [
+    {
+      "id": "w-m6-1",
+      "prompt": "Revisão da Semana 6 (U5.4): qual método evita KeyError ao ler um dicionário?",
+      "options": [
+        { "id": "a", "label": "dicionario.get(chave, padrao)", "correct": true },
+        { "id": "b", "label": "dicionario.pop()", "correct": false },
+        { "id": "c", "label": "dicionario.append()", "correct": false }
+      ],
+      "feedback": ".get() devolve um valor padrão seguro quando a chave não existe."
+    }
+  ],
+  "context_pbl": "O Cofre de Dados da Cidade recebe valores digitados por moradores. Se alguém digitar \"dez\" em vez de \"10\", o sistema deve devolver uma resposta amigável em vez de quebrar.",
+  "narrative_bito": "Regra de ouro do engenheiro resiliente: capture SEMPRE a exceção específica (`except ValueError:`) — nunca um `except:` vazio que esconde bugs reais!",
+  "explanation": "O bloco `try / except` permite tentar uma operação arriscada (como converter texto do usuário em número) e reagir de forma limpa quando uma **exceção específica** acontece (`ValueError`, `ZeroDivisionError`, `KeyError`).",
+  "notional_machine": "Rede de Segurança Seletiva: o `try` executa o código normal; se ocorrer exatamente o erro listado no `except`, o fluxo desvia para o plano B seguro.",
+  "micro_video": {
+    "title": "try/except sem esconder bugs (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Quando prevenir com if vs. capturar com try/except." },
+      { "time": "02:00", "text": "Por que evitar except genérico." }
+    ]
+  },
+  "glossary_terms": ["valueerror", "zerodivisionerror", "depuracao"],
+  "worked_example": {
+    "title": "Conversão segura de texto para número",
+    "code": "# Submeta 1: Tentar converter o texto\ndef ler_inteiro(texto):\n    try:\n        return int(texto)\n    # Submeta 2: Tratar apenas ValueError\n    except ValueError:\n        return None\n\nprint(ler_inteiro(\"42\"), ler_inteiro(\"abc\"))",
+    "trace_table": {
+      "caption": "Rastreamento de try/except com entrada válida e inválida",
+      "rows": [
+        { "step": 1, "line": 4, "action": "int('42')", "result": "Sucesso -> 42", "state": "Pula except", "next": "Retorna 42" },
+        { "step": 2, "line": 4, "action": "int('abc')", "result": "Dispara ValueError", "state": "Entra no except", "next": "Retorna None" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "O que `ler_inteiro(\"15\")` e `ler_inteiro(\"quinze\")` retornam no exemplo acima?",
+      "options": [
+        { "id": "a", "label": "15 e None", "correct": true },
+        { "id": "b", "label": "15 e 0", "correct": false },
+        { "id": "c", "label": "Ambos retornam None", "correct": false }
+      ],
+      "explanation": "\"15\" converte para 15; \"quinze\" dispara ValueError e cai no except que devolve None."
+    },
+    "run": {
+      "starter_code": "def ler_inteiro(texto):\n    try:\n        return int(texto)\n    except ValueError:\n        return None\n\nprint(ler_inteiro(\"15\"))\nprint(ler_inteiro(\"quinze\"))\n",
+      "note": "Execute e observe que o programa não trava com entrada inválida."
+    },
+    "investigate": {
+      "prompt": "Qual o risco de escrever `except:` sem indicar o tipo de erro?",
+      "options": [
+        { "id": "a", "label": "Esconde erros de digitação (NameError) ou de lógica que deveriam aparecer durante o desenvolvimento", "correct": true },
+        { "id": "b", "label": "Não tem nenhum risco", "correct": false },
+        { "id": "c", "label": "Deixa o print em inglês", "correct": false }
+      ],
+      "explanation": "Sempre especifique o erro esperado (ex.: ValueError, ZeroDivisionError)."
+    },
+    "modify": {
+      "prompt": "Implemente `dividir_seguro(a, b)` tratando `ZeroDivisionError` para retornar `None` quando `b == 0`.",
+      "starter_code": "def dividir_seguro(a, b):\n    return a / b\n",
+      "solution_code": "def dividir_seguro(a, b):\n    try:\n        return a / b\n    except ZeroDivisionError:\n        return None\n",
+      "tests": [
+        { "label": "Divisão normal", "call": "dividir_seguro(10, 2)", "expected": 5.0 },
+        { "label": "Divisão por zero", "call": "dividir_seguro(10, 0)", "expected": null }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte a função de conversão segura para decimal (float).",
+    "blocks": [
+      { "id": "b1", "code": "def ler_preco(texto):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "try:", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "return float(texto.replace(\",\", \".\"))", "indent": 8, "correct_order": 2 },
+      { "id": "b4", "code": "except ValueError:", "indent": 4, "correct_order": 3 },
+      { "id": "b5", "code": "return 0.0", "indent": 8, "correct_order": 4 },
+      { "id": "d1", "code": "except:", "indent": 4, "distractor": true, "feedback": "Evite except genérico! Especifique `except ValueError:` para capturar apenas falha de conversão." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um validador resiliente para o Cofre de Dados:",
+    "options": [
+      {
+        "id": "media_segura",
+        "title": "Opção A — Calculadora de Média Resiliente",
+        "description": "Implemente `media_segura(textos)` que recebe uma lista de strings (ex.: `['10', 'erro', '20']`), ignora textos que gerem `ValueError` ao converter com `float()` e retorna a média dos válidos (ou `0.0` se nenhum for válido).",
+        "starter_code": "def media_segura(textos):\n    pass\n",
+        "solution_code": "def media_segura(textos):\n    validos = []\n    for t in textos:\n        try:\n            validos.append(float(t))\n        except ValueError:\n            continue\n    if not validos:\n        return 0.0\n    return sum(validos) / len(validos)\n",
+        "tests": [
+          { "label": "Com texto inválido no meio", "call": "media_segura(['10', 'abc', '20'])", "expected": 15.0, "visible": true },
+          { "label": "Todos válidos", "call": "media_segura(['5', '15'])", "expected": 10.0, "visible": true },
+          { "label": "Nenhum válido", "call": "media_segura(['x', 'y'])", "expected": 0.0, "visible": true },
+          { "label": "Lista vazia", "call": "media_segura([])", "expected": 0.0, "visible": true },
+          { "label": "Teste adicional", "call": "media_segura(['2.5', '7.5', 'n/a'])", "expected": 5.0, "visible": false }
+        ]
+      },
+      {
+        "id": "taxa_segura",
+        "title": "Opção B — Divisão de Orçamento Segura",
+        "description": "Implemente `dividir_texto(total_str, pessoas_str)` que converte ambos com `float()`/`int()` e retorna `total / pessoas`, devolvendo `None` em caso de `ValueError` ou `ZeroDivisionError`.",
+        "starter_code": "def dividir_texto(total_str, pessoas_str):\n    pass\n",
+        "solution_code": "def dividir_texto(total_str, pessoas_str):\n    try:\n        return float(total_str) / int(pessoas_str)\n    except (ValueError, ZeroDivisionError):\n        return None\n",
+        "tests": [
+          { "label": "Válido", "call": "dividir_texto('100', '4')", "expected": 25.0, "visible": true },
+          { "label": "Divisão por zero", "call": "dividir_texto('100', '0')", "expected": null, "visible": true },
+          { "label": "Texto inválido", "call": "dividir_texto('cem', '2')", "expected": null, "visible": true },
+          { "label": "Decimal", "call": "dividir_texto('15.0', '3')", "expected": 5.0, "visible": true },
+          { "label": "Teste adicional", "call": "dividir_texto('50', 'abc')", "expected": null, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Use `try: ... except ValueError:` dentro do laço para pular apenas itens inválidos.",
+      "Proteja a divisão final conferindo `if not validos: return 0.0`.",
+      "Você pode capturar mais de uma exceção com `except (ValueError, ZeroDivisionError):`."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Tratamento específico com ValueError",
+      "code": "def media_segura(textos):\n    validos = []\n    for t in textos:\n        try:\n            validos.append(float(t))\n        except ValueError:\n            continue\n    return sum(validos) / len(validos) if validos else 0.0"
+    }
+  ]
+}

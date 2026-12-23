@@ -129,7 +129,7 @@ document.addEventListener('DOMContentLoaded', async () => {
       panel.classList.toggle('hidden', !match);
       panel.classList.remove('flex', 'grid');
       if (match) {
-        panel.classList.add(name === 'users' ? 'flex' : 'grid');
+        panel.classList.add(name === 'users' || name === 'pedagogy' ? 'flex' : 'grid');
         replayAnimation(panel, 'ab-tab-enter');
         revealWithin(panel);
       }
@@ -753,14 +753,208 @@ document.addEventListener('DOMContentLoaded', async () => {
     }
   }
 
+  const metricRegisteredEl = document.getElementById('metric-registered');
+  const metricActiveEl = document.getElementById('metric-active');
+  const metricIntentionalEl = document.getElementById('metric-intentional');
+  const metricD0El = document.getElementById('metric-d0-runs');
+  const repeatedErrorsListEl = document.getElementById('admin-repeated-errors-list');
+  const pulseSummaryListEl = document.getElementById('admin-pulse-summary-list');
+  const a11yReportsListEl = document.getElementById('admin-a11y-reports-list');
+  const glossaryForm = document.getElementById('admin-glossary-form');
+  const glossaryListEl = document.getElementById('admin-glossary-list');
+  const glossaryCountEl = document.getElementById('admin-glossary-count');
+
+  let pedagogicalMetrics = null;
+  let glossaryTerms = [];
+
+  function renderPedagogyAndGlossary() {
+    if (pedagogicalMetrics) {
+      const {
+        funnel,
+        d0_guest_runs: d0Runs,
+        repeated_errors: repErrs,
+        pulse_by_unit: pulses,
+        accessibility_reports: reports,
+      } = pedagogicalMetrics;
+      if (metricRegisteredEl) metricRegisteredEl.textContent = String(funnel?.registered ?? 0);
+      if (metricActiveEl) metricActiveEl.textContent = String(funnel?.active ?? 0);
+      if (metricIntentionalEl) metricIntentionalEl.textContent = String(funnel?.intentional ?? 0);
+      if (metricD0El) metricD0El.textContent = String(d0Runs ?? 0);
+
+      if (repeatedErrorsListEl) {
+        repeatedErrorsListEl.textContent = '';
+        if (!repErrs || repErrs.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'text-[13px] text-sub contrast:text-hc-sub';
+          empty.textContent = 'Nenhum erro repetido (>= 4 consecutivos) registrado até o momento.';
+          repeatedErrorsListEl.append(empty);
+        } else {
+          for (const item of repErrs) {
+            const row = document.createElement('div');
+            row.className =
+              'flex items-center justify-between gap-2 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-[13px] contrast:border-hc-line contrast:bg-hc-canvas';
+            const left = document.createElement('span');
+            left.className = 'font-medium text-ink contrast:text-hc-ink';
+            left.textContent = `${item.unit_code || 'Geral'} · ${item.error_type}`;
+            const right = document.createElement('span');
+            right.className = 'rounded-full bg-aura-rose px-2.5 py-0.5 text-[11.5px] font-semibold text-[#881337]';
+            right.textContent = `${item.occurrences}x`;
+            row.append(left, right);
+            repeatedErrorsListEl.append(row);
+          }
+        }
+      }
+
+      if (pulseSummaryListEl) {
+        pulseSummaryListEl.textContent = '';
+        if (!pulses || pulses.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'text-[13px] text-sub contrast:text-hc-sub';
+          empty.textContent = 'Nenhum micro-pulso enviado pelos alunos ainda.';
+          pulseSummaryListEl.append(empty);
+        } else {
+          for (const item of pulses) {
+            const row = document.createElement('div');
+            row.className =
+              'flex flex-col gap-1 rounded-xl border border-line bg-canvas px-3.5 py-2.5 text-[13px] contrast:border-hc-line contrast:bg-hc-canvas';
+            const top = document.createElement('div');
+            top.className = 'flex flex-wrap items-center justify-between gap-2 font-semibold text-ink contrast:text-hc-ink';
+            top.textContent = `${item.unit_code} · Clareza ${item.avg_clarity}/5 (${item.responses} resp.)`;
+            const heavyRatio = item.responses > 0 ? item.pesado_demais / item.responses : 0;
+            if (heavyRatio > 0.3) {
+              const alertBadge = document.createElement('span');
+              alertBadge.className =
+                'rounded-full bg-aura-rose px-2.5 py-0.5 text-[11px] font-semibold text-[#881337]';
+              alertBadge.textContent = '⚠ >30% Pesado demais: adicionar exemplo resolvido';
+              top.append(alertBadge);
+            }
+            const sub = document.createElement('p');
+            sub.className = 'text-[12px] text-sub contrast:text-hc-sub';
+            sub.textContent = `Fácil: ${item.muito_facil} · Na medida: ${item.na_medida} · Pesado: ${item.pesado_demais}`;
+            row.append(top, sub);
+            pulseSummaryListEl.append(row);
+          }
+        }
+      }
+
+      if (a11yReportsListEl) {
+        a11yReportsListEl.textContent = '';
+        if (!reports || reports.length === 0) {
+          const empty = document.createElement('p');
+          empty.className = 'py-3 text-[13px] text-sub contrast:text-hc-sub';
+          empty.textContent = 'Nenhum relato de barreira de acessibilidade aberto.';
+          a11yReportsListEl.append(empty);
+        } else {
+          for (const rep of reports) {
+            const row = document.createElement('div');
+            row.className = 'flex flex-col justify-between gap-3 py-3.5 sm:flex-row sm:items-center';
+
+            const info = document.createElement('div');
+            const title = document.createElement('p');
+            title.className = 'text-[13.5px] font-medium text-ink contrast:text-hc-ink';
+            title.textContent = rep.description;
+            const meta = document.createElement('p');
+            meta.className = 'mt-0.5 text-[12px] text-sub contrast:text-hc-sub';
+            meta.textContent = `Página: ${rep.page_path}${rep.unit_code ? ` · Unidade: ${rep.unit_code}` : ''}`;
+            info.append(title, meta);
+
+            if (rep.libras_video_url) {
+              const link = document.createElement('a');
+              link.href = rep.libras_video_url;
+              link.target = '_blank';
+              link.rel = 'noopener noreferrer';
+              link.className = 'mt-1 inline-block text-[12px] font-medium text-ink underline contrast:text-hc-ink';
+              link.textContent = 'Vídeo em Libras enviado ↗';
+              info.append(link);
+            }
+
+            const statusSelect = document.createElement('select');
+            statusSelect.setAttribute('aria-label', `Status do relato ${rep.id}`);
+            statusSelect.className = 'editorial-input max-w-[155px] py-1.5 text-[12.5px]';
+            for (const opt of [
+              { value: 'aberto', label: 'Aberto' },
+              { value: 'em_analise', label: 'Em análise' },
+              { value: 'resolvido', label: 'Resolvido' },
+            ]) {
+              const o = document.createElement('option');
+              o.value = opt.value;
+              o.textContent = opt.label;
+              o.selected = rep.status === opt.value;
+              statusSelect.append(o);
+            }
+            statusSelect.addEventListener('change', async () => {
+              try {
+                await api.learning.updateAccessibilityReport(rep.id, statusSelect.value);
+                showToast('Status do relato atualizado.');
+              } catch (err) {
+                showToast(err.message, true);
+              }
+            });
+
+            row.append(info, statusSelect);
+            a11yReportsListEl.append(row);
+          }
+        }
+      }
+    }
+
+    if (glossaryCountEl) {
+      glossaryCountEl.textContent = `${glossaryTerms.length} termos`;
+    }
+    if (glossaryListEl) {
+      glossaryListEl.textContent = '';
+      for (const term of glossaryTerms) {
+        const row = document.createElement('div');
+        row.className = 'flex flex-col justify-between gap-2 py-3 sm:flex-row sm:items-start';
+
+        const info = document.createElement('div');
+        const head = document.createElement('p');
+        head.className = 'text-[13.5px] font-semibold text-ink contrast:text-hc-ink';
+        head.textContent = `${term.term} (${term.slug})`;
+        const def = document.createElement('p');
+        def.className = 'mt-0.5 text-[12.5px] text-sub contrast:text-hc-sub';
+        def.textContent = term.definition_plain;
+        const status = document.createElement('p');
+        status.className = 'mt-1 text-[11.5px] font-medium text-ink/80 contrast:text-hc-sub';
+        status.textContent = term.libras_video_url ? `Libras: ${term.libras_video_url}` : `Libras: ${term.libras_status}`;
+        info.append(head, def, status);
+
+        const delBtn = document.createElement('button');
+        delBtn.type = 'button';
+        delBtn.className =
+          'btn-tactile shrink-0 cursor-pointer rounded-full border border-line px-3 py-1 text-[11.5px] font-medium text-[#9f1239] hover:border-[#9f1239]';
+        delBtn.textContent = 'Remover';
+        delBtn.addEventListener('click', async () => {
+          try {
+            await api.learning.deleteGlossaryTerm(term.id);
+            showToast('Termo removido do glossário.');
+            await refreshAll();
+          } catch (err) {
+            showToast(err.message, true);
+          }
+        });
+
+        row.append(info, delBtn);
+        glossaryListEl.append(row);
+      }
+    }
+  }
+
   async function refreshAll() {
-    const tasks = [api.courses.list({ includeHidden: true }), api.lessons.list({ includeHidden: true })];
+    const tasks = [
+      api.courses.list({ includeHidden: true }),
+      api.lessons.list({ includeHidden: true }),
+      api.learning.adminMetrics().catch(() => null),
+      api.learning.glossary().catch(() => ({ terms: [] })),
+    ];
     if (currentUser.role === 'admin') {
       tasks.push(api.users.list());
     }
-    const [coursesRes, lessonsRes, usersRes] = await Promise.all(tasks);
+    const [coursesRes, lessonsRes, metricsRes, glossaryRes, usersRes] = await Promise.all(tasks);
     courses = coursesRes.courses;
     lessons = lessonsRes.lessons;
+    pedagogicalMetrics = metricsRes;
+    glossaryTerms = glossaryRes?.terms || [];
     allUsers = usersRes?.users || [];
 
     renderKPIs();
@@ -769,6 +963,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     renderLessons();
     renderInstructors();
     renderUsers();
+    renderPedagogyAndGlossary();
   }
 
   // --- Inicialização e verificação de acesso (mutuamente exclusivo) ---
@@ -969,6 +1164,31 @@ document.addEventListener('DOMContentLoaded', async () => {
       await api.users.create(payload);
       showToast('Usuário criado com sucesso.');
       userForm.reset();
+      await refreshAll();
+    } catch (err) {
+      showToast(err.message, true);
+    } finally {
+      setButtonLoading(submitBtn, false);
+    }
+  });
+
+  glossaryForm?.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    const submitBtn = glossaryForm.querySelector('button[type="submit"]');
+    const payload = {
+      slug: glossaryForm.elements.slug.value,
+      term: glossaryForm.elements.term.value,
+      python_keyword: glossaryForm.elements.python_keyword.value,
+      definition_plain: glossaryForm.elements.definition_plain.value,
+      example_code: glossaryForm.elements.example_code.value,
+      libras_video_url: glossaryForm.elements.libras_video_url.value,
+      libras_status: glossaryForm.elements.libras_status.value,
+    };
+    setButtonLoading(submitBtn, true, 'Salvando...');
+    try {
+      await api.learning.createGlossaryTerm(payload);
+      showToast('Termo salvo no Glossário Bilíngue.');
+      glossaryForm.reset();
       await refreshAll();
     } catch (err) {
       showToast(err.message, true);

@@ -1,0 +1,146 @@
+{
+  "id": "py-m4-u41",
+  "unit_code": "U4.1",
+  "module_id": "m4",
+  "module_title": "Módulo 4 — Decomposição, Funções e Depuração",
+  "module_order": 4,
+  "order": 15,
+  "slug": "u4-1-def-parametros-return",
+  "title": "Funções com def, parâmetros e return (print vs. return)",
+  "estimated_minutes": 40,
+  "active_ratio_note": "70% prática diferenciando print() de return",
+  "competencies": ["arquitetura_projetos", "leitura_rastreamento"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai criar funções reutilizáveis com def e parâmetros, compreendendo por que return devolve um valor utilizável enquanto print() apenas exibe texto e devolve None.",
+  "spaced_warmup": [
+    {
+      "id": "w-m4-1",
+      "prompt": "Revisão do M3: qual laço é preferido quando queremos percorrer todos os elementos de uma lista?",
+      "options": [
+        { "id": "a", "label": "for item in lista:", "correct": true },
+        { "id": "b", "label": "while True:", "correct": false },
+        { "id": "c", "label": "if item in lista:", "correct": false }
+      ],
+      "feedback": "O laço for percorre cada elemento automaticamente sem risco de esquecer o incremento."
+    }
+  ],
+  "context_pbl": "Você precisa calcular descontos em vários lugares de um sistema. Em vez de repetir a mesma fórmula dez vezes, criamos uma função que recebe o valor e devolve o resultado pronto para outros cálculos.",
+  "narrative_bito": "A confusão entre print() e return é uma das mais famosas em Python! Lembre: print() mostra na tela para humanos; return entrega o resultado de volta para o programa continuar calculando.",
+  "explanation": "Definimos uma função com `def nome(parametros):`.\n\n**`print()` vs. `return`:**\n- Uma função que só usa `print()` mostra texto na tela e devolve `None`.\n- Uma função com `return` entrega o valor calculado para quem a chamou (permitindo salvar em variáveis, somar e testar automaticamente) e encerra a função imediatamente.",
+  "notional_machine": "Oficina com Entrada e Saída: parâmetros entram pela porta de entrada; `return` entrega a peça pronta na bandeja de saída. Sem `return`, a bandeja volta vazia (`None`).",
+  "micro_video": {
+    "title": "print() vs. return na prática (4 min)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo em produção — teste a diferença no editor abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Anatomia de def, parâmetros e chamada." },
+      { "time": "02:00", "text": "Por que guardar resultado de função sem return produz None." }
+    ]
+  },
+  "glossary_terms": ["def", "parametro", "return", "print"],
+  "worked_example": {
+    "title": "Função reutilizável que retorna valor",
+    "code": "# Submeta 1: Definir a função com parâmetro preco\ndef aplicar_desconto_10(preco):\n    # Submeta 2: Calcular e devolver o novo valor com return\n    return round(preco * 0.9, 2)\n\n# Submeta 3: Reutilizar o retorno em outra conta\nvalor_a = aplicar_desconto_10(100)\nvalor_b = aplicar_desconto_10(50)\nprint(valor_a + valor_b)",
+    "trace_table": {
+      "caption": "Rastreamento de chamadas à função aplicar_desconto_10",
+      "rows": [
+        { "step": 1, "line": 2, "action": "def aplicar_desconto_10", "result": "Registra a função", "state": "Função definida", "next": "Linha 7" },
+        { "step": 2, "line": 7, "action": "Chama com preco = 100", "result": "Retorna 90.0", "state": "valor_a = 90.0", "next": "Linha 8" },
+        { "step": 3, "line": 8, "action": "Chama com preco = 50", "result": "Retorna 45.0", "state": "valor_a=90.0, valor_b=45.0", "next": "Linha 9" },
+        { "step": 4, "line": 9, "action": "print(90.0 + 45.0)", "result": "Exibe 135.0", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Qual valor será guardado na variável `x`?\ndef dobrar_errado(n):\n    print(n * 2)\n\nx = dobrar_errado(5)\nprint(\"x vale:\", x)",
+      "options": [
+        { "id": "a", "label": "None (a função imprimiu 10 na tela, mas não usou return)", "correct": true },
+        { "id": "b", "label": "10", "correct": false },
+        { "id": "c", "label": "5", "correct": false }
+      ],
+      "explanation": "Sem return explícito, toda função Python devolve None."
+    },
+    "run": {
+      "starter_code": "def dobrar_errado(n):\n    print(n * 2)\n\nx = dobrar_errado(5)\nprint(\"x vale:\", x)\n",
+      "note": "Execute e veja x valendo None!"
+    },
+    "investigate": {
+      "prompt": "O que acontece com qualquer linha escrita DEPOIS de um `return` dentro do mesmo bloco?",
+      "options": [
+        { "id": "a", "label": "Não é executada, pois return encerra a função imediatamente", "correct": true },
+        { "id": "b", "label": "É executada antes do return", "correct": false },
+        { "id": "c", "label": "Gera erro de sintaxe", "correct": false }
+      ],
+      "explanation": "Assim que o Python encontra return, ele sai da função devolvendo o valor."
+    },
+    "modify": {
+      "prompt": "Corrija calcular_area(largura, altura) trocando print por return.",
+      "starter_code": "def calcular_area(largura, altura):\n    print(largura * altura)\n",
+      "solution_code": "def calcular_area(largura, altura):\n    return largura * altura\n",
+      "tests": [
+        { "label": "Retângulo 4 x 5", "call": "calcular_area(4, 5)", "expected": 20 },
+        { "label": "Altura zero (fronteira)", "call": "calcular_area(10, 0)", "expected": 0 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte a função `saudar(nome)` que devolve a saudação formatada com return.",
+    "blocks": [
+      { "id": "b1", "code": "def saudar(nome):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "mensagem = f\"Olá, {nome}!\"", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "return mensagem", "indent": 4, "correct_order": 2 },
+      { "id": "d1", "code": "print(mensagem)", "indent": 4, "distractor": true, "feedback": "Usar print() no lugar de return faz a função devolver None em vez do texto!" }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um cenário para escrever uma função com parâmetros e return:",
+    "options": [
+      {
+        "id": "imc",
+        "title": "Opção A — Conversor de Minutos em Segundos",
+        "description": "Implemente para_segundos(horas, minutos) retornando o total de segundos inteiros.",
+        "starter_code": "def para_segundos(horas, minutos):\n    pass\n",
+        "solution_code": "def para_segundos(horas, minutos):\n    return horas * 3600 + minutos * 60\n",
+        "tests": [
+          { "label": "1 hora e 30 min", "call": "para_segundos(1, 30)", "expected": 5400, "visible": true },
+          { "label": "Apenas minutos", "call": "para_segundos(0, 5)", "expected": 300, "visible": true },
+          { "label": "Tudo zero (fronteira)", "call": "para_segundos(0, 0)", "expected": 0, "visible": true },
+          { "label": "2 horas exatas", "call": "para_segundos(2, 0)", "expected": 7200, "visible": true },
+          { "label": "Teste adicional", "call": "para_segundos(1, 1)", "expected": 3660, "visible": false }
+        ]
+      },
+      {
+        "id": "parcela",
+        "title": "Opção B — Valor de Parcela",
+        "description": "Implemente valor_parcela(total, parcelas) retornando round(total / parcelas, 2), ou 0.0 se parcelas <= 0.",
+        "starter_code": "def valor_parcela(total, parcelas):\n    pass\n",
+        "solution_code": "def valor_parcela(total, parcelas):\n    if parcelas <= 0:\n        return 0.0\n    return round(total / parcelas, 2)\n",
+        "tests": [
+          { "label": "Divisão exata", "call": "valor_parcela(300, 3)", "expected": 100.0, "visible": true },
+          { "label": "Divisão com centavos", "call": "valor_parcela(100, 3)", "expected": 33.33, "visible": true },
+          { "label": "Parcelas zero (proteção ZeroDivisionError)", "call": "valor_parcela(100, 0)", "expected": 0.0, "visible": true },
+          { "label": "Parcela única", "call": "valor_parcela(79.9, 1)", "expected": 79.9, "visible": true },
+          { "label": "Teste adicional", "call": "valor_parcela(250, 4)", "expected": 62.5, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Use return para devolver o número calculado, nunca apenas print().",
+      "Na Opção A: 1 hora = 3600 segundos e 1 minuto = 60 segundos.",
+      "Na Opção B: proteja `if parcelas <= 0: return 0.0` antes de dividir."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Retorno direto com cálculo claro",
+      "code": "def para_segundos(horas, minutos):\n    return horas * 3600 + minutos * 60"
+    }
+  ]
+}

@@ -10,13 +10,13 @@ import { config } from '../config/env.js';
 
 const CONTENT_SECURITY_POLICY = [
   "default-src 'self'",
-  "script-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net 'unsafe-inline' 'unsafe-eval'",
-  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://vlibras.gov.br",
-  "font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br",
+  "script-src 'self' https://vlibras.gov.br https://cdn.jsdelivr.net 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://vlibras.gov.br https://cdn.jsdelivr.net",
+  "font-src 'self' data: https://fonts.gstatic.com https://vlibras.gov.br https://cdn.jsdelivr.net",
   "img-src 'self' data: blob: https://images.higgs.ai https://vlibras.gov.br",
   "media-src 'self' blob: https:",
   "frame-src https://www.youtube.com https://www.youtube-nocookie.com https://player.vimeo.com https://vlibras.gov.br",
-  "connect-src 'self' ws: wss: https://images.higgs.ai https://vlibras.gov.br https://*.vlibras.gov.br",
+  "connect-src 'self' ws: wss: https://images.higgs.ai https://vlibras.gov.br https://*.vlibras.gov.br https://cdn.jsdelivr.net",
   "worker-src 'self' blob:",
   "form-action 'self' https://formsubmit.co",
   "base-uri 'self'",

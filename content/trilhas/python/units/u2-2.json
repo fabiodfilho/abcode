@@ -1,0 +1,147 @@
+{
+  "id": "py-m2-u22",
+  "unit_code": "U2.2",
+  "module_id": "m2",
+  "module_title": "Módulo 2 — Decisões e Lógica Booleana",
+  "module_order": 2,
+  "order": 8,
+  "slug": "u2-2-if-else-indentacao",
+  "title": "if / else e indentação em 4 espaços",
+  "estimated_minutes": 35,
+  "active_ratio_note": "70% prática com blocos indentados + earcons de indentação",
+  "competencies": ["logica_fluxo", "leitura_rastreamento"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai escrever decisões binárias com if e else usando dois-pontos (:) e indentação consistente de 4 espaços.",
+  "spaced_warmup": [
+    {
+      "id": "w-m2-2",
+      "prompt": "Revisão de U2.1: qual operador testa se dois valores são DIFERENTES?",
+      "options": [
+        { "id": "a", "label": "!=", "correct": true },
+        { "id": "b", "label": "<>", "correct": false },
+        { "id": "c", "label": "==", "correct": false }
+      ],
+      "feedback": "Em Python 3, diferente de é sempre escrito como !=."
+    }
+  ],
+  "context_pbl": "Um caixa de mercado comunitário precisa avisar automaticamente se o valor da compra já garante entrega gratuita (a partir de R$ 80) ou se haverá taxa de entrega.",
+  "narrative_bito": "Experimente ligar o botão 'Tons de indentação' no editor! Cada nível de 4 espaços emite um tom diferente ao subir e descer pelas linhas.",
+  "explanation": "A estrutura `if` / `else` escolhe exatamente **um** entre dois caminhos:\n\n```python\nif valor >= 80:\n    print(\"Entrega gratuita\")\nelse:\n    print(\"Taxa de entrega aplicada\")\n```\n\n**Duas regras obrigatórias de sintaxe:**\n1. Termine a linha do `if` e do `else` com dois-pontos (`:`).\n2. Recue (**indente**) todas as linhas de dentro do bloco com **4 espaços**.",
+  "notional_machine": "Bifurcação de Estrada: a condição decide se o programa entra no bloco do `if` ou no bloco do `else` — nunca nos dois ao mesmo tempo.",
+  "micro_video": {
+    "title": "Indentação em Python sem mistério (4 min)",
+    "url": "",
+    "duration_seconds": 230,
+    "status": "Microvídeo em produção — use Alt+1 e os tons de indentação no editor.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Por que 4 espaços definem o bloco em Python." },
+      { "time": "02:00", "text": "Como evitar IndentationError e esquecimento de dois-pontos." }
+    ]
+  },
+  "glossary_terms": ["if", "else", "indentacao", "booleano"],
+  "worked_example": {
+    "title": "Decidindo entrega gratuita com submetas",
+    "code": "# Submeta 1: Definir valor da compra\nvalor = 95\n\n# Submeta 2: Escolher mensagem conforme o mínimo de R$ 80\nif valor >= 80:\n    status = \"Entrega gratuita\"\nelse:\n    status = \"Entrega paga\"\n\n# Submeta 3: Exibir resultado após a bifurcação\nprint(status)",
+    "trace_table": {
+      "caption": "Rastreamento da bifurcação if/else com valor = 95",
+      "rows": [
+        { "step": 1, "line": 2, "action": "valor = 95", "result": "valor recebe 95", "state": "valor = 95", "next": "Linha 5" },
+        { "step": 2, "line": 5, "action": "Testa 95 >= 80", "result": "True", "state": "valor = 95", "next": "Linha 6" },
+        { "step": 3, "line": 6, "action": "status = \"Entrega gratuita\"", "result": "Guarda string", "state": "status = \"Entrega gratuita\"", "next": "Linha 11 (pula else)" },
+        { "step": 4, "line": 11, "action": "print(status)", "result": "Exibe Entrega gratuita", "state": "Sem alteração", "next": "Fim" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Com temperatura = 18, quantas linhas serão impressas?\ntemperatura = 18\nif temperatura >= 25:\n    print(\"Dia quente\")\nelse:\n    print(\"Dia ameno\")\nprint(\"Fim\")",
+      "options": [
+        { "id": "a", "label": "Duas linhas: Dia ameno e Fim (pois Fim está fora da indentação)", "correct": true },
+        { "id": "b", "label": "Apenas Dia ameno", "correct": false },
+        { "id": "c", "label": "Três linhas", "correct": false }
+      ],
+      "explanation": "Como print(\"Fim\") está no nível 0 (sem 4 espaços), ele executa sempre após o bloco if/else."
+    },
+    "run": {
+      "starter_code": "temperatura = 18\nif temperatura >= 25:\n    print(\"Dia quente\")\nelse:\n    print(\"Dia ameno\")\nprint(\"Fim\")\n",
+      "note": "Execute e navegue com as setas usando Alt+1 para ouvir o nível de indentação de cada linha."
+    },
+    "investigate": {
+      "prompt": "O que acontece se esquecermos os 4 espaços antes de print(\"Dia quente\")?",
+      "options": [
+        { "id": "a", "label": "O Python acusa IndentationError esperando um bloco indentado após o if", "correct": true },
+        { "id": "b", "label": "Executa normalmente", "correct": false },
+        { "id": "c", "label": "O programa ignora o if silenciosamente", "correct": false }
+      ],
+      "explanation": "Logo após uma linha terminada em :, a próxima linha precisa ter indentação maior (4 espaços)."
+    },
+    "modify": {
+      "prompt": "Implemente verificar_aprovacao(nota) retornando \"Aprovado\" se nota >= 6.0 e \"Recuperação\" caso contrário.",
+      "starter_code": "def verificar_aprovacao(nota):\n    if nota >= 7.0:\n        return \"Aprovado\"\n    else:\n        return \"Recuperação\"\n",
+      "solution_code": "def verificar_aprovacao(nota):\n    if nota >= 6.0:\n        return \"Aprovado\"\n    else:\n        return \"Recuperação\"\n",
+      "tests": [
+        { "label": "Fronteira 6.0", "call": "verificar_aprovacao(6.0)", "expected": "Aprovado" },
+        { "label": "Abaixo da média", "call": "verificar_aprovacao(5.9)", "expected": "Recuperação" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene e indente os blocos (use +4 espaços dentro de if e else) para classificar um número como positivo ou não positivo.",
+    "blocks": [
+      { "id": "b1", "code": "if numero > 0:", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "print(\"Positivo\")", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "else:", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "print(\"Zero ou negativo\")", "indent": 4, "correct_order": 3 },
+      { "id": "d1", "code": "else numero <= 0:", "indent": 0, "distractor": true, "feedback": "O else nunca recebe condição! Escreva apenas else:." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um cenário para implementar uma decisão com if e else:",
+    "options": [
+      {
+        "id": "entrega",
+        "title": "Opção A — Regra de Entrega Gratuita",
+        "description": "Implemente status_entrega(valor_compra) retornando \"Grátis\" se valor_compra >= 80 e \"Paga\" caso contrário.",
+        "starter_code": "def status_entrega(valor_compra):\n    pass\n",
+        "solution_code": "def status_entrega(valor_compra):\n    if valor_compra >= 80:\n        return \"Grátis\"\n    else:\n        return \"Paga\"\n",
+        "tests": [
+          { "label": "Acima do mínimo", "call": "status_entrega(120)", "expected": "Grátis", "visible": true },
+          { "label": "Fronteira exata (80)", "call": "status_entrega(80)", "expected": "Grátis", "visible": true },
+          { "label": "Abaixo do mínimo", "call": "status_entrega(79.9)", "expected": "Paga", "visible": true },
+          { "label": "Compra zero", "call": "status_entrega(0)", "expected": "Paga", "visible": true },
+          { "label": "Teste adicional", "call": "status_entrega(80.01)", "expected": "Grátis", "visible": false }
+        ]
+      },
+      {
+        "id": "bateria",
+        "title": "Opção B — Alerta de Bateria",
+        "description": "Implemente alerta_bateria(percentual) retornando \"Carregar agora\" se percentual <= 20 e \"Bateria ok\" caso contrário.",
+        "starter_code": "def alerta_bateria(percentual):\n    pass\n",
+        "solution_code": "def alerta_bateria(percentual):\n    if percentual <= 20:\n        return \"Carregar agora\"\n    else:\n        return \"Bateria ok\"\n",
+        "tests": [
+          { "label": "Bateria crítica", "call": "alerta_bateria(10)", "expected": "Carregar agora", "visible": true },
+          { "label": "Fronteira exata (20%)", "call": "alerta_bateria(20)", "expected": "Carregar agora", "visible": true },
+          { "label": "Logo acima (21%)", "call": "alerta_bateria(21)", "expected": "Bateria ok", "visible": true },
+          { "label": "Carga completa (100%)", "call": "alerta_bateria(100)", "expected": "Bateria ok", "visible": true },
+          { "label": "Teste adicional (0%)", "call": "alerta_bateria(0)", "expected": "Carregar agora", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Lembre de colocar dois-pontos (:) no final da linha do if e do else.",
+      "As linhas com return precisam de 4 espaços extras em relação ao if/else.",
+      "Estrutura: if valor_compra >= 80: return \"Grátis\" / else: return \"Paga\"."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "if / else clássico",
+      "code": "def status_entrega(valor_compra):\n    if valor_compra >= 80:\n        return \"Grátis\"\n    else:\n        return \"Paga\""
+    }
+  ]
+}

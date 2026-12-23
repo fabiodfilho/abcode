@@ -1,0 +1,144 @@
+{
+  "id": "py-m5-u53",
+  "unit_code": "U5.3",
+  "module_id": "m5",
+  "module_title": "Módulo 5 — Estruturas de Dados Compostas",
+  "module_order": 5,
+  "order": 21,
+  "slug": "u5-3-tuplas-desempacotamento",
+  "title": "Tuplas imutáveis e desempacotamento",
+  "estimated_minutes": 30,
+  "active_ratio_note": "70% prática ativa — Semana 6 (Arquivo Vivo da Cidade)",
+  "competencies": ["estruturas_dados"],
+  "mastery_points": 25,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai agrupar valores fixos em tuplas imutáveis e desempacotar múltiplos retornos de funções em código limpo.",
+  "spaced_warmup": [
+    {
+      "id": "w-m5-3",
+      "prompt": "Revisão da U5.2: como copiar uma lista `a` sem compartilhar a mesma referência na memória?",
+      "options": [
+        { "id": "a", "label": "b = a.copy()", "correct": true },
+        { "id": "b", "label": "b = a", "correct": false },
+        { "id": "c", "label": "b = a.append()", "correct": false }
+      ],
+      "feedback": "a.copy() cria uma nova lista independente."
+    }
+  ],
+  "context_pbl": "O painel de sensores da cidade precisa devolver simultaneamente o menor e o maior valor medido no dia em um pacote protegido contra alterações acidentais.",
+  "narrative_bito": "Quando um dado não deve mudar (como coordenadas ou um par mínimo/máximo), coloque-o em uma tupla com parênteses `(a, b)`!",
+  "explanation": "Uma **tupla** (`(10, 20)`) funciona como uma lista **imutável**: você lê por índice (`par[0]`), percorre com `for` e faz **desempacotamento** (`minimo, maximo = calcular_limites(dados)`), mas ninguém consegue alterá-la por engano.",
+  "notional_machine": "Envelope Lacrado: você lê tudo o que está dentro e distribui para variáveis no desempacotamento, mas não troca o conteúdo sem criar um novo envelope.",
+  "micro_video": {
+    "title": "Tuplas e múltiplos retornos de função (3 min)",
+    "url": "",
+    "duration_seconds": 180,
+    "status": "Microvídeo em produção — prática completa disponível abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Diferença entre listas mutáveis e tuplas imutáveis." },
+      { "time": "01:30", "text": "Desempacotamento limpo em retorno de funções." }
+    ]
+  },
+  "glossary_terms": ["lista", "return"],
+  "worked_example": {
+    "title": "Retornando mínimo e máximo em uma tupla",
+    "code": "# Submeta 1: Retornar par imutável (min, max)\ndef limites(valores):\n    return (min(valores), max(valores))\n\n# Submeta 2: Desempacotar os dois resultados\nmenor, maior = limites([4, 9, 2, 7])\nprint(f\"Menor: {menor} | Maior: {maior}\")",
+    "trace_table": {
+      "caption": "Rastreamento do desempacotamento de tupla",
+      "rows": [
+        { "step": 1, "line": 3, "action": "limites([4, 9, 2, 7])", "result": "Retorna (2, 9)", "state": "tupla (2, 9)", "next": "Linha 6" },
+        { "step": 2, "line": 6, "action": "menor, maior = (2, 9)", "result": "Desempacota", "state": "menor=2, maior=9", "next": "Linha 7" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "O que acontece ao tentar executar `ponto = (3, 5); ponto[0] = 9`?",
+      "options": [
+        { "id": "a", "label": "TypeError porque tuplas são imutáveis e não aceitam atribuição por índice", "correct": true },
+        { "id": "b", "label": "ponto vira (9, 5)", "correct": false },
+        { "id": "c", "label": "ponto vira [9, 5]", "correct": false }
+      ],
+      "explanation": "A imutabilidade garante que registros fixos nunca sejam corrompidos acidentalmente."
+    },
+    "run": {
+      "starter_code": "coordenada = (-8.05, -34.88)\nlat, lon = coordenada\nprint(f\"Lat: {lat}, Lon: {lon}\")\n",
+      "note": "Execute para ver o desempacotamento da tupla."
+    },
+    "investigate": {
+      "prompt": "O que acontece se você tentar desempacotar `a, b = (1, 2, 3)`?",
+      "options": [
+        { "id": "a", "label": "ValueError porque há mais valores (3) do que variáveis (2)", "correct": true },
+        { "id": "b", "label": "O 3 é descartado automaticamente", "correct": false },
+        { "id": "c", "label": "a recebe 1 e b recebe 5", "correct": false }
+      ],
+      "explanation": "O número de variáveis na esquerda precisa bater com o tamanho da tupla."
+    },
+    "modify": {
+      "prompt": "Altere `resumo_notas(notas)` para retornar uma lista `[menor, maior]` convertida a partir de uma tupla `(min, max)` (ou retorne `[min(notas), max(notas)]`).",
+      "starter_code": "def resumo_notas(notas):\n    return [0, 0]\n",
+      "solution_code": "def resumo_notas(notas):\n    menor, maior = (min(notas), max(notas))\n    return [menor, maior]\n",
+      "tests": [
+        { "label": "Três notas", "call": "resumo_notas([6.0, 9.5, 7.0])", "expected": [6.0, 9.5] },
+        { "label": "Nota única", "call": "resumo_notas([8.0])", "expected": [8.0, 8.0] }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Ordene os blocos para desempacotar um registro `(nome, pontos)` e formatar o rótulo.",
+    "blocks": [
+      { "id": "b1", "code": "def formatar_registro(registro):", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "nome, pontos = registro", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "return f\"{nome}: {pontos} pts\"", "indent": 4, "correct_order": 2 },
+      { "id": "d1", "code": "registro[0] = \"Novo\"", "indent": 4, "distractor": true, "feedback": "Tuplas são imutáveis! Não é possível alterar registro[0]." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Escolha um desafio usando desempacotamento de pares:",
+    "options": [
+      {
+        "id": "troca_pares",
+        "title": "Opção A — Inversor de Coordenadas",
+        "description": "Implemente `inverter_par(par)` que recebe um par `(x, y)` (ou `[x, y]`) e retorna `[y, x]` usando desempacotamento.",
+        "starter_code": "def inverter_par(par):\n    pass\n",
+        "solution_code": "def inverter_par(par):\n    x, y = par\n    return [y, x]\n",
+        "tests": [
+          { "label": "Números", "call": "inverter_par((1, 2))", "expected": [2, 1], "visible": true },
+          { "label": "Textos", "call": "inverter_par(('A', 'B'))", "expected": ["B", "A"], "visible": true },
+          { "label": "Iguais", "call": "inverter_par((5, 5))", "expected": [5, 5], "visible": true },
+          { "label": "Negativos", "call": "inverter_par((-3, 10))", "expected": [10, -3], "visible": true },
+          { "label": "Teste adicional", "call": "inverter_par((0, 99))", "expected": [99, 0], "visible": false }
+        ]
+      },
+      {
+        "id": "soma_pares",
+        "title": "Opção B — Somador de Pares de Coordenadas",
+        "description": "Implemente `somar_pares(lista_pares)` que recebe uma lista de tuplas `[(a, b), ...]` e retorna a soma total de todos os `a + b`.",
+        "starter_code": "def somar_pares(lista_pares):\n    pass\n",
+        "solution_code": "def somar_pares(lista_pares):\n    total = 0\n    for a, b in lista_pares:\n        total += a + b\n    return total\n",
+        "tests": [
+          { "label": "Dois pares", "call": "somar_pares([(1, 2), (3, 4)])", "expected": 10, "visible": true },
+          { "label": "Lista vazia", "call": "somar_pares([])", "expected": 0, "visible": true },
+          { "label": "Um par", "call": "somar_pares([(10, -2)])", "expected": 8, "visible": true },
+          { "label": "Zeros", "call": "somar_pares([(0, 0), (5, 0)])", "expected": 5, "visible": true },
+          { "label": "Teste adicional", "call": "somar_pares([(2, 3), (4, 1), (5, 5)])", "expected": 20, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Você pode desempacotar diretamente com `x, y = par` ou dentro do laço com `for a, b in lista_pares:`.",
+      "Na Opção A, devolva `[y, x]` após desempacotar `x, y = par`.",
+      "Na Opção B, inicialize `total = 0` e some `a + b` a cada par."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Desempacotamento idiomático",
+      "code": "def inverter_par(par):\n    x, y = par\n    return [y, x]"
+    }
+  ]
+}

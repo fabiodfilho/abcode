@@ -1,0 +1,173 @@
+{
+  "id": "py-m2-u23",
+  "unit_code": "U2.3",
+  "module_id": "m2",
+  "module_title": "Módulo 2 — Decisões e Lógica Booleana",
+  "module_order": 2,
+  "order": 9,
+  "slug": "u2-3-if-elif-else",
+  "title": "Múltiplos caminhos com if, elif e else",
+  "estimated_minutes": 30,
+  "active_ratio_note": "65–70% prática ativa (~30 min, com salvamento automático) — Unidade-Modelo do Método ABCode",
+  "evidence_label": "Decisões Múltiplas (if/elif/else)",
+  "competencies": ["logica_fluxo", "leitura_rastreamento"],
+  "mastery_points": 30,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai criar decisões com três ou mais caminhos em Python usando if, elif e else, prever qual bloco será executado e evitar erros de ordem nas condições.",
+  "spaced_warmup": [
+    {
+      "id": "w-m2-3-u14",
+      "prompt": "Revisão espaçada da U1.4 (1 min): por que precisamos usar int(input(...)) antes de comparar uma idade com 18?",
+      "options": [
+        { "id": "a", "label": "Porque input() sempre devolve texto (str), e comparar texto com número gera TypeError", "correct": true },
+        { "id": "b", "label": "Porque input() apaga números menores que 18", "correct": false },
+        { "id": "c", "label": "Não precisa converter: Python compara \"15\" <= 18 normalmente", "correct": false }
+      ],
+      "feedback": "input() sempre retorna uma string (str). Converter com int() transforma o texto digitado em número inteiro para comparar com <= ou >= sem TypeError."
+    }
+  ],
+  "context_pbl": "Um centro cultural público precisa classificar automaticamente o tipo de ingresso pela idade da pessoa visitante: Gratuito até 12 anos, Meia-entrada de 13 a 17 anos e Inteira a partir de 18 anos. Quando há três ou mais faixas mutuamente exclusivas, apenas dois ramos (if e else) não bastam.",
+  "narrative_bito": "Quando há mais de dois caminhos, pense em Portões em Fila: o Python testa cada portão de cima para baixo, entra somente no primeiro que abrir e ignora todos os próximos!",
+  "explanation": "Quando um problema tem **três ou mais caminhos mutuamente exclusivos**, encadeamos `if`, um ou mais `elif` (*else if*, \"senão, se...\") e um `else` final.\n\n**Regra de ouro da ordem:** o Python testa cada condição **de cima para baixo**, executa **somente o primeiro bloco cuja condição é Verdadeira (`True`)** e pula todos os demais — desfazendo a ideia errada de que vários blocos executam juntos.\n\nSe colocarmos `idade <= 17` antes de `idade <= 12`, uma criança de 10 anos abrirá o portão `<= 17` e receberá \"Meia-entrada\" por engano! Por isso, ordene sempre da condição mais específica para a mais geral.",
+  "notional_machine": "Portões em Fila: o Python testa cada portão de cima para baixo, entra somente no primeiro cuja condição é Verdadeira (True) e ignora todos os demais.",
+  "micro_video": {
+    "title": "Portões em Fila: live coding com if, elif e else (4 min · autodescrição embutida)",
+    "url": "",
+    "duration_seconds": 240,
+    "status": "Microvídeo acessível (4 min, live coding com o instrutor verbalizando cada símbolo e nível de indentação) em gravação — o texto interativo e a tabela de rastreamento abaixo já estão 100% completos.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Problema do ingresso do centro cultural público (Gratuito, Meia-entrada e Inteira)." },
+      { "time": "01:15", "text": "Máquina nocional Portões em Fila: por que apenas o primeiro bloco True executa." },
+      { "time": "02:35", "text": "Demonstrando o bug lógico ao inverter a ordem (idade <= 17 antes de idade <= 12)." },
+      { "time": "03:20", "text": "Testando valores de fronteira (10, 12, 13, 15, 17, 18 e 65)." }
+    ]
+  },
+  "glossary_terms": ["if", "elif", "else", "condicao", "indentacao", "booleano"],
+  "worked_example": {
+    "title": "Classificador de ingresso do centro cultural (3 submetas)",
+    "code": "# Submeta 1: Definir dado de entrada (já convertido para número inteiro)\nidade = 15\n\n# Submeta 2: Testar condições em ordem, da mais específica para a mais geral\nif idade <= 12:\n    categoria = \"Gratuito\"          # Só executa se idade <= 12 for Verdadeiro\nelif idade <= 17:\n    categoria = \"Meia-entrada\"      # Só é testado se o 'if' anterior foi Falso\nelse:\n    categoria = \"Inteira\"           # Caminho padrão se todos os anteriores forem Falsos\n\n# Submeta 3: Exibir o resultado final (executa sempre após o bloco condicional)\nprint(f\"Para {idade} anos, a categoria é: {categoria}\")",
+    "trace_table": {
+      "caption": "Tabela semântica de rastreamento do exemplo resolvido com idade = 15 (4 passos)",
+      "rows": [
+        { "step": 1, "line": 2, "action": "Atribui 15 a idade", "result": "—", "state": "(indefinida)", "next": "Segue para linha 5" },
+        { "step": 2, "line": 5, "action": "Testa idade <= 12 (15 <= 12)", "result": "Falso", "state": "(indefinida)", "next": "Pula linha 6; vai para linha 7" },
+        { "step": 3, "line": 7, "action": "Testa idade <= 17 (15 <= 17)", "result": "Verdadeiro", "state": "Executa linha 8 -> \"Meia-entrada\"", "next": "Pula o else inteiro; vai para linha 13" },
+        { "step": 4, "line": 13, "action": "Executa print(...)", "result": "—", "state": "\"Meia-entrada\"", "next": "Exibe: Para 15 anos, a categoria é: Meia-entrada" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "Compare o código original (if idade <= 12 / elif idade <= 17) com a versão INVERTIDA (if idade <= 17 / elif idade <= 12). Para idade = 10, o que acontece na versão original vs. na versão invertida?",
+      "options": [
+        { "id": "a", "label": "Original exibe Gratuito; versão invertida exibe Meia-entrada porque 10 <= 17 abre o primeiro portão", "correct": true },
+        { "id": "b", "label": "As duas versões exibem Gratuito porque o Python reordena as condições sozinho", "correct": false },
+        { "id": "c", "label": "A versão invertida gera SyntaxError", "correct": false }
+      ],
+      "explanation": "Na máquina nocional Portões em Fila, 10 <= 17 já é Verdadeiro! Por isso a versão invertida entra em Meia-entrada e nunca chega ao elif idade <= 12."
+    },
+    "run": {
+      "starter_code": "idade = 10\n\n# Código original (ordem correta: mais específico primeiro)\nif idade <= 12:\n    categoria_original = \"Gratuito\"\nelif idade <= 17:\n    categoria_original = \"Meia-entrada\"\nelse:\n    categoria_original = \"Inteira\"\nprint(f\"Original ({idade} anos): {categoria_original}\")\n\n# Versão invertida (bug lógico!)\nif idade <= 17:\n    categoria_invertida = \"Meia-entrada\"\nelif idade <= 12:\n    categoria_invertida = \"Gratuito\"\nelse:\n    categoria_invertida = \"Inteira\"\nprint(f\"Invertida ({idade} anos): {categoria_invertida}\")\n",
+      "note": "Acione Ctrl+Enter e compare sua previsão com o resultado real na saída acessível."
+    },
+    "investigate": {
+      "prompt": "Por que inverter a ordem (colocar `if idade <= 17` antes de `elif idade <= 12`) faz uma criança de 10 anos cair em \"Meia-entrada\"?",
+      "options": [
+        { "id": "a", "label": "Porque 10 <= 17 é Verdadeiro no primeiro portão e o Python pula todos os elif seguintes", "correct": true },
+        { "id": "b", "label": "Porque o Python só consegue testar números maiores que 12", "correct": false },
+        { "id": "c", "label": "Porque elif só funciona com textos", "correct": false }
+      ],
+      "explanation": "O Python avalia de cima para baixo e para na primeira condição Verdadeira. Como 10 é menor ou igual a 17, o primeiro bloco executa e ignora o restante."
+    },
+    "modify": {
+      "prompt": "Altere classificar_ingresso(idade) para incluir uma quarta faixa: pessoas com 60 anos ou mais recebem \"Gratuito (60+)\". Os testes validam idades 10, 15, 30 e 65.",
+      "starter_code": "def classificar_ingresso(idade):\n    if idade <= 12:\n        return \"Gratuito\"\n    elif idade <= 17:\n        return \"Meia-entrada\"\n    else:\n        return \"Inteira\"\n",
+      "solution_code": "def classificar_ingresso(idade):\n    if idade <= 12:\n        return \"Gratuito\"\n    elif idade <= 17:\n        return \"Meia-entrada\"\n    elif idade >= 60:\n        return \"Gratuito (60+)\"\n    else:\n        return \"Inteira\"\n",
+      "tests": [
+        { "label": "Criança (idade = 10)", "call": "classificar_ingresso(10)", "expected": "Gratuito" },
+        { "label": "Adolescente (idade = 15)", "call": "classificar_ingresso(15)", "expected": "Meia-entrada" },
+        { "label": "Adulto (idade = 30)", "call": "classificar_ingresso(30)", "expected": "Inteira" },
+        { "label": "Pessoa idosa 60+ (idade = 65)", "call": "classificar_ingresso(65)", "expected": "Gratuito (60+)" }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Organize e indente os blocos para classificar velocidade de conexão (< 10 Mbps: Lenta, 10 a 49 Mbps: Moderada, >= 50 Mbps: Rápida). Há 1 bloco distrator!",
+    "blocks": [
+      { "id": "b1", "code": "if velocidade < 10:", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "status = \"Lenta\"", "indent": 4, "correct_order": 1 },
+      { "id": "b3", "code": "elif velocidade <= 49:", "indent": 0, "correct_order": 2 },
+      { "id": "b4", "code": "status = \"Moderada\"", "indent": 4, "correct_order": 3 },
+      { "id": "b5", "code": "else:", "indent": 0, "correct_order": 4 },
+      { "id": "b6", "code": "status = \"Rápida\"", "indent": 4, "correct_order": 5 },
+      { "id": "d1", "code": "else velocidade >= 50:", "indent": 0, "distractor": true, "feedback": "Dica de sintaxe: else cobre 'qualquer outro caso' e nunca recebe uma condição depois dele. Use elif velocidade >= 50: ou deixe apenas else:." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Etapa Make — Escolha 1 entre 3 contextos reais avaliados pelos mesmos critérios técnicos (if, elif e else com valores de fronteira):",
+    "options": [
+      {
+        "id": "wcag_contraste",
+        "title": "Opção A (Acessibilidade Web) — Classificador de Contraste WCAG",
+        "description": "Implemente classificar_contraste(razao) retornando: \"Insuficiente\" (< 3.0), \"Texto grande\" (3.0 a 4.4), \"AA\" (4.5 a 6.9) ou \"AAA\" (>= 7.0).",
+        "starter_code": "def classificar_contraste(razao):\n    # Classifique a razão de contraste WCAG em 4 faixas\n    pass\n",
+        "solution_code": "def classificar_contraste(razao):\n    if razao < 3.0:\n        return \"Insuficiente\"\n    elif razao < 4.5:\n        return \"Texto grande\"\n    elif razao < 7.0:\n        return \"AA\"\n    else:\n        return \"AAA\"\n",
+        "tests": [
+          { "label": "Contraste baixo (< 3.0)", "call": "classificar_contraste(2.4)", "expected": "Insuficiente", "visible": true },
+          { "label": "Fronteira Texto grande (3.0)", "call": "classificar_contraste(3.0)", "expected": "Texto grande", "visible": true },
+          { "label": "Fronteira AA (4.5)", "call": "classificar_contraste(4.5)", "expected": "AA", "visible": true },
+          { "label": "Fronteira AAA (7.0)", "call": "classificar_contraste(7.0)", "expected": "AAA", "visible": true },
+          { "label": "Teste adicional (entre 4.5 e 7.0)", "call": "classificar_contraste(6.9)", "expected": "AA", "visible": false }
+        ]
+      },
+      {
+        "id": "faixa_frete",
+        "title": "Opção B (Comércio) — Faixa de Frete por Valor da Compra",
+        "description": "Implemente calcular_frete(valor_compra) retornando: 25.0 (< 50), 15.0 (50 a 149.99), 8.0 (150 a 299.99) ou 0.0 (frete grátis para >= 300).",
+        "starter_code": "def calcular_frete(valor_compra):\n    # Defina o frete de acordo com o valor da compra\n    pass\n",
+        "solution_code": "def calcular_frete(valor_compra):\n    if valor_compra < 50:\n        return 25.0\n    elif valor_compra < 150:\n        return 15.0\n    elif valor_compra < 300:\n        return 8.0\n    else:\n        return 0.0\n",
+        "tests": [
+          { "label": "Compra abaixo de R$ 50 (35.0)", "call": "calcular_frete(35.0)", "expected": 25.0, "visible": true },
+          { "label": "Fronteira R$ 50 (50.0)", "call": "calcular_frete(50.0)", "expected": 15.0, "visible": true },
+          { "label": "Fronteira R$ 150 (150.0)", "call": "calcular_frete(150.0)", "expected": 8.0, "visible": true },
+          { "label": "Fronteira Frete Grátis (300.0)", "call": "calcular_frete(300.0)", "expected": 0.0, "visible": true },
+          { "label": "Teste adicional (149.99)", "call": "calcular_frete(149.99)", "expected": 15.0, "visible": false }
+        ]
+      },
+      {
+        "id": "hidratacao",
+        "title": "Opção C (Saúde/Clima) — Alerta de Hidratação por Temperatura",
+        "description": "Implemente alerta_hidratacao(temp_c) retornando: \"Confortável\" (< 22), \"Atenção\" (22 a 29), \"Beber água com frequência\" (30 a 34) ou \"Calor extremo\" (>= 35).",
+        "starter_code": "def alerta_hidratacao(temp_c):\n    pass\n",
+        "solution_code": "def alerta_hidratacao(temp_c):\n    if temp_c < 22:\n        return \"Confortável\"\n    elif temp_c <= 29:\n        return \"Atenção\"\n    elif temp_c <= 34:\n        return \"Beber água com frequência\"\n    else:\n        return \"Calor extremo\"\n",
+        "tests": [
+          { "label": "Clima ameno (20 °C)", "call": "alerta_hidratacao(20)", "expected": "Confortável", "visible": true },
+          { "label": "Fronteira Atenção (22 °C)", "call": "alerta_hidratacao(22)", "expected": "Atenção", "visible": true },
+          { "label": "Fronteira 30 °C", "call": "alerta_hidratacao(30)", "expected": "Beber água com frequência", "visible": true },
+          { "label": "Fronteira Calor extremo (35 °C)", "call": "alerta_hidratacao(35)", "expected": "Calor extremo", "visible": true },
+          { "label": "Teste adicional (29 °C)", "call": "alerta_hidratacao(29)", "expected": "Atenção", "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Ordene seus portões da menor faixa para a maior (ou da maior para a menor), sempre sem sobreposição.",
+      "Atenção às fronteiras decimais: usar `< 4.5` (ou `< 150`) evita deixar buracos como 4.49 ou 149.99.",
+      "Exemplo Opção A: if razao < 3.0: return \"Insuficiente\" / elif razao < 4.5: return \"Texto grande\" / elif razao < 7.0: return \"AA\" / else: return \"AAA\"."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Ordem crescente (portões do menor ao maior)",
+      "code": "def classificar_contraste(razao):\n    if razao < 3.0:\n        return \"Insuficiente\"\n    elif razao < 4.5:\n        return \"Texto grande\"\n    elif razao < 7.0:\n        return \"AA\"\n    else:\n        return \"AAA\""
+    },
+    {
+      "author": "Comunidade ABCode",
+      "title": "Ordem decrescente (do AAA até Insuficiente)",
+      "code": "def classificar_contraste(razao):\n    if razao >= 7.0:\n        return \"AAA\"\n    elif razao >= 4.5:\n        return \"AA\"\n    elif razao >= 3.0:\n        return \"Texto grande\"\n    else:\n        return \"Insuficiente\""
+    }
+  ]
+}

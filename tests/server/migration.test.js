@@ -71,7 +71,13 @@ async function verifyEndpointsAgainstMigratedDb(dbFile) {
     const py = await req('/api/courses/python', { token });
     expect(py.status).toBe(200);
     expect(py.data.course.slug).toBe('python');
-    expect(py.data.lessons.length).toBeGreaterThanOrEqual(1);
+    expect(py.data.lessons.length).toBeGreaterThanOrEqual(18);
+    expect(py.data.lessons.some((l) => l.unit_code === 'U2.3' && l.lesson_type === 'interactive_primm')).toBe(true);
+
+    // Garante que as novas tabelas pedagógicas e de glossário foram criadas sem perder dados legados
+    const glossary = await req('/api/learning/glossary', { token });
+    expect(glossary.status).toBe(200);
+    expect(glossary.data.terms.length).toBeGreaterThanOrEqual(25);
 
     const lessons = await req('/api/lessons?includeHidden=true', { token });
     expect(lessons.status).toBe(200);

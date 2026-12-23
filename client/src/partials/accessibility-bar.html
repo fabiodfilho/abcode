@@ -51,10 +51,23 @@
 
     <button
       type="button"
-      data-a11y-action="toggle-contrast"
-      aria-label="Alternar alto contraste"
+      data-a11y-action="toggle-comfort-dark"
+      aria-label="Alternar tema escuro confortável"
       aria-pressed="false"
-      data-tooltip="Alto contraste"
+      data-tooltip="Escuro confortável"
+      class="a11y-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
+    >
+      <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M16.5 11.8A6.8 6.8 0 0 1 8.2 3.5a6.8 6.8 0 1 0 8.3 8.3z" />
+      </svg>
+    </button>
+
+    <button
+      type="button"
+      data-a11y-action="toggle-contrast"
+      aria-label="Alternar tema alto contraste"
+      aria-pressed="false"
+      data-tooltip="Alto contraste (AAA)"
       class="a11y-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
     >
       <svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
@@ -66,9 +79,9 @@
     <button
       type="button"
       data-a11y-action="toggle-dyslexia"
-      aria-label="Alternar fonte para dislexia"
+      aria-label="Alternar Modo Leitura Estruturada (espaçamento WCAG 1.4.12)"
       aria-pressed="false"
-      data-tooltip="Fonte para dislexia"
+      data-tooltip="Leitura estruturada"
       class="a11y-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[11px] font-semibold"
     >
       Aa
@@ -90,7 +103,7 @@
       data-a11y-action="read"
       aria-label="Iniciar leitura em voz alta ou audiodescrição"
       aria-pressed="false"
-      data-tooltip="Ouvir página"
+      data-tooltip="Ouvir página (pt-BR)"
       class="a11y-btn flex h-8 w-8 cursor-pointer items-center justify-center rounded-full"
     >
       <svg width="15" height="15" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -125,5 +138,52 @@
         <path d="M5.5 3.8 16 10 5.5 16.2z" />
       </svg>
     </button>
+
+    <button
+      type="button"
+      data-a11y-action="speech-rate"
+      aria-label="Alterar velocidade da leitura em voz alta"
+      data-tooltip="Velocidade da voz: 1x"
+      class="a11y-btn flex h-7 w-8 cursor-pointer items-center justify-center rounded-full text-[9.5px] font-semibold"
+    >
+      1x
+    </button>
+  </div>
+
+  <!-- Painel discreto de opções extras do Modo Leitura Estruturada (régua + OpenDyslexic opcional) -->
+  <div
+    data-a11y-reading-panel
+    hidden
+    class="a11y-reading-panel fixed bottom-4 left-16 z-40 hidden w-72 rounded-2xl border border-line bg-surface p-4 text-[12.5px] text-ink shadow-[0_12px_32px_rgba(17,17,17,0.16)] contrast:border-2 contrast:border-hc-ink contrast:bg-hc-surface contrast:text-hc-ink"
+  >
+    <div class="flex items-center justify-between gap-2">
+      <strong class="text-[12.5px] font-semibold">Modo Leitura Estruturada</strong>
+      <button
+        type="button"
+        data-a11y-close-reading-panel
+        aria-label="Fechar opções de leitura estruturada"
+        class="inline-flex h-6 w-6 cursor-pointer items-center justify-center rounded-full text-sub hover:text-ink contrast:text-hc-sub"
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12" />
+        </svg>
+      </button>
+    </div>
+    <p class="mt-1 text-[11.5px] leading-[1.45] text-sub contrast:text-hc-sub">
+      Aplica espaçamento WCAG 1.4.12 (entrelinha, letras e palavras ampliadas), remove itálicos e limita a largura do texto.
+    </p>
+    <label class="mt-3 flex cursor-pointer items-center gap-2">
+      <input type="checkbox" data-a11y-ruler-toggle class="h-4 w-4 cursor-pointer accent-ink" />
+      <span>Ativar régua de linha guia</span>
+    </label>
+    <label class="mt-2 flex cursor-pointer items-start gap-2">
+      <input type="checkbox" data-a11y-opendyslexic-toggle class="mt-0.5 h-4 w-4 cursor-pointer accent-ink" />
+      <span>
+        Fonte OpenDyslexic (opcional)
+        <span class="block text-[11px] text-sub contrast:text-hc-sub">
+          O principal ganho de legibilidade vem do espaçamento ampliado acima; esta fonte é opcional.
+        </span>
+      </span>
+    </label>
   </div>
 </div>

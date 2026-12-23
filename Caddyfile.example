@@ -1,0 +1,26 @@
+# Exemplo de Caddyfile para o ABCode (abcode.live)
+#
+# ATENÇÃO CRÍTICA SOBRE COOP/COEP:
+# NÃO habilite `Cross-Origin-Embedder-Policy: require-corp` no domínio principal
+# (`abcode.live`), pois isso bloqueia iframes do YouTube e o widget VLibras.
+# O runtime Python atual usa Pyodide em Web Worker sem SharedArrayBuffer,
+# com entradas pré-preenchidas para input() e timeout de 3 segundos.
+
+abcode.live {
+    reverse_proxy abcode:3000
+    encode zstd gzip
+}
+
+# ---------------------------------------------------------------------------
+# CAMINHO FUTURO OPCIONAL (para `input()` síncrono via SharedArrayBuffer):
+# Caso a equipe deseje oferecer `input()` bloqueante/síncrono no futuro,
+# sirva APENAS o runner isolado em um subdomínio dedicado com `COEP: credentialless`,
+# mantendo `abcode.live` livre de COEP para preservar YouTube e VLibras.
+# ---------------------------------------------------------------------------
+# sandbox.abcode.live {
+#     header {
+#         Cross-Origin-Opener-Policy "same-origin"
+#         Cross-Origin-Embedder-Policy "credentialless"
+#     }
+#     reverse_proxy abcode:3000
+# }

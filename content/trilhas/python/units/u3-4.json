@@ -1,0 +1,149 @@
+{
+  "id": "py-m3-u34",
+  "unit_code": "U3.4",
+  "module_id": "m3",
+  "module_title": "Módulo 3 — Repetição Controlada (for e while)",
+  "module_order": 3,
+  "order": 14,
+  "slug": "u3-4-escolhendo-for-while",
+  "title": "Escolhendo for vs. while e Projeto M3: Gerenciador de Metas",
+  "estimated_minutes": 45,
+  "active_ratio_note": "75% prática de decisão de laço + Projeto M3",
+  "competencies": ["logica_fluxo", "arquitetura_projetos"],
+  "mastery_points": 35,
+  "is_published": true,
+  "is_guest_accessible": false,
+  "phase": 1,
+  "feed_up": "Ao final desta unidade, você vai saber escolher entre for e while com critério técnico (CS2023) e concluir o Projeto M3: Gerenciador de Metas ou Menu Contínuo.",
+  "spaced_warmup": [
+    {
+      "id": "w-m3-4",
+      "prompt": "Revisão de U3.3: qual cuidado evita IndexError ao usar while em uma lista?",
+      "options": [
+        { "id": "a", "label": "Verificar `i < len(lista)` antes de acessar `lista[i]`", "correct": true },
+        { "id": "b", "label": "Começar `i` em 1", "correct": false },
+        { "id": "c", "label": "Usar `i <= len(lista)`", "correct": false }
+      ],
+      "feedback": "Índices vão de 0 até len(lista) - 1; por isso checar `i < len(lista)` primeiro garante segurança."
+    }
+  ],
+  "context_pbl": "Você vai programar um gerenciador de metas semanais de estudo: às vezes precisamos percorrer todos os dias da semana (quantidade fixa → `for`), outras vezes somamos sessões até bater uma meta ou parar em uma sentinela (quantidade variável → `while`).",
+  "narrative_bito": "Regra prática do Bito: sabe quantas voltas vai dar ou está percorrendo uma coleção inteira? Use `for`. A parada depende de uma condição que muda durante a execução? Use `while`.",
+  "explanation": "Escolher a estrutura certa torna seu código mais seguro e legível:\n\n- **Use `for`** quando você percorre cada item de uma lista/texto ou repete um número conhecido de vezes (`range`). Ele quase elimina risco de laço infinito.\n- **Use `while`** quando você só descobre a hora de parar durante o processo (ex.: atingir um saldo-alvo ou encontrar um comando de saída).",
+  "notional_machine": "Critério de Parada: `for` percorre um percurso demarcado; `while` dirige até o sensor avisar que chegou ao destino.",
+  "micro_video": {
+    "title": "Quando usar for e quando usar while",
+    "url": "",
+    "duration_seconds": 220,
+    "status": "Microvídeo em produção — aplique o critério no Projeto M3 abaixo.",
+    "captions_vtt": "",
+    "transcript_segments": [
+      { "time": "00:00", "text": "Comparação direta entre for e while." },
+      { "time": "01:40", "text": "Estruturando o Projeto M3." }
+    ]
+  },
+  "glossary_terms": ["for", "while", "acumulador", "sentinela"],
+  "worked_example": {
+    "title": "Dias necessários para atingir uma meta de minutos",
+    "code": "# Submeta 1: Definir minutos estudados por dia e a meta\nminutos_por_dia = [20, 30, 25, 40]\nmeta = 60\n\n# Submeta 2: Usar while pois queremos parar assim que atingir a meta\nacumulado = 0\ndias = 0\nwhile dias < len(minutos_por_dia) and acumulado < meta:\n    acumulado += minutos_por_dia[dias]\n    dias += 1\n\n# Submeta 3: Exibir quantos dias foram necessários\nprint(f\"Meta atingida em {dias} dias ({acumulado} min)\")",
+    "trace_table": {
+      "caption": "Rastreamento de parada antecipada ao atingir meta de 60 minutos",
+      "rows": [
+        { "step": 1, "line": 8, "action": "dias=0, acumulado=0 < 60", "result": "True: soma 20", "state": "acumulado=20, dias=1", "next": "Linha 8" },
+        { "step": 2, "line": 8, "action": "dias=1, acumulado=20 < 60", "result": "True: soma 30", "state": "acumulado=50, dias=2", "next": "Linha 8" },
+        { "step": 3, "line": 8, "action": "dias=2, acumulado=50 < 60", "result": "True: soma 25", "state": "acumulado=75, dias=3", "next": "Linha 8" },
+        { "step": 4, "line": 8, "action": "acumulado=75 < 60 -> False", "result": "Para no dia 3", "state": "acumulado=75, dias=3", "next": "Linha 13" }
+      ]
+    }
+  },
+  "primm": {
+    "predict": {
+      "prompt": "No exemplo resolvido acima, se `meta = 50`, em quantos dias o laço para?",
+      "options": [
+        { "id": "a", "label": "2 dias (20 + 30 = 50, então 50 < 50 fica False)", "correct": true },
+        { "id": "b", "label": "3 dias", "correct": false },
+        { "id": "c", "label": "4 dias", "correct": false }
+      ],
+      "explanation": "Após o 2º dia, acumulado vale 50; na checagem seguinte, 50 < 50 é False e o laço encerra."
+    },
+    "run": {
+      "starter_code": "minutos = [20, 30, 25, 40]\nmeta = 50\nacumulado = 0\ndias = 0\nwhile dias < len(minutos) and acumulado < meta:\n    acumulado += minutos[dias]\n    dias += 1\nprint(dias, acumulado)\n",
+      "note": "Execute e teste também com meta = 200."
+    },
+    "investigate": {
+      "prompt": "Para calcular a média de uma lista inteira de 7 dias, qual laço é mais adequado?",
+      "options": [
+        { "id": "a", "label": "for, pois sempre percorremos todos os 7 elementos", "correct": true },
+        { "id": "b", "label": "while infinito com break", "correct": false },
+        { "id": "c", "label": "Nenhum laço funciona em listas", "correct": false }
+      ],
+      "explanation": "Quando todos os itens da sequência serão visitados, for é mais conciso e seguro."
+    },
+    "modify": {
+      "prompt": "Complete dias_para_meta(sessoes, meta) retornando o número de sessões necessárias para atingir ou superar `meta`, ou -1 se todas as sessões juntas não bastarem.",
+      "starter_code": "def dias_para_meta(sessoes, meta):\n    acumulado = 0\n    dias = 0\n    while dias < len(sessoes) and acumulado < meta:\n        acumulado += sessoes[dias]\n        dias += 1\n    return dias\n",
+      "solution_code": "def dias_para_meta(sessoes, meta):\n    acumulado = 0\n    dias = 0\n    while dias < len(sessoes) and acumulado < meta:\n        acumulado += sessoes[dias]\n        dias += 1\n    if acumulado >= meta:\n        return dias\n    return -1\n",
+      "tests": [
+        { "label": "Atinge no 2º dia", "call": "dias_para_meta([20, 30, 15], 50)", "expected": 2 },
+        { "label": "Não atinge a meta", "call": "dias_para_meta([10, 15], 50)", "expected": -1 }
+      ]
+    }
+  },
+  "parsons": {
+    "prompt": "Monte os blocos para simular um menu contínuo que soma +10 em 'pontos' a cada comando \"estudar\" e para quando encontra \"sair\".",
+    "blocks": [
+      { "id": "b1", "code": "pontos = 0", "indent": 0, "correct_order": 0 },
+      { "id": "b2", "code": "for acao in acoes:", "indent": 0, "correct_order": 1 },
+      { "id": "b3", "code": "if acao == \"sair\":", "indent": 4, "correct_order": 2 },
+      { "id": "b4", "code": "break", "indent": 8, "correct_order": 3 },
+      { "id": "b5", "code": "elif acao == \"estudar\":", "indent": 4, "correct_order": 4 },
+      { "id": "b6", "code": "pontos += 10", "indent": 8, "correct_order": 5 },
+      { "id": "d1", "code": "continue", "indent": 8, "distractor": true, "feedback": "continue pula apenas a volta atual, mas o enunciado pede para ENCERRAR o laço ao achar \"sair\" (use break)." }
+    ]
+  },
+  "make_challenge": {
+    "prompt": "Projeto M3 — Escolha 1 opção para concluir o Módulo 3:",
+    "options": [
+      {
+        "id": "gerenciador_metas",
+        "title": "Opção A — Gerenciador de Metas Semanais",
+        "description": "Implemente resumo_semana(minutos_diarios, meta_semanal) retornando uma tupla (total_minutos, bateu_meta), onde bateu_meta é True se total_minutos >= meta_semanal.",
+        "starter_code": "def resumo_semana(minutos_diarios, meta_semanal):\n    pass\n",
+        "solution_code": "def resumo_semana(minutos_diarios, meta_semanal):\n    total = 0\n    for m in minutos_diarios:\n        if m > 0:\n            total += m\n    return (total, total >= meta_semanal)\n",
+        "tests": [
+          { "label": "Meta batida", "call": "resumo_semana([30, 45, 25], 90)", "expected": [100, true], "visible": true },
+          { "label": "Meta exata na fronteira", "call": "resumo_semana([30, 30], 60)", "expected": [60, true], "visible": true },
+          { "label": "Abaixo da meta", "call": "resumo_semana([15, 20], 60)", "expected": [35, false], "visible": true },
+          { "label": "Semana vazia (fronteira)", "call": "resumo_semana([], 30)", "expected": [0, false], "visible": true },
+          { "label": "Teste adicional", "call": "resumo_semana([20, 0, 40, 30], 90)", "expected": [90, true], "visible": false }
+        ]
+      },
+      {
+        "id": "menu_continuo",
+        "title": "Opção B — Processador de Menu Contínuo",
+        "description": "Implemente executar_menu(comandos) começando com saldo = 0: \"+10\" soma 10, \"+20\" soma 20, \"zerar\" zera o saldo e \"sair\" encerra o processamento retornando o saldo atual.",
+        "starter_code": "def executar_menu(comandos):\n    pass\n",
+        "solution_code": "def executar_menu(comandos):\n    saldo = 0\n    for cmd in comandos:\n        if cmd == \"sair\":\n            break\n        elif cmd == \"+10\":\n            saldo += 10\n        elif cmd == \"+20\":\n            saldo += 20\n        elif cmd == \"zerar\":\n            saldo = 0\n    return saldo\n",
+        "tests": [
+          { "label": "Soma e sai", "call": "executar_menu(['+10', '+20', 'sair', '+20'])", "expected": 30, "visible": true },
+          { "label": "Zera no meio", "call": "executar_menu(['+20', 'zerar', '+10'])", "expected": 10, "visible": true },
+          { "label": "Sair imediato (fronteira)", "call": "executar_menu(['sair', '+10'])", "expected": 0, "visible": true },
+          { "label": "Lista vazia", "call": "executar_menu([])", "expected": 0, "visible": true },
+          { "label": "Teste adicional", "call": "executar_menu(['+10', '+10', 'invalido', '+20'])", "expected": 40, "visible": false }
+        ]
+      }
+    ],
+    "hints": [
+      "Na Opção A, percorra a lista com for acumulando em total e retorne (total, total >= meta_semanal).",
+      "Na Opção B, teste `if cmd == \"sair\": break` logo no início do bloco do laço.",
+      "Comandos desconhecidos na Opção B podem simplesmente ser ignorados."
+    ]
+  },
+  "community_solutions": [
+    {
+      "author": "Comunidade ABCode",
+      "title": "Resumo limpo da semana",
+      "code": "def resumo_semana(minutos_diarios, meta_semanal):\n    total = 0\n    for m in minutos_diarios:\n        if m > 0:\n            total += m\n    return (total, total >= meta_semanal)"
+    }
+  ]
+}

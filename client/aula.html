@@ -111,16 +111,73 @@
         <!-- Feedback de ação legado (mantido oculto; feedbacks usam Toast flutuante animado) -->
         <div id="classroom-toast" role="status" aria-live="polite" class="mb-6 hidden rounded-2xl px-5 py-3 text-[13.5px] font-medium"></div>
 
-        <div class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
-          <!-- Coluna principal: Player + Controles + Conteúdo + Código + Transcrição -->
+        <!-- Mapa Visual da Trilha por Semanas (exibido em trilhas com 8 semanas/storytelling/quizzes) -->
+        <div id="python-map-view" class="hidden flex-col gap-6"></div>
+
+        <div id="classroom-grid-view" class="grid grid-cols-1 items-start gap-7 lg:grid-cols-12">
+          <!-- Coluna principal: Palco Interativo (Método ABCode) ou Palco Legado (Vídeo + Transcrição) -->
           <div id="lesson-stage-column" class="flex flex-col gap-6 lg:col-span-8">
+            <!-- Barra contextual de retorno ao Mapa da Trilha + Storytelling + Quiz da Semana -->
+            <div
+              id="unit-week-topbar"
+              class="hidden flex-wrap items-center justify-between gap-3 rounded-2xl border border-line bg-surface px-4 py-3 shadow-[0_2px_12px_rgba(17,17,17,0.04)] contrast:border-hc-line contrast:bg-hc-surface"
+            >
+              <div class="flex flex-wrap items-center gap-2.5">
+                <button
+                  id="btn-back-to-map"
+                  type="button"
+                  class="btn-tactile inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12.5px] font-semibold text-ink hover:border-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+                >
+                  <span class="motion-arrow-left" aria-hidden="true">←</span> Voltar ao Mapa da Trilha
+                </button>
+                <span
+                  id="unit-week-pill"
+                  class="inline-flex rounded-full bg-aura-lilac/85 px-3 py-1 text-[11.5px] font-semibold text-ink contrast:border contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+                >
+                  Semana 1
+                </span>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2">
+                <button
+                  id="btn-open-week-story"
+                  type="button"
+                  class="btn-tactile inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full border border-line bg-canvas px-3.5 py-1.5 text-[12px] font-semibold text-ink hover:border-ink contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+                    <path d="M8 7h6M8 11h4" />
+                  </svg>
+                  História da Semana
+                </button>
+                <button
+                  id="btn-open-week-quiz"
+                  type="button"
+                  class="btn-pill-primary inline-flex min-h-[38px] cursor-pointer items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 text-[12px] font-semibold text-white contrast:bg-hc-ink contrast:text-hc-canvas"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M18 2H6v7a6 6 0 0 0 12 0V2Z" />
+                  </svg>
+                  <span id="btn-open-week-quiz-label">Quiz da Semana</span>
+                </button>
+              </div>
+            </div>
+
+            <div id="interactive-stage" class="hidden flex-col gap-6"></div>
+
+            <div id="legacy-stage" class="flex flex-col gap-6">
             <div class="editorial-card overflow-hidden p-4 sm:p-6">
               <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <span id="lesson-order-badge" class="inline-flex rounded-full bg-aura-sky/85 px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.04em] text-ink uppercase contrast:bg-hc-canvas contrast:text-hc-ink">Aula 1</span>
                   <h2 id="lesson-title" class="mt-1.5 text-[22px] leading-[1.2] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Selecione uma aula</h2>
                 </div>
-                <span id="lesson-status-badge" class="hidden rounded-full bg-aura-mint px-3 py-1 text-[12px] font-semibold text-[#166534] contrast:border contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink">✓ Concluída</span>
+                <span id="lesson-status-badge" class="hidden inline-flex items-center gap-1 rounded-full bg-aura-mint px-3 py-1 text-[12px] font-semibold text-[#166534] contrast:border contrast:border-hc-line contrast:bg-hc-canvas contrast:text-hc-ink">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 6 9 17l-5-5" />
+                  </svg>
+                  Concluída
+                </span>
               </div>
 
               <div id="video-stage" class="aspect-video w-full overflow-hidden rounded-2xl border border-line bg-black contrast:border-hc-line"></div>
@@ -207,9 +264,10 @@
               <h3 class="mt-2 text-[20px] font-medium tracking-[-0.02em] text-ink contrast:text-hc-ink">Links e Materiais Complementares</h3>
               <ul id="lesson-resources-list" class="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2"></ul>
             </div>
+            </div>
           </div>
 
-          <!-- Barra lateral: Lista de aulas + VLibras + Troca de trilha -->
+          <!-- Barra lateral: Lista de aulas + Fase 2 + VLibras + Troca de trilha -->
           <aside class="flex flex-col gap-6 lg:col-span-4">
             <div class="editorial-card p-6">
               <div class="mb-4 flex items-center justify-between">
@@ -217,6 +275,18 @@
                 <span id="lessons-count-badge" class="rounded-full bg-aura-peach/85 px-2.5 py-0.5 text-[11.5px] font-semibold text-ink contrast:bg-hc-canvas contrast:text-hc-ink">0 aulas</span>
               </div>
               <ul id="lessons-list" class="flex flex-col gap-2"></ul>
+            </div>
+
+            <div id="phase2-roadmap-card" class="editorial-card hidden p-6">
+              <details>
+                <summary class="cursor-pointer text-[15px] font-semibold text-ink contrast:text-hc-ink">
+                  Em breve — Fase 2 (Módulos 5 a 7)
+                </summary>
+                <p class="mt-2 text-[12.5px] leading-[1.5] text-sub contrast:text-hc-sub">
+                  Roteiro estruturado em desenvolvimento aberto pela comunidade:
+                </p>
+                <ul id="phase2-roadmap-list" class="mt-3 flex flex-col gap-2 text-[12.5px]"></ul>
+              </details>
             </div>
 
             <div class="editorial-card p-6">
